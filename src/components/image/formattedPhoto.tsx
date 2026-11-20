@@ -54,7 +54,7 @@ export default function FormattedPhoto({
           className={s.responsiveImg}
           sizes={`(max-width: 767px) ${smallSize}, ${largeSize}`}
           srcSet={`/images/${folder}/sm/${filename} 384w, /images/${folder}/md/${filename} 640w`}
-          src={`/images/${folder}/md/${filename}`}
+          src={`/images/${folder}/sm/${filename}`}
           width={width}
           height={height}
           style={cssVars}

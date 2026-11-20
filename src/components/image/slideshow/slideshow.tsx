@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { getHomeLayout } from "~/utils/commonUtils";
 import useWindowRect from "~/components/hooks/useWindowRect";
 import { DEVICE } from "~/constants/image";
-import s from "~/components/image/slideshow/slider.module.css";
+import s from "~/components/image/slideshow/slideshow.module.css";
 import ArrowPrev from "~/components/icons/arrowPrev";
 import ArrowNext from "~/components/icons/arrowNext";
 import { rootRouteId, useRouteContext } from "@tanstack/react-router";
@@ -46,7 +46,9 @@ export default function Slideshow({ images }: Props) {
         <img
           key={image.filename}
           alt="Image d'accueil"
-          src={`/images/miscellaneous${isSmall ? "/md/" : "/"}${image.filename}`}
+          sizes={`100vw`}
+          srcSet={`/images/miscellaneous/sm/${image.filename} 384w, /images/miscellaneous/md/${image.filename} 640w, /images/miscellaneous/${image.filename} ${image.width}w`}
+          src={`/images/md/${image.filename}`}
           width={image.width}
           height={image.height}
           className={`${isPlainHomeLayout ? s.plainSlide : s.slide} ${active === index ? s.active : ""}`}
