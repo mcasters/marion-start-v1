@@ -16,6 +16,7 @@ import {
   theme,
   TYPE,
 } from "~/db/schema";
+import type { Slide as YetSlide } from "yet-another-react-lightbox";
 
 type StringKeys<T> = {
   [k in keyof T]: T[k] extends string ? k : never;
@@ -60,16 +61,6 @@ export type Post = Item & {
   text: string;
 };
 
-export type Slide = {
-  src: string;
-  width: number;
-  height: number;
-  alt: string;
-  work?: Work;
-  title?: string;
-  year?: number;
-};
-
 export type PaintingCategory = typeof paintingCategory.$inferSelect;
 export type SculptureCategory = typeof sculptureCategory.$inferSelect;
 export type DrawingCategory = typeof drawingCategory.$inferSelect;
@@ -88,6 +79,12 @@ export interface Admin {
 export type AdminCategory = Category & {
   filenames: string[];
   count: number;
+};
+
+export type Slide = YetSlide & {
+  work?: Work;
+  title?: string;
+  year?: number;
 };
 
 export type FileInfo = {

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Lightbox from "~/components/image/lightbox/lightbox";
-import useWindowRect from "~/components/hooks/useWindowRect";
-import { DEVICE } from "~/constants/image";
+import s from "./responsiveImage.module.css";
+import { IMAGE } from "~/constants/image";
 
 interface Props {
   folder: string;
@@ -27,32 +27,37 @@ export default function FormattedPhoto({
   title,
   year,
 }: Props) {
-  const isSmall = useWindowRect().innerWidth < DEVICE.SMALL;
-  const isLandscape = Math.round((width / height) * 100) >= 103;
+  const isLandscape = width / height >= 1.03;
   const [index, setIndex] = useState(-1);
+  const ratio = width / height;
+
+  const smallSize = isLandscape
+    ? `${displayMaxVW.small}vw`
+    : `min(100vw, ${(displayMaxVH.small * ratio).toFixed(1)}vh)`;
+
+  const largeSize = isLandscape
+    ? `${displayMaxVW.large}vw`
+    : `min(100vw, ${(displayMaxVH.large * ratio).toFixed(1)}vh)`;
+
+  const cssVars = {
+    "--w-sm": isLandscape ? `${displayMaxVW.small}vw` : "auto",
+    "--h-sm": !isLandscape ? `${displayMaxVH.small}vh` : "auto",
+    "--w-md": isLandscape ? `${displayMaxVW.large}vw` : "auto",
+    "--h-md": !isLandscape ? `${displayMaxVH.large}vh` : "auto",
+    cursor: withLightbox ? "pointer" : undefined,
+  } as React.CSSProperties;
 
   return (
     <>
       <div style={{ textAlign: "center" }}>
         <img
-          src={
-            isSmall
-              ? `/images/${folder}/sm/${filename}`
-              : `/images/${folder}/md/${filename}`
-          }
+          className={s.responsiveImg}
+          sizes={`(max-width: 767px) ${smallSize}, ${largeSize}`}
+          srcSet={`/images/${folder}/sm/${filename} 384w, /images/${folder}/md/${filename} 640w`}
+          src={`/images/${folder}/md/${filename}`}
           width={width}
           height={height}
-          style={{
-            objectFit: "contain",
-            width: isLandscape
-              ? `${isSmall ? displayMaxVW.small : displayMaxVW.large}vw`
-              : "auto",
-            height: !isLandscape
-              ? `${isSmall ? displayMaxVH.small : displayMaxVH.large}vh`
-              : "auto",
-            cursor: withLightbox ? "pointer" : undefined,
-            margin: "auto",
-          }}
+          style={cssVars}
           alt={alt}
           onClick={() => setIndex(0)}
           title={withLightbox ? "Agrandir" : ""}
@@ -60,34 +65,36 @@ export default function FormattedPhoto({
       </div>
       {withLightbox && (
         <Lightbox
-          slides={
-            folder === "post"
-              ? [
-                  {
-                    src: isSmall
-                      ? `/images/${folder}/md/${filename}`
-                      : `/images/${folder}/${filename}`,
-                    width,
-                    height,
-                    alt,
-                    title,
-                    year,
-                  },
-                ]
-              : [
-                  {
-                    src: isSmall
-                      ? `/images/${folder}/md/${filename}`
-                      : `/images/${folder}/${filename}`,
-                    width,
-                    height,
-                    alt,
-                  },
-                ]
-          }
+          slides={[
+            {
+              src: `/images/${folder}/${filename}`,
+              alt,
+              width,
+              height,
+              srcSet: [
+                {
+                  src: `/images/${folder}/sm/${filename}`,
+                  width: IMAGE.SM_PX,
+                  height: IMAGE.SM_PX / ratio,
+                },
+                {
+                  src: `/images/${folder}/md/${filename}`,
+                  width: IMAGE.MD_PX,
+                  height: IMAGE.MD_PX / ratio,
+                },
+                {
+                  src: `/images/${folder}/${filename}`,
+                  width: 1200,
+                  height: 800,
+                },
+              ],
+              imageFit: "contain",
+              title,
+              year,
+            },
+          ]}
           index={index}
           onClose={() => setIndex(-1)}
-          isSmall={isSmall}
         />
       )}
     </>

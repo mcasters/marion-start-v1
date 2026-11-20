@@ -1,0 +1,14 @@
+.responsiveImg {
+    object-fit: contain;
+    max-width: 100%;
+    margin: auto;
+    width: var(--w-sm);
+    height: var(--h-sm);
+}
+
+@media (min-width: 768px) {
+    .responsiveImg {
+        width: var(--w-md);
+        height: var(--h-md);
+    }
+}

@@ -23,6 +23,16 @@
   --font-size-micro: 15px;
 
   /*
+  * Image size
+  * ======================================================================== */
+  --w-sm: auto;
+  --h-sm: auto;
+  --w-md: auto;
+  --h-md: auto;
+  --w-lg: auto;
+  --h-lg: auto;
+
+  /*
    * Layout
    * ======================================================================== */
 
@@ -262,6 +272,7 @@ input[type="checkbox"] {
 button {
   cursor: pointer;
 }
+
 /*
  * Print s
  * Inlined to avoid the additional HTTP request:
