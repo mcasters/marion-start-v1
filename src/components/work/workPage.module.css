@@ -12,7 +12,7 @@
 }
 
 /* desktop */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .tagTitle {
     padding-bottom: 3em;
   }
@@ -23,16 +23,12 @@
   }
 }
 
-.content {
-  padding: 0.5em;
-}
-
 .darkBackground {
   background: radial-gradient(var(--overlayer), transparent);
 }
 
 /* desktop */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .content {
     padding: 3em 2em;
   }

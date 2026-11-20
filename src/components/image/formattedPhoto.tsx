@@ -33,11 +33,11 @@ export default function FormattedPhoto({
 
   const smallSize = isLandscape
     ? `${displayMaxVW.small}vw`
-    : `min(100vw, ${(displayMaxVH.small * ratio).toFixed(1)}vh)`;
+    : `min(100vw, ${(displayMaxVH.small * ratio).toFixed(0)}vh)`;
 
   const largeSize = isLandscape
     ? `${displayMaxVW.large}vw`
-    : `min(100vw, ${(displayMaxVH.large * ratio).toFixed(1)}vh)`;
+    : `min(100vw, ${(displayMaxVH.large * ratio).toFixed(0)}vh)`;
 
   const cssVars = {
     "--w-sm": isLandscape ? `${displayMaxVW.small}vw` : "auto",
@@ -52,7 +52,7 @@ export default function FormattedPhoto({
       <div style={{ textAlign: "center" }}>
         <img
           className={s.responsiveImg}
-          sizes={`(max-width: 767px) ${smallSize}, ${largeSize}`}
+          sizes={`(max-width: 768px) ${smallSize}, ${largeSize}`}
           srcSet={`/images/${folder}/sm/${filename} 384w, /images/${folder}/md/${filename} 640w`}
           src={`/images/${folder}/sm/${filename}`}
           width={width}
@@ -84,8 +84,8 @@ export default function FormattedPhoto({
                 },
                 {
                   src: `/images/${folder}/${filename}`,
-                  width: 1200,
-                  height: 800,
+                  width,
+                  height,
                 },
               ],
               imageFit: "contain",

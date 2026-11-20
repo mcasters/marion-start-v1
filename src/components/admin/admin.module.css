@@ -3,7 +3,7 @@
 }
 
 /* desktop */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .adminWrapper {
     padding: 0 4em 3em;
   }

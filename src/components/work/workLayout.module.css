@@ -14,14 +14,14 @@
 }
 
 /* desktop */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .article {
     padding: 0 0 5em;
   }
 }
 
 /* Sculpture Layout */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .sculptureContainer {
     display: grid;
     grid-template-columns: auto auto;
@@ -43,7 +43,7 @@
 }
 
 /* Mono */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .monoContainer {
     display: grid;
     grid-template-columns: 70% 30%;

@@ -12,7 +12,7 @@
 }
 
 /* desktop */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .limitedWidth {
     padding: 0 12em;
   }
@@ -65,7 +65,7 @@ h1 {
 }
 
 /* desktop */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .postContainer {
     padding: 7em 2em 7em;
   }

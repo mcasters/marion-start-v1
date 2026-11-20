@@ -1,23 +1,41 @@
 import { Item, Slide, Work } from "~/lib/type";
-import { FILE_TYPES } from "~/constants/image";
+import { FILE_TYPES, IMAGE } from "~/constants/image";
 import { MESSAGE } from "~/constants/admin";
 import Resizer from "~/utils/resizer";
 
 export const getSlides = (
   items: Item[],
   alt: string,
-  isSmall: boolean,
   longInfo: boolean = false,
 ): Slide[] => {
   const slides: Slide[] = [];
   items.forEach((item) => {
     item.images.forEach((image) => {
       if (!image.isMain) {
+        const ratio = image.width / image.height;
         const slide: Slide = {
-          src: `/images/${item.type}/${isSmall ? "md/" : ""}${image.filename}`,
+          src: `/images/${item.type}/${image.filename}`,
+          srcSet: [
+            {
+              src: `/images/${item.type}/sm/${image.filename}`,
+              width: IMAGE.SM_PX,
+              height: IMAGE.SM_PX / ratio,
+            },
+            {
+              src: `/images/${item.type}/md/${image.filename}`,
+              width: IMAGE.MD_PX,
+              height: IMAGE.MD_PX / ratio,
+            },
+            {
+              src: `/images/${item.type}/${image.filename}`,
+              width: image.width,
+              height: image.height,
+            },
+          ],
           width: image.width,
           height: image.height,
           alt,
+          imageFit: "contain",
         };
         if (longInfo) {
           slide.work = item as Work;

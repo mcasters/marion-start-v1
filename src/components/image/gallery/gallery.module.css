@@ -7,19 +7,19 @@
 
 .image{
   width: auto;
-  height: 20vh;
+  height: var(--gallery-h-sm);
   cursor: pointer;
 }
 
 /* desktop */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .container {
     gap: 1em;
   }
 
   .image{
     width: auto;
-    height: 35vh;
+    height: var(--gallery-h-md);
     transition: transform 250ms ease-out;
   }
 }
