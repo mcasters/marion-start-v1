@@ -1,7 +1,7 @@
 .responsiveImg {
     object-fit: contain;
     max-width: 100%;
-    margin: auto;
+    /*margin: auto;*/
     width: var(--w-sm);
     height: var(--h-sm);
 }
@@ -10,5 +10,13 @@
     .responsiveImg {
         width: var(--w-md);
         height: var(--h-md);
+    }
+
+    .left {
+        justify-self: end;
+    }
+
+    .right {
+        justify-self: start;
     }
 }

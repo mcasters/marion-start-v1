@@ -13,7 +13,6 @@
   padding-bottom: 0.5em;
 }
 
-/* desktop */
 @media (min-width: 768px) {
   .article {
     padding: 0 0 5em;
@@ -27,18 +26,6 @@
     grid-template-columns: auto auto;
     gap: 0.5em;
     margin-bottom: 0.5em;
-  }
-
-  .image, .left, .right {
-    cursor: pointer;
-  }
-
-  .left {
-    justify-self: end;
-  }
-
-  .right {
-    justify-self: start;
   }
 }
 

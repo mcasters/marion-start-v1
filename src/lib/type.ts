@@ -16,7 +16,7 @@ import {
   theme,
   TYPE,
 } from "~/db/schema";
-import type { Slide as YetSlide } from "yet-another-react-lightbox";
+import type { SlideImage as YetSlide } from "yet-another-react-lightbox";
 
 type StringKeys<T> = {
   [k in keyof T]: T[k] extends string ? k : never;
@@ -26,13 +26,6 @@ export type OnlyString<T> = { [k in StringKeys<T>]: boolean };
 export type PaintingDb = Omit<typeof painting.$inferSelect, "createdAt">;
 export type DrawingDb = Omit<typeof drawing.$inferSelect, "createdAt">;
 export type SculptureDb = Omit<typeof sculpture.$inferSelect, "createdAt">;
-
-export type Image = {
-  filename: string;
-  width: number;
-  height: number;
-  isMain: boolean;
-};
 
 export interface Item {
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING | TYPE.POST;
@@ -81,17 +74,40 @@ export type AdminCategory = Category & {
   count: number;
 };
 
-export type Slide = YetSlide & {
-  work?: Work;
-  title?: string;
-  year?: number;
-};
-
-export type FileInfo = {
+export type Image = {
   filename: string;
   width: number;
   height: number;
   isMain: boolean;
+};
+
+export type Infos =
+  | {
+      title: string;
+      year: number;
+      work?: never;
+    }
+  | {
+      title?: never;
+      year?: never;
+      work: Work;
+    };
+
+export type Slide = YetSlide & {
+  infos?: Infos;
+};
+
+export type GalleryImage = {
+  filename: string;
+  width: number;
+  height: number;
+  alt: string;
+  type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING | TYPE.POST;
+};
+
+export type GalleryData = {
+  galleryImages: GalleryImage[];
+  slides: Slide[];
 };
 
 export type Content = Map<LABEL, { text: string; image?: Image }>;
@@ -119,7 +135,7 @@ export type Message = {
 export enum Layout {
   MONO,
   DOUBLE,
-  MULTIPLE,
+  GALLERY,
   SCULPTURE,
 }
 

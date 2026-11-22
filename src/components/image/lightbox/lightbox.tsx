@@ -2,7 +2,7 @@ import { Lightbox as YetLightbox } from "yet-another-react-lightbox";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "yet-another-react-lightbox/plugins/captions.css";
 import "yet-another-react-lightbox/styles.css";
-import { Work, Slide } from "~/lib/type";
+import { Work, Slide, Infos } from "~/lib/type";
 import { getSizeText } from "~/utils/commonUtils";
 import { rootRouteId, useRouteContext } from "@tanstack/react-router";
 import s from "./lightbox.module.css";
@@ -15,7 +15,6 @@ type Props = {
 
 export default function Lightbox({ slides, index, onClose }: Props) {
   const { structTheme } = useRouteContext({ from: rootRouteId });
-
   return (
     <YetLightbox
       className={s.lightbox}
@@ -26,27 +25,23 @@ export default function Lightbox({ slides, index, onClose }: Props) {
       render={{
         buttonPrev: slides.length <= 1 ? () => null : undefined,
         buttonNext: slides.length <= 1 ? () => null : undefined,
-        slideFooter: ({ slide }) => (
-          <div
-            style={{
-              flexShrink: 0,
-              width: "100%",
-              paddingTop: 6,
-              lineHeight: 1.2,
-              zIndex: 10,
-              backgroundColor: structTheme.general.lightbox,
-            }}
-            onPointerDown={(e) => e.stopPropagation()}
-          >
-            {"work" in slide && <LongInfoLightbox work={slide.work as Work} />}
-            {"title" in slide && "year" in slide && (
-              <InfoLightbox
-                title={slide.title as string}
-                year={slide.year as number}
-              />
-            )}
-          </div>
-        ),
+        slideFooter: ({ slide }) => {
+          if ("infos" in slide)
+            return (
+              <div
+                style={{
+                  flexShrink: 0,
+                  width: "100%",
+                  paddingTop: 6,
+                  lineHeight: 1.2,
+                  zIndex: 10,
+                  backgroundColor: structTheme.general.lightbox,
+                }}
+              >
+                {InfosLightbox(slide.infos as Infos)}
+              </div>
+            );
+        },
       }}
       styles={{
         container: {
@@ -70,8 +65,13 @@ export default function Lightbox({ slides, index, onClose }: Props) {
     />
   );
 }
+const InfosLightbox = (infos: Infos) => {
+  return infos.work
+    ? LongInfos(infos.work)
+    : ShortInfos(infos.title, infos.year);
+};
 
-const InfoLightbox = ({ title, year }: { title: string; year: number }) => (
+const ShortInfos = (title: string, year: number) => (
   <p>
     <span>
       <strong>{title}</strong>
@@ -81,29 +81,25 @@ const InfoLightbox = ({ title, year }: { title: string; year: number }) => (
 );
 
 // For gallery Lightbox
-const LongInfoLightbox = ({ work }: { work: Work }) => (
+const LongInfos = (work: Work) => (
   <p>
-    {work && (
-      <>
+    <>
+      <span>
+        <strong>{work.title}</strong>
+      </span>
+      {` - ${work.technique} - ${getSizeText(work)} - `}
+      <time>{new Date(work.date).getFullYear()}</time>
+      <br />
+      {work.description !== "" && <span>{work.description}</span>}
+      {work.description && (work.isToSell || work.sold) && <span>{" - "}</span>}
+      {work.isToSell && (
+        <span>{work.price ? `Prix : ${work.price} euros` : "À vendre"}</span>
+      )}
+      {work.sold && (
         <span>
-          <strong>{work.title}</strong>
+          {work.price ? `Prix : ${work.price} euros - Vendu` : "Vendu"}
         </span>
-        {` - ${work.technique} - ${getSizeText(work)} - `}
-        <time>{new Date(work.date).getFullYear()}</time>
-        <br />
-        {work.description !== "" && <span>{work.description}</span>}
-        {work.description && (work.isToSell || work.sold) && (
-          <span>{" - "}</span>
-        )}
-        {work.isToSell && (
-          <span>{work.price ? `Prix : ${work.price} euros` : "À vendre"}</span>
-        )}
-        {work.sold && (
-          <span>
-            {work.price ? `Prix : ${work.price} euros - Vendu` : "Vendu"}
-          </span>
-        )}
-      </>
-    )}
+      )}
+    </>
   </p>
 );

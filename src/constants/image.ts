@@ -1,5 +1,10 @@
 import { Layout } from "~/lib/type";
 
+export const DEVICE = {
+  SMALL: 768,
+  MEDIUM: 1200,
+};
+
 export const IMAGE = {
   SM_PX: 384,
   MD_PX: 640,
@@ -8,12 +13,7 @@ export const IMAGE = {
 
 export const FILE_TYPES = ["image/jpeg", "image/png"];
 
-export const DEVICE = {
-  SMALL: 768,
-  MEDIUM: 1200,
-};
-
-export const IMAGE_INFO = {
+export const IMAGE_SIZES = {
   [Layout.MONO]: {
     WIDTH: {
       small: 80,
@@ -42,6 +42,12 @@ export const IMAGE_INFO = {
     HEIGHT: {
       small: 45,
       large: 40,
+    },
+  },
+  [Layout.GALLERY]: {
+    HEIGHT: {
+      small: 20,
+      large: 35,
     },
   },
 };

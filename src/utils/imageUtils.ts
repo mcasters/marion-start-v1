@@ -1,52 +1,116 @@
-import { Item, Slide, Work } from "~/lib/type";
+import {
+  GalleryData,
+  GalleryImage,
+  Image,
+  Infos,
+  Slide,
+  Work,
+} from "~/lib/type";
 import { FILE_TYPES, IMAGE } from "~/constants/image";
 import { MESSAGE } from "~/constants/admin";
 import Resizer from "~/utils/resizer";
+import { TYPE } from "~/db/schema";
 
-export const getSlides = (
-  items: Item[],
+export const splitImages = (
+  tab: Image[],
+): { mainImages: Image[]; images: Image[] } => {
+  const mainImages: Image[] = [];
+  const images: Image[] = [];
+  for (const image of tab) {
+    if (image.isMain) mainImages.push(image);
+    else images.push(image);
+  }
+  return { mainImages, images };
+};
+
+export const getSlide = (
+  folder: string,
+  image: Image,
   alt: string,
-  longInfo: boolean = false,
-): Slide[] => {
+  infos: Infos,
+): Slide => {
+  const ratio = image.width / image.height;
+  return {
+    src: `/images/${folder}/${image.filename}`,
+    srcSet: [
+      {
+        src: `/images/${folder}/sm/${image.filename}`,
+        width: IMAGE.SM_PX,
+        height: Math.round(IMAGE.SM_PX / ratio),
+      },
+      {
+        src: `/images/${folder}/md/${image.filename}`,
+        width: IMAGE.MD_PX,
+        height: Math.round(IMAGE.MD_PX / ratio),
+      },
+      {
+        src: `/images/${folder}/${image.filename}`,
+        width: image.width,
+        height: image.height,
+      },
+    ],
+    width: image.width,
+    height: image.height,
+    alt,
+    imageFit: "contain",
+    infos,
+  };
+};
+
+export const getGalleryDataForWork = (
+  items: Work[],
+  owner: string | undefined,
+): GalleryData => {
   const slides: Slide[] = [];
+  const galleryImages: GalleryImage[] = [];
   items.forEach((item) => {
+    const infos = { work: item };
+    const type = item.type;
+    const alt = `${item.title} - ${type} de ${owner}`;
     item.images.forEach((image) => {
-      if (!image.isMain) {
-        const ratio = image.width / image.height;
-        const slide: Slide = {
-          src: `/images/${item.type}/${image.filename}`,
-          srcSet: [
-            {
-              src: `/images/${item.type}/sm/${image.filename}`,
-              width: IMAGE.SM_PX,
-              height: IMAGE.SM_PX / ratio,
-            },
-            {
-              src: `/images/${item.type}/md/${image.filename}`,
-              width: IMAGE.MD_PX,
-              height: IMAGE.MD_PX / ratio,
-            },
-            {
-              src: `/images/${item.type}/${image.filename}`,
-              width: image.width,
-              height: image.height,
-            },
-          ],
-          width: image.width,
-          height: image.height,
-          alt,
-          imageFit: "contain",
-        };
-        if (longInfo) {
-          slide.work = item as Work;
-        } else {
-          slide.title = item.title;
-          slide.year = item.date.getFullYear();
-        }
-        slides.push(slide);
-      }
+      slides.push(getSlide(type, image, alt, infos));
+      galleryImages.push({
+        filename: image.filename,
+        width: image.width,
+        height: image.height,
+        alt,
+        type,
+      });
     });
   });
+  return { galleryImages, slides };
+};
+
+export const getGalleryDataForPost = (
+  images: Image[],
+  alt: string,
+  infos: Infos,
+): GalleryData => {
+  const slides: Slide[] = [];
+  const galleryImages: GalleryImage[] = [];
+  const type = TYPE.POST;
+
+  images.forEach((image) => {
+    slides.push(getSlide(type, image, alt, infos));
+    galleryImages.push({
+      filename: image.filename,
+      width: image.width,
+      height: image.height,
+      alt,
+      type,
+    });
+  });
+  return { galleryImages, slides };
+};
+
+export const getSlidesWithShortInfo = (
+  images: Image[],
+  alt: string,
+  infos: Infos,
+  type: TYPE.POST | TYPE.PAINTING | TYPE.DRAWING | TYPE.SCULPTURE,
+): Slide[] => {
+  const slides: Slide[] = [];
+  images.forEach((image) => slides.push(getSlide(type, image, alt, infos)));
   return slides;
 };
 

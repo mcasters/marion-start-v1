@@ -18,7 +18,6 @@
   }
 
   .image{
-    width: auto;
     height: var(--gallery-h-md);
     transition: transform 250ms ease-out;
   }
