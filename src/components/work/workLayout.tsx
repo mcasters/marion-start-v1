@@ -2,36 +2,31 @@ import s from "./workLayout.module.css";
 import { Layout, Work } from "~/lib/type";
 import React, { useMemo, useState } from "react";
 import Lightbox from "~/components/image/lightbox/lightbox";
-import { KEY_META } from "~/constants/admin";
-import { DEVICE, IMAGE_INFO } from "~/constants/image";
-import useWindowRect from "~/components/hooks/useWindowRect";
-import { rootRouteId, useRouteContext } from "@tanstack/react-router";
+import { IMAGE_SIZES } from "~/constants/image";
 import { getSizeText } from "~/utils/commonUtils";
-import { TYPE } from "~/db/schema";
-import { getSlides } from "~/utils/imageUtils";
+import { getSlidesWithShortInfo } from "~/utils/imageUtils";
+import FormattedImage from "~/components/image/formattedImage";
 
 interface Props {
   work: Work;
   layout: Layout.MONO | Layout.DOUBLE | Layout.SCULPTURE;
+  owner: string | undefined;
 }
-export default function WorkLayout({ work, layout }: Props) {
-  const { metas } = useRouteContext({ from: rootRouteId });
-  const owner = metas.get(KEY_META.OWNER);
-  const isSmall = useWindowRect().innerWidth < DEVICE.SMALL;
+export default function WorkLayout({ work, layout, owner }: Props) {
   const [index, setIndex] = useState(-1);
-  const _width = isSmall
-    ? IMAGE_INFO[layout].WIDTH.small
-    : IMAGE_INFO[layout].WIDTH.large;
-  const _height = isSmall
-    ? IMAGE_INFO[layout].HEIGHT.small
-    : IMAGE_INFO[layout].HEIGHT.large;
-  const alt =
-    work.type === TYPE.POST
-      ? `Photo du post "${work.title}" de ${owner}`
-      : `${work.title} - ${work.type} de ${owner}`;
+  const alt = `${work.title} - ${work.type} de ${owner}`;
   const slides = useMemo(
-    () => getSlides([work], alt, isSmall),
-    [work, isSmall],
+    () =>
+      getSlidesWithShortInfo(
+        work.images,
+        alt,
+        {
+          title: work.title,
+          year: work.date.getFullYear(),
+        },
+        work.type,
+      ),
+    [work],
   );
 
   return (
@@ -46,41 +41,28 @@ export default function WorkLayout({ work, layout }: Props) {
         }
       >
         {work.images.map((image, i) => {
-          const isLandscape = image.width / image.height >= 1.03;
-          const onLeft = Layout.SCULPTURE && i % 2 === 0;
+          const location =
+            layout !== Layout.SCULPTURE
+              ? undefined
+              : i % 2 === 0
+                ? "left"
+                : "right";
           return (
-            <img
+            <FormattedImage
               key={i}
-              src={
-                isSmall
-                  ? `/images/${work.type}/sm/${image.filename}`
-                  : `/images/${work.type}/md/${image.filename}`
-              }
+              folder={work.type}
+              filename={image.filename}
               width={image.width}
               height={image.height}
-              style={{
-                width: isLandscape ? `${_width}vw` : "auto",
-                height: !isLandscape ? `${_height}vh` : "auto",
-              }}
+              displayW={IMAGE_SIZES[layout].WIDTH}
+              displayH={IMAGE_SIZES[layout].HEIGHT}
               alt={alt}
-              onClick={() => setIndex(i)}
-              className={
-                layout === Layout.SCULPTURE
-                  ? onLeft
-                    ? s.left
-                    : s.right
-                  : s.image
-              }
-              title="Agrandir"
+              setIndex={() => setIndex(i)}
+              location={location}
             />
           );
         })}
-        <Lightbox
-          slides={slides}
-          index={index}
-          onClose={() => setIndex(-1)}
-          isSmall={isSmall}
-        />
+        <Lightbox slides={slides} index={index} onClose={() => setIndex(-1)} />
       </figure>
       <figcaption>
         <WorkInfos work={work} isMono={layout === Layout.MONO} />

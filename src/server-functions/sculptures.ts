@@ -164,12 +164,12 @@ export const createSculptureFn = createServerFn({ method: "POST" })
       const data = createSculptureData(formData);
       const newId = await db.insert(sculpture).values(data).$returningId();
 
-      const fileInfos = await handleAddFiles(TYPE.SCULPTURE, formData);
-      if (fileInfos) {
-        const images = fileInfos.map((fileInfo) => {
+      const images = await handleAddFiles(TYPE.SCULPTURE, formData);
+      if (images) {
+        const imagesWithId = images.map((fileInfo) => {
           return { ...fileInfo, sculptureId: newId[0].id };
         });
-        await db.insert(sculptureImage).values(images);
+        await db.insert(sculptureImage).values(imagesWithId);
       }
       return { message: `Sculpture ajoutée`, isError: false };
     } catch (e) {
@@ -196,7 +196,7 @@ export const updateSculptureFn = createServerFn({ method: "POST" })
       if (!sculptureToUpdate)
         return { message: `Sculpture introuvable`, isError: true };
 
-      const images = await db.query.sculptureImage.findMany({
+      const dbImages = await db.query.sculptureImage.findMany({
         where: { sculptureId: sculptureToUpdate.id },
       });
 
@@ -212,7 +212,7 @@ export const updateSculptureFn = createServerFn({ method: "POST" })
       }
 
       if (!!formData.get("oldCategoryId"))
-        for await (const image of images) {
+        for await (const image of dbImages) {
           await db
             .update(sculptureCategory)
             .set({
@@ -224,12 +224,12 @@ export const updateSculptureFn = createServerFn({ method: "POST" })
       const data = createSculptureData(formData);
       await db.update(sculpture).set(data).where(eq(sculpture.id, id));
 
-      const fileInfos = await handleAddFiles(type, formData);
-      if (fileInfos) {
-        const images = fileInfos.map((fileInfo) => {
+      const images = await handleAddFiles(type, formData);
+      if (images) {
+        const imagesWithId = images.map((fileInfo) => {
           return { ...fileInfo, sculptureId: id };
         });
-        await db.insert(sculptureImage).values(images);
+        await db.insert(sculptureImage).values(imagesWithId);
       }
 
       const filenamesDeleted = await handleRemoveFiles(type, formData);

@@ -5,6 +5,8 @@ import WorkLayout from "~/components/work/workLayout";
 import Gallery from "~/components/image/gallery/gallery";
 import { TYPE } from "~/db/schema";
 import { rootRouteId, useRouteContext } from "@tanstack/react-router";
+import { getGalleryDataForWork } from "~/utils/imageUtils";
+import { KEY_META } from "~/constants/admin";
 
 interface Props {
   works: Work[];
@@ -14,6 +16,7 @@ interface Props {
 }
 export default function WorkPage({ works, year, category, type }: Props) {
   const { metas } = useRouteContext({ from: rootRouteId });
+  const owner = metas.get(KEY_META.OWNER);
   const [itemLayout, itemDarkBackground] = getWorkLayout(metas, type);
   const title =
     type === TYPE.PAINTING
@@ -45,10 +48,12 @@ export default function WorkPage({ works, year, category, type }: Props) {
       <div
         className={`${s.content} ${itemLayout === Layout.DOUBLE ? s.doubleContent : undefined} ${itemDarkBackground === ItemDarkBackground.TRUE ? s.darkBackground : ""}`}
       >
-        {itemLayout === Layout.MULTIPLE && <Gallery items={works} />}
-        {itemLayout !== Layout.MULTIPLE &&
+        {itemLayout === Layout.GALLERY && (
+          <Gallery galleryData={getGalleryDataForWork(works, owner)} />
+        )}
+        {itemLayout !== Layout.GALLERY &&
           works.map((work, i) => (
-            <WorkLayout key={i} layout={itemLayout} work={work} />
+            <WorkLayout key={i} layout={itemLayout} work={work} owner={owner} />
           ))}
       </div>
     </>

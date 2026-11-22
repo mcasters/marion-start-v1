@@ -3,7 +3,7 @@ import {
   AdminCategory,
   Category,
   DrawingDb,
-  FileInfo,
+  Image,
   PaintingDb,
   Post,
   SculptureDb,
@@ -13,12 +13,12 @@ import { getNoCategory, transformValueToKey } from "~/utils/commonUtils";
 
 export const createPaintingData = (
   formData: FormData,
-  fileInfos: FileInfo[] | null,
-) => getCommonData(formData, fileInfos);
-export const createDrawingData = (
-  formData: FormData,
-  fileInfos: FileInfo[] | null,
-) => getCommonData(formData, fileInfos);
+  images: Image[] | null,
+) => getCommonData(formData, images);
+
+export const createDrawingData = (formData: FormData, images: Image[] | null) =>
+  getCommonData(formData, images);
+
 export const createSculptureData = (formData: FormData) => {
   const rawFormData = Object.fromEntries(formData);
   const common = getCommonData(formData, null);
@@ -27,16 +27,17 @@ export const createSculptureData = (formData: FormData) => {
     length: Number(rawFormData.length as string),
   };
 };
-const getCommonData = (formData: FormData, fileInfos: FileInfo[] | null) => {
+
+const getCommonData = (formData: FormData, images: Image[] | null) => {
   const rawFormData = Object.fromEntries(formData);
   const categoryId = Number(rawFormData.categoryId as string);
   const price = rawFormData.price as string;
 
-  const file = fileInfos
+  const file = images
     ? {
-        imageFilename: fileInfos[0].filename,
-        imageHeight: fileInfos[0].height,
-        imageWidth: fileInfos[0].width,
+        imageFilename: images[0].filename,
+        imageHeight: images[0].height,
+        imageWidth: images[0].width,
       }
     : {};
   return {

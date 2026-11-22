@@ -8,10 +8,17 @@ import { WorkErrorComponent } from "~/components/WorkError";
 import { getPostFn } from "~/server-functions/posts";
 import Gallery from "~/components/image/gallery/gallery";
 import s from "~/styles/page.module.css";
-import FormattedPhoto from "~/components/image/formattedPhoto";
 import { TYPE } from "~/db/schema";
 import { KEY_META } from "~/constants/admin";
 import { seo } from "~/utils/seo";
+import FormattedImage from "~/components/image/formattedImage";
+import React, { useMemo, useState } from "react";
+import Lightbox from "~/components/image/lightbox/lightbox";
+import {
+  getGalleryDataForPost,
+  getSlide,
+  splitImages,
+} from "~/utils/imageUtils";
 
 export const Route = createFileRoute("/posts/$postId")({
   loader: ({ params: { postId } }) => getPostFn({ data: { id: postId } }),
@@ -41,24 +48,48 @@ export const Route = createFileRoute("/posts/$postId")({
 function RouteComponent() {
   const post = Route.useLoaderData();
   const { metas } = useRouteContext({ from: rootRouteId });
-  const mainImage = post.images.filter((image) => image.isMain);
-  const hasImageForGallery = post.images.length > mainImage.length;
+  const owner = metas.get(KEY_META.OWNER);
+  const { mainImages, images } = splitImages(post.images);
+  const [index, setIndex] = useState(-1);
+
+  const alt = `Photo du post "${post.title}" de ${owner}`;
+  const mainSlide = useMemo(
+    () =>
+      getSlide(post.type, mainImages[0], alt, {
+        title: post.title,
+        year: post.date.getFullYear(),
+      }),
+    [post],
+  );
+  const galleryData = useMemo(
+    () =>
+      getGalleryDataForPost(images, alt, {
+        title: post.title,
+        year: post.date.getFullYear(),
+      }),
+    [post, owner],
+  );
 
   return (
     <article className={s.postContainer}>
-      {mainImage.length > 0 && (
-        <FormattedPhoto
-          folder={TYPE.POST}
-          filename={mainImage[0].filename}
-          width={mainImage[0].width}
-          height={mainImage[0].height}
-          alt={`Photo du post "${post.title}" de ${metas.get(KEY_META.OWNER)}`}
-          displayMaxVW={{ small: 65, large: 30 }}
-          displayMaxVH={{ small: 35, large: 50 }}
-          withLightbox={true}
-          title={post.title}
-          year={post.date.getFullYear()}
-        />
+      {mainImages.length > 0 && (
+        <>
+          <FormattedImage
+            folder={TYPE.POST}
+            filename={mainImages[0].filename}
+            width={mainImages[0].width}
+            height={mainImages[0].height}
+            displayW={{ small: 65, large: 30 }}
+            displayH={{ small: 35, large: 50 }}
+            setIndex={() => setIndex(1)}
+            alt={alt}
+          />
+          <Lightbox
+            slides={[mainSlide]}
+            index={index}
+            onClose={() => setIndex(-1)}
+          />
+        </>
       )}
       <div className={s.postInfo}>
         <h2>{post.title}</h2>
@@ -68,7 +99,7 @@ function RouteComponent() {
           {post.text}
         </p>
       </div>
-      {hasImageForGallery && <Gallery items={[post]} />}
+      {images.length > 0 && <Gallery galleryData={galleryData} />}
     </article>
   );
 }

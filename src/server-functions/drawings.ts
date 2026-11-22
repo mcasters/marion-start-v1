@@ -142,8 +142,8 @@ export const createDrawingFn = createServerFn({ method: "POST" })
           isError: true,
         };
 
-      const fileInfos = await handleAddFiles(TYPE.DRAWING, formData);
-      const data = createDrawingData(formData, fileInfos);
+      const images = await handleAddFiles(TYPE.DRAWING, formData);
+      const data = createDrawingData(formData, images);
       await db.insert(drawing).values(data);
 
       return { message: `Dessin ajouté`, isError: false };
@@ -188,8 +188,8 @@ export const updateDrawingFn = createServerFn({ method: "POST" })
           })
           .where(eq(drawingCategory.imageFilename, itemToUpdate.imageFilename));
 
-      const fileInfos = await handleAddFiles(type, formData);
-      const data = createDrawingData(formData, fileInfos);
+      const images = await handleAddFiles(type, formData);
+      const data = createDrawingData(formData, images);
       await db.update(drawing).set(data).where(eq(drawing.id, id));
 
       const filenamesDeleted = await handleRemoveFiles(type, formData);

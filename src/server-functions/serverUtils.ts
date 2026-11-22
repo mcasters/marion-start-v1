@@ -4,7 +4,7 @@ import { join } from "path";
 import { transformValueToKey } from "~/utils/commonUtils";
 import { IMAGE } from "~/constants/image";
 import { TYPE } from "~/db/schema";
-import { FileInfo } from "~/lib/type";
+import { Image } from "~/lib/type";
 
 const serverLibraryPath = process.env.PHOTOS_PATH;
 const copyright = process.env.TITLE || "";
@@ -31,6 +31,7 @@ export const resizeAndSaveImages = async (
 
   const sharpStream = sharp({ failOn: "none" });
   const promises = [];
+
   promises.push(
     sharpStream
       .clone()
@@ -125,22 +126,22 @@ export const deleteFile = (dir: string, filename: string) => {
 export const handleAddFiles = async (
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING | TYPE.POST,
   formData: FormData,
-): Promise<FileInfo[] | null> => {
-  const fileInfos: FileInfo[] = [];
+): Promise<Image[] | null> => {
+  const fileInfos: Image[] = [];
   const dir = getDir(type);
   const title = formData.get("title") as string;
   const mainFileToAdd = formData.get("mainFileToAdd") as File;
   const filesToAdd = formData.getAll("filesToAdd") as File[];
   if (type === TYPE.POST && mainFileToAdd.size > 0)
     fileInfos.push(
-      <FileInfo>await resizeAndSaveImages(mainFileToAdd, title, dir, true),
+      <Image>await resizeAndSaveImages(mainFileToAdd, title, dir, true),
     );
 
   if (filesToAdd.length) {
     for await (const file of filesToAdd) {
       if (file.size > 0)
         fileInfos.push(
-          <FileInfo>await resizeAndSaveImages(file, title, dir, false),
+          <Image>await resizeAndSaveImages(file, title, dir, false),
         );
     }
   }

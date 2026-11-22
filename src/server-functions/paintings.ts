@@ -141,8 +141,8 @@ export const createPaintingFn = createServerFn({ method: "POST" })
           isError: true,
         };
 
-      const fileInfos = await handleAddFiles(TYPE.PAINTING, formData);
-      const data = createPaintingData(formData, fileInfos);
+      const images = await handleAddFiles(TYPE.PAINTING, formData);
+      const data = createPaintingData(formData, images);
       await db.insert(painting).values(data);
 
       return { message: `Peinture ajoutée`, isError: false };
@@ -189,8 +189,8 @@ export const updatePaintingFn = createServerFn({ method: "POST" })
             eq(paintingCategory.imageFilename, itemToUpdate.imageFilename),
           );
 
-      const fileInfos = await handleAddFiles(type, formData);
-      const data = createPaintingData(formData, fileInfos);
+      const images = await handleAddFiles(type, formData);
+      const data = createPaintingData(formData, images);
       await db.update(painting).set(data).where(eq(painting.id, id));
 
       const filenamesDeleted = await handleRemoveFiles(type, formData);
