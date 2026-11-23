@@ -24,7 +24,7 @@ export default function Gallery({ galleryData }: Props) {
           const ratio = image.width / image.height;
           return (
             <img
-              key={`${i}`}
+              key={i}
               sizes={`auto, (max-width: 768px) ${(ratio * rowHeight_sm).toFixed(0)}vh, ${(ratio * rowHeight_md).toFixed(0)}vh`}
               srcSet={`/images/${image.type}/sm/${image.filename} 384w, /images/${image.type}/md/${image.filename} 640w`}
               src={`/images/${image.type}/sm/${image.filename}`}

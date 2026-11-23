@@ -30,8 +30,6 @@ export const THEME_TARGET_LABEL = {
   linkHover: "Lien pointé*",
 };
 
-export const COOKIE_NAME = "adminSession";
-
 export const KEY_META = {
   OWNER: "owner",
   SITE_EMAIL: "siteEmail",

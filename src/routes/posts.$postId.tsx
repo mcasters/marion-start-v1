@@ -49,10 +49,11 @@ function RouteComponent() {
   const post = Route.useLoaderData();
   const { metas } = useRouteContext({ from: rootRouteId });
   const owner = metas.get(KEY_META.OWNER);
-  const { mainImages, images } = splitImages(post.images);
   const [index, setIndex] = useState(-1);
-
   const alt = `Photo du post "${post.title}" de ${owner}`;
+
+  const { mainImages, images } = splitImages(post.images);
+
   const mainSlide = useMemo(
     () =>
       getSlide(post.type, mainImages[0], alt, {

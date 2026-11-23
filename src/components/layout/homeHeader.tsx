@@ -1,4 +1,4 @@
-import { LAYOUT as L } from "~/constants/layout.js";
+import { LAYOUT as L } from "~/constants";
 import Nav_1 from "~/components/layout/nav_1/nav_1";
 import Nav_2 from "~/components/layout/nav_2/nav_2";
 import s from "./layout.module.css";

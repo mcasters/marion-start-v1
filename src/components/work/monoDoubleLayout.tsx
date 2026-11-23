@@ -1,4 +1,4 @@
-import s from "./workLayout.module.css";
+import s from "./monDoubleLayout.module.css";
 import { Layout, Work } from "~/lib/type";
 import React, { useMemo, useState } from "react";
 import Lightbox from "~/components/image/lightbox/lightbox";
@@ -12,7 +12,7 @@ interface Props {
   layout: Layout.MONO | Layout.DOUBLE | Layout.SCULPTURE;
   owner: string | undefined;
 }
-export default function WorkLayout({ work, layout, owner }: Props) {
+export default function MonoDoubleLayout({ work, layout, owner }: Props) {
   const [index, setIndex] = useState(-1);
   const alt = `${work.title} - ${work.type} de ${owner}`;
   const slides = useMemo(

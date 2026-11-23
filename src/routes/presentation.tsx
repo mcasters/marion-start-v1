@@ -2,10 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getPresentationContentFn } from "~/server-functions/content";
 import { LABEL } from "~/db/schema";
 import s from "~/styles/page.module.css";
-import FormattedPhoto from "~/components/image/formattedPhoto";
 import { KEY_META } from "~/constants/admin";
 import { seo } from "~/utils/seo";
-import { IMAGE_SIZES } from "~/constants/image";
 import FormattedImage from "~/components/image/formattedImage";
 import React from "react";
 
