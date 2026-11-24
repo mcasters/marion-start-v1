@@ -14,15 +14,15 @@ export default function ThemeSelect() {
     setWorkTheme({ ...workTheme, isActive: true } as Theme);
     setThemes(
       themes.map((t) => {
-        return t.id !== workTheme.id && t.isActive === true
+        return t.id !== workTheme.id && t.isActive
           ? ({ ...t, isActive: false } as Theme)
           : t.id === workTheme.id
             ? ({ ...t, isActive: true } as Theme)
             : t;
       }),
     );
-    router.invalidate();
     alert(res.message, res.isError);
+    await router.invalidate();
   };
 
   return (

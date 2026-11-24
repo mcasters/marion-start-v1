@@ -2,7 +2,11 @@ import React, { useState } from "react";
 import s from "~/components/admin/admin.module.css";
 import { getWorkLayout } from "~/utils/commonUtils";
 import { TYPE } from "~/db/schema";
-import { rootRouteId, useRouteContext } from "@tanstack/react-router";
+import {
+  rootRouteId,
+  useRouteContext,
+  useRouter,
+} from "@tanstack/react-router";
 import { updateMetaFn } from "~/server-functions/meta";
 import { useAlert } from "~/components/admin/context/alertProvider";
 
@@ -13,6 +17,7 @@ type Props = {
 export default function WorkLayoutForm({ type }: Props) {
   const { metas } = useRouteContext({ from: rootRouteId });
   const alert = useAlert();
+  const router = useRouter();
   const [itemLayout, itemDarkBackground] = getWorkLayout(metas, type);
   const [layout, setLayout] = useState<string>(itemLayout.toString());
   const [darkBackground, setDarkBackground] = useState<boolean>(
@@ -34,6 +39,7 @@ export default function WorkLayoutForm({ type }: Props) {
       },
     });
     alert(res.message, res.isError);
+    await router.invalidate();
   };
 
   return (

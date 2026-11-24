@@ -37,7 +37,7 @@ export default function ImagesForm({
   const action = async (formData: FormData) => {
     const res = await updateImageContentFn({ data: formData });
     alert(res.message, res.isError);
-    router.invalidate();
+    await router.invalidate();
     reset();
   };
 

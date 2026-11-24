@@ -69,8 +69,8 @@ export default function ChatMessage({ message, editableMessage }: Props) {
                 <button
                   onClick={async () => {
                     await deleteMessageFn({ data: { id: message.id } });
-                    router.invalidate();
                     editableMessage.openMenu(false);
+                    await router.invalidate();
                   }}
                   className={s.menuItemButton}
                 >

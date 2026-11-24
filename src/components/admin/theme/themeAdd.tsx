@@ -2,11 +2,13 @@ import { useState } from "react";
 import { createThemeFn } from "~/server-functions/theme";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import { useAlert } from "~/components/admin/context/alertProvider";
+import { useRouter } from "@tanstack/react-router";
 
 export default function ThemeAdd() {
   const { workTheme, setWorkTheme, setThemes, themes, setIsSaved } =
     useAdminContext();
   const alert = useAlert();
+  const router = useRouter();
   const [themeName, setThemeName] = useState<string>("");
 
   const handleAdd = async () => {
@@ -26,6 +28,7 @@ export default function ThemeAdd() {
         setThemeName("");
       }
       alert(message, isError);
+      await router.invalidate();
     }
   };
 

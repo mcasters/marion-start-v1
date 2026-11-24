@@ -7,12 +7,20 @@ export const Route = createFileRoute("/images/$")({
     handlers: {
       GET: async ({ params }) => {
         const { _splat } = params;
-        const filepath = path.join(`${process.env.PHOTOS_PATH!}`, _splat ?? "");
+
+        const baseDir = path.resolve(process.env.PHOTOS_PATH!);
+        const filepath = path.resolve(baseDir, _splat ?? "");
+
+        if (!filepath.startsWith(baseDir + path.sep)) {
+          return Response.json({ error: "Access denied" }, { status: 403 });
+        }
+
         try {
           const buffer = await fs.promises.readFile(filepath);
           return new Response(buffer, {
             headers: {
               "content-type": "image/jpeg",
+              "cache-control": "public, max-age=31536000, immutable",
             },
           });
         } catch (e) {

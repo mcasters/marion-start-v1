@@ -2,11 +2,13 @@ import { THEME } from "~/constants/admin";
 import { updateThemeFn } from "~/server-functions/theme";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
+import { useRouter } from "@tanstack/react-router";
 
 export default function ThemeUpdate() {
   const { workTheme, setIsSaved, isSaved, setThemes, themes } =
     useAdminContext();
   const alert = useAlert();
+  const router = useRouter();
 
   const handleUpdate = async () => {
     const res = await updateThemeFn({ data: workTheme });
@@ -18,6 +20,7 @@ export default function ThemeUpdate() {
       setIsSaved(true);
     }
     alert(res.message, res.isError);
+    await router.invalidate();
   };
 
   return (

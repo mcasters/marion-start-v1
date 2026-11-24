@@ -37,8 +37,8 @@ export function TextForm({
     const res = isMeta
       ? await updateMetaFn({ data: { key: dbKey as KeyMeta, text: _text } })
       : await updateContentFn({ data: { key: dbKey as LABEL, text: _text } });
-    router.invalidate();
     alert(res.message, res.isError);
+    await router.invalidate();
   };
 
   return (

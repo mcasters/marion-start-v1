@@ -36,7 +36,7 @@ export default function ChatMessages({ dbMessages }: Props) {
         : await addMessageFn({ data: formData });
     if (!res.isError) {
       setMessage(getEmptyMessage());
-      router.invalidate();
+      await router.invalidate();
     }
   };
 

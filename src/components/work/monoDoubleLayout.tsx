@@ -1,4 +1,4 @@
-import s from "./monDoubleLayout.module.css";
+import s from "./monoDoubleLayout.module.css";
 import { Layout, Work } from "~/lib/type";
 import React, { useMemo, useState } from "react";
 import Lightbox from "~/components/image/lightbox/lightbox";

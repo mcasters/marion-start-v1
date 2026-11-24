@@ -22,7 +22,7 @@ export default function PostForm({ post, onClose }: Props) {
   const action = async (formData: FormData) => {
     const { message, isError } = await fn({ data: formData });
     alert(message, isError);
-    router.invalidate();
+    await router.invalidate();
     if (!isError) onClose();
   };
 

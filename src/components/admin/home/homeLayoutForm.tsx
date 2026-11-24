@@ -4,11 +4,16 @@ import { getHomeLayout } from "~/utils/commonUtils";
 import { KEY_META } from "~/constants/admin";
 import { updateMetaFn } from "~/server-functions/meta";
 import { useAlert } from "~/components/admin/context/alertProvider";
-import { rootRouteId, useRouteContext } from "@tanstack/react-router";
+import {
+  rootRouteId,
+  useRouteContext,
+  useRouter,
+} from "@tanstack/react-router";
 
 export function HomeLayoutForm() {
   const { metas } = useRouteContext({ from: rootRouteId });
   const alert = useAlert();
+  const router = useRouter();
   const [value, setValue] = useState<string>(getHomeLayout(metas).toString());
 
   const handleChange = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -19,6 +24,7 @@ export function HomeLayoutForm() {
       data: { key: KEY_META.HOME_LAYOUT, text: value },
     });
     alert(res.message, res.isError);
+    await router.invalidate();
   };
 
   return (
