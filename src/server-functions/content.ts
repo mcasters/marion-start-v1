@@ -178,16 +178,16 @@ const saveContentImage = async (
 
   for await (const file of filesToAdd) {
     if (file.size > 0) {
-      const fileInfo = await resizeAndSaveImages(
+      const image = await resizeAndSaveImages(
         file,
         title,
         getMiscellaneousDir(),
       );
-      if (fileInfo)
+      if (image)
         await db.insert(contentImage).values({
-          filename: fileInfo.filename,
-          width: fileInfo.width,
-          height: fileInfo.height,
+          filename: image.filename,
+          width: image.width,
+          height: image.height,
           isMain,
           contentId: contentToUpdateId,
         });

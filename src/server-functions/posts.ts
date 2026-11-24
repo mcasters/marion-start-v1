@@ -59,12 +59,12 @@ export const createPostFn = createServerFn({ method: "POST" })
       const data = createPostData(formData);
       const newId = await db.insert(post).values(data).$returningId();
 
-      const fileInfos = await handleAddFiles(TYPE.POST, formData);
-      if (fileInfos) {
-        const images = fileInfos.map((fileInfo) => {
-          return { ...fileInfo, postId: newId[0].id };
+      const images = await handleAddFiles(TYPE.POST, formData);
+      if (images) {
+        const imagesWithId = images.map((image) => {
+          return { ...image, postId: newId[0].id };
         });
-        await db.insert(postImage).values(images);
+        await db.insert(postImage).values(imagesWithId);
       }
 
       return { message: `Post ajouté`, isError: false };
@@ -105,12 +105,12 @@ export const updatePostFn = createServerFn({ method: "POST" })
       const data = createPostData(formData);
       await db.update(post).set(data).where(eq(post.id, id));
 
-      const fileInfos = await handleAddFiles(type, formData);
-      if (fileInfos) {
-        const images = fileInfos.map((fileInfo) => {
-          return { ...fileInfo, postId: id };
+      const images = await handleAddFiles(type, formData);
+      if (images) {
+        const imagesWithId = images.map((image) => {
+          return { ...image, postId: id };
         });
-        await db.insert(postImage).values(images);
+        await db.insert(postImage).values(imagesWithId);
       }
 
       const filenamesDeleted = await handleRemoveFiles(type, formData);

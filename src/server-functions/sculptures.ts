@@ -166,8 +166,8 @@ export const createSculptureFn = createServerFn({ method: "POST" })
 
       const images = await handleAddFiles(TYPE.SCULPTURE, formData);
       if (images) {
-        const imagesWithId = images.map((fileInfo) => {
-          return { ...fileInfo, sculptureId: newId[0].id };
+        const imagesWithId = images.map((image) => {
+          return { ...image, sculptureId: newId[0].id };
         });
         await db.insert(sculptureImage).values(imagesWithId);
       }
@@ -226,8 +226,8 @@ export const updateSculptureFn = createServerFn({ method: "POST" })
 
       const images = await handleAddFiles(type, formData);
       if (images) {
-        const imagesWithId = images.map((fileInfo) => {
-          return { ...fileInfo, sculptureId: id };
+        const imagesWithId = images.map((image) => {
+          return { ...image, sculptureId: id };
         });
         await db.insert(sculptureImage).values(imagesWithId);
       }

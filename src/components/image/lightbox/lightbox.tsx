@@ -17,6 +17,7 @@ export default function Lightbox({ slides, index, onClose }: Props) {
   const { structTheme } = useRouteContext({ from: rootRouteId });
   return (
     <YetLightbox
+
       className={s.lightbox}
       index={index}
       open={index >= 0}

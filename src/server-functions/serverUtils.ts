@@ -127,25 +127,23 @@ export const handleAddFiles = async (
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING | TYPE.POST,
   formData: FormData,
 ): Promise<Image[] | null> => {
-  const fileInfos: Image[] = [];
+  const images: Image[] = [];
   const dir = getDir(type);
   const title = formData.get("title") as string;
   const mainFileToAdd = formData.get("mainFileToAdd") as File;
   const filesToAdd = formData.getAll("filesToAdd") as File[];
   if (type === TYPE.POST && mainFileToAdd.size > 0)
-    fileInfos.push(
+    images.push(
       <Image>await resizeAndSaveImages(mainFileToAdd, title, dir, true),
     );
 
   if (filesToAdd.length) {
     for await (const file of filesToAdd) {
       if (file.size > 0)
-        fileInfos.push(
-          <Image>await resizeAndSaveImages(file, title, dir, false),
-        );
+        images.push(<Image>await resizeAndSaveImages(file, title, dir, false));
     }
   }
-  return fileInfos.length > 0 ? fileInfos : null;
+  return images.length > 0 ? images : null;
 };
 
 export const handleRemoveFiles = async (
