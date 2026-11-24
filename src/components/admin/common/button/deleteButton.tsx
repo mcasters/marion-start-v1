@@ -28,7 +28,7 @@ export default function DeleteButton({
               if (confirm("Sûr de vouloir supprimer ?")) {
                 const res = await deleteFn();
                 alert(res.message, res.isError);
-                router.invalidate();
+                await router.invalidate();
               }
             }
           : onDelete

@@ -233,7 +233,7 @@ export const postImage = mysqlTable(
     isMain: boolean().default(false).notNull(),
     postId: int()
       .notNull()
-      .references(() => post.id),
+      .references(() => post.id, { onDelete: "cascade" }),
   },
   (table) => [
     index("PostImage_postId_key").on(table.postId),
@@ -319,7 +319,7 @@ export const sculptureImage = mysqlTable(
     isMain: boolean().default(false).notNull(),
     sculptureId: int()
       .notNull()
-      .references(() => sculpture.id),
+      .references(() => sculpture.id, { onDelete: "cascade" }),
   },
   (table) => [
     index("SculptureImage_sculptureId_key").on(table.sculptureId),
