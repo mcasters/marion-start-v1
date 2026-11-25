@@ -18,6 +18,7 @@ export enum TYPE {
   POST = "post",
   DRAWING = "dessin",
   CATEGORY = "catégorie",
+  MISCELLANEOUS = "miscellaneous",
 }
 
 export enum LABEL {
@@ -39,6 +40,10 @@ export const content = mysqlTable(
     text: longtext().notNull(),
     label: mysqlEnum(LABEL).notNull(),
     title: varchar({ length: 191 }),
+    type: varchar({ length: 191 })
+      .$type<TYPE.MISCELLANEOUS>()
+      .default(TYPE.MISCELLANEOUS)
+      .notNull(),
   },
   (table) => [unique("Content_label_key").on(table.label)],
 );

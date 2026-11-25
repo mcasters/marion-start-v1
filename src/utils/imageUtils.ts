@@ -6,9 +6,8 @@ import {
   Slide,
   Work,
 } from "~/lib/type";
-import { FILE_TYPES, IMAGE } from "~/constants/image";
+import { IMAGE } from "~/constants/image";
 import { MESSAGE } from "~/constants/admin";
-import Resizer from "~/utils/resizer";
 import { TYPE } from "~/db/schema";
 
 export const splitImages = (
@@ -24,27 +23,27 @@ export const splitImages = (
 };
 
 export const getSlide = (
-  folder: string,
+  type: TYPE.POST | TYPE.PAINTING | TYPE.DRAWING | TYPE.SCULPTURE,
   image: Image,
   alt: string,
   infos: Infos,
 ): Slide => {
   const ratio = image.width / image.height;
   return {
-    src: `/images/${folder}/${image.filename}`,
+    src: `/images/${type}/${image.filename}`,
     srcSet: [
       {
-        src: `/images/${folder}/sm/${image.filename}`,
+        src: `/images/${type}/sm/${image.filename}`,
         width: IMAGE.SM_PX,
         height: Math.round(IMAGE.SM_PX / ratio),
       },
       {
-        src: `/images/${folder}/md/${image.filename}`,
+        src: `/images/${type}/md/${image.filename}`,
         width: IMAGE.MD_PX,
         height: Math.round(IMAGE.MD_PX / ratio),
       },
       {
-        src: `/images/${folder}/${image.filename}`,
+        src: `/images/${type}/${image.filename}`,
         width: image.width,
         height: image.height,
       },
@@ -119,11 +118,9 @@ export const validateFile = async (
   increaseWeight: (arg0: number) => number,
   acceptSmallImage: boolean,
 ): Promise<{ message: string; isError: boolean }> => {
-  if (!FILE_TYPES.includes(file.type))
-    return { message: MESSAGE.error_imageType, isError: true };
-
+  const maxSizeMo = 30;
   const weight = increaseWeight(file.size);
-  if (weight > 30000000) {
+  if (weight > maxSizeMo * 1024 * 1024) {
     return { message: MESSAGE.error_sizeUpload, isError: true };
   }
 
@@ -137,39 +134,3 @@ export const validateFile = async (
   }
   return { message: "OK", isError: false };
 };
-
-export const resizer = (
-  file: File,
-  quality: number,
-  maxDim: number,
-): Promise<File> =>
-  new Promise((resolve) => {
-    Resizer.imageFileResizer(
-      file,
-      maxDim,
-      maxDim,
-      "jpeg",
-      quality,
-      (file: File) => {
-        resolve(file);
-      },
-      "file",
-    );
-  });
-
-export async function resizeFile({
-  file,
-  maxDim,
-  maxSize = 150000,
-  quality = 100,
-}: {
-  file: File;
-  maxDim: number;
-  maxSize?: number;
-  quality?: number;
-}): Promise<File> {
-  const resizedFile = await resizer(file, quality, maxDim);
-  return resizedFile.size > maxSize && quality >= 10
-    ? resizeFile({ file, maxDim, maxSize, quality: quality - 8 })
-    : resizedFile;
-}

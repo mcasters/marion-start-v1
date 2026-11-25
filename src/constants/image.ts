@@ -11,7 +11,12 @@ export const IMAGE = {
   MAX_PX: 2000,
 };
 
-export const FILE_TYPES = ["image/jpeg", "image/png"];
+export const MIME_TYPES: Record<string, string> = {
+  ".webp": "image/webp",
+  ".jpeg": "image/jpeg",
+  ".jpg": "image/jpeg",
+  ".png": "image/png",
+};
 
 export const IMAGE_SIZES = {
   [Layout.MONO]: {

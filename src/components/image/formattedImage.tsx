@@ -1,6 +1,6 @@
+import type { ComponentProps } from "react";
 import React from "react";
 import s from "./responsiveImage.module.css";
-import type { ComponentProps } from "react";
 
 interface FormattedImageProps extends ComponentProps<"img"> {
   folder: string;
@@ -59,6 +59,7 @@ export default function FormattedImage({
       onClick={setIndex}
       title={withLightbox ? "Agrandir" : ""}
       loading="lazy"
+      decoding="async"
     />
   );
 }

@@ -36,6 +36,7 @@ export default function Gallery({ galleryData }: Props) {
               onClick={() => setIndex(i)}
               title="Agrandir"
               loading="lazy"
+              decoding="async"
             />
           );
         })}

@@ -1,10 +1,9 @@
 import { db } from "~/db";
-import { content, contentImage, LABEL } from "~/db/schema";
+import { content, contentImage, LABEL, TYPE } from "~/db/schema";
 import { eq } from "drizzle-orm";
 import { createServerFn } from "@tanstack/react-start";
 import {
   deleteFile,
-  getMiscellaneousDir,
   resizeAndSaveImages,
 } from "~/server-functions/serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
@@ -181,7 +180,8 @@ const saveContentImage = async (
       const image = await resizeAndSaveImages(
         file,
         title,
-        getMiscellaneousDir(),
+        TYPE.MISCELLANEOUS,
+        isMain,
       );
       if (image)
         await db.insert(contentImage).values({
@@ -196,6 +196,6 @@ const saveContentImage = async (
 };
 
 const deleteImageContent = async (filename: string) => {
-  deleteFile(getMiscellaneousDir(), filename);
+  await deleteFile(TYPE.MISCELLANEOUS, filename);
   await db.delete(contentImage).where(eq(contentImage.filename, filename));
 };

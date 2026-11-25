@@ -11,7 +11,6 @@ import ArrowDown from "~/components/icons/arrowDown";
 import DeleteButton from "~/components/admin/common/button/deleteButton";
 import { validateFile } from "~/utils/imageUtils";
 import { useAlert } from "~/components/admin/context/alertProvider";
-import { FILE_TYPES } from "~/constants/image";
 
 interface Props extends HTMLProps<HTMLInputElement> {
   filesPath: string[];
@@ -53,10 +52,10 @@ export default function ImageInput({
   };
 
   const handleAdd = async (e: ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files || [];
-    if (files.length === 0) return;
+    const files = e.target.files;
+    if (!files) return;
 
-    let resizedFiles: File[] = [];
+    let validatedFiles: File[] = [];
     let weight = 0;
     const increaseWeight = (size: number) => (weight += size);
     for await (const file of files) {
@@ -66,17 +65,17 @@ export default function ImageInput({
         alert(result.message, result.isError, 5000);
         return;
       }
-      resizedFiles.push(file);
+      validatedFiles.push(file);
     }
 
     if (!isMultiple) {
-      setNewFiles(resizedFiles);
+      setNewFiles(validatedFiles);
       if (filesPath.length)
         setFilenamesToDelete([
           filesPath[0].substring(filesPath[0].lastIndexOf("/") + 1),
         ]);
     } else {
-      setNewFiles((prev) => [...prev, ...resizedFiles]);
+      setNewFiles((prev) => [...prev, ...validatedFiles]);
     }
     if (onChange) onChange();
   };
@@ -98,7 +97,7 @@ export default function ImageInput({
         >
           {newFiles.map((file, i) => (
             <div key={i} className={s.imageWrapper}>
-              <SizedImage
+              <Thumbnail
                 src={URL.createObjectURL(file)}
                 width={100}
                 height={100}
@@ -112,7 +111,7 @@ export default function ImageInput({
         <div>
           {`Glisser ${isMultiple ? "les" : "la"} photo${isMultiple ? "s" : ""} ou cliquer`}
           <br />
-          <small>(jpeg, jpg ou png)</small>
+          <small>(jpeg, jpg, png, webp ou tiff)</small>
         </div>
         <input
           ref={inputRef}
@@ -120,7 +119,7 @@ export default function ImageInput({
           name={isMain ? "mainFileToAdd" : "filesToAdd"}
           onChange={handleAdd}
           multiple={isMultiple}
-          accept={FILE_TYPES.toString()}
+          accept="image/jpeg,image/png,image/webp,image/tiff,.tiff,.tif"
           className={s.input}
           required={required && !newFiles.length && !filesPath.length}
         />
@@ -146,7 +145,7 @@ export default function ImageInput({
           )
             return (
               <div key={i} className={s.imageWrapper}>
-                <SizedImage src={filepath} />
+                <Thumbnail src={filepath} />
                 <DeleteButton onDelete={() => handleDelete(filepath)} />
               </div>
             );
@@ -156,7 +155,7 @@ export default function ImageInput({
   );
 }
 
-const SizedImage = ({
+const Thumbnail = ({
   src,
   width = 150,
   height = 150,
