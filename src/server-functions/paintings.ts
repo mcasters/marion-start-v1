@@ -187,9 +187,8 @@ export const updatePaintingFn = createServerFn({ method: "POST" })
     const id = Number(rawFormData.id);
     const title = String(rawFormData.title ?? "").trim();
     const fileToAdd = formData.get("filesToAdd") as File | null;
+    const oldCategoryId = Number(rawFormData.oldCategoryId) || null;
     let image: Image | null = null;
-
-    console.log("//// ", formData);
 
     try {
       const toUpdate = await db.query.painting.findFirst({ where: { id } });
@@ -220,6 +219,12 @@ export const updatePaintingFn = createServerFn({ method: "POST" })
           .set({ imageFilename: "" })
           .where(eq(paintingCategory.imageFilename, toUpdate.imageFilename));
       }
+
+      if (oldCategoryId)
+        await db
+          .update(paintingCategory)
+          .set({ imageFilename: "" })
+          .where(eq(paintingCategory.imageFilename, toUpdate.imageFilename));
 
       return { message: "Peinture modifiée", isError: false };
     } catch (err) {

@@ -187,6 +187,7 @@ export const updateDrawingFn = createServerFn({ method: "POST" })
     const id = Number(rawFormData.id);
     const title = String(rawFormData.title ?? "").trim();
     const fileToAdd = formData.get("filesToAdd") as File | null;
+    const oldCategoryId = Number(rawFormData.oldCategoryId) || null;
     let image: Image | null = null;
 
     try {
@@ -222,6 +223,12 @@ export const updateDrawingFn = createServerFn({ method: "POST" })
           .set({ imageFilename: "" })
           .where(eq(drawingCategory.imageFilename, toUpdate.imageFilename));
       }
+
+      if (oldCategoryId)
+        await db
+          .update(drawingCategory)
+          .set({ imageFilename: "" })
+          .where(eq(drawingCategory.imageFilename, toUpdate.imageFilename));
 
       return { message: "Dessin modifié", isError: false };
     } catch (err) {
