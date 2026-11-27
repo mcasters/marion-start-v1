@@ -1,4 +1,4 @@
-import { post, postImage, sculptureImage, TYPE } from "~/db/schema";
+import { post, postImage, TYPE } from "~/db/schema";
 import {
   AdminCategory,
   Category,
@@ -7,6 +7,7 @@ import {
   PaintingDb,
   Post,
   SculptureDb,
+  SculptureImageDb,
   Work,
 } from "~/lib/type";
 import { getNoCategory, transformValueToKey } from "~/utils/commonUtils";
@@ -95,27 +96,21 @@ export const createWorkObject = (data: PaintingDb | DrawingDb): Work => {
 };
 
 export const createSculptureWorkObject = (
-  rows: {
-    sculpture: SculptureDb;
-    sculptureImage: typeof sculptureImage.$inferSelect;
-  }[],
+  sculptures: SculptureDb[],
+  sculptureImage: SculptureImageDb[],
 ): Work[] => {
-  let map: Map<number, Work> = new Map();
 
-  rows.reduce<Map<number, Work>>((acc, row) => {
-    const { id, ...rest } = row.sculpture;
-    const image = row.sculptureImage;
+  const imagesBySculpture = new Map<number, Image[]>();
+  for (const image of sculptureImage) {
+    const list = imagesBySculpture.get(image.sculptureId) ?? [];
+    list.push(image);
+    imagesBySculpture.set(image.sculptureId, list);
+  }
 
-    if (!acc.get(id)) {
-      acc.set(id, { ...rest, id, images: [] });
-    }
-    if (image) {
-      acc.get(id)?.images.push(image);
-    }
-    return acc;
-  }, map);
-
-  return [...map.values()];
+  return sculptures.map((s) => ({
+    ...s,
+    images: imagesBySculpture.get(s.id) ?? [],
+  }))
 };
 
 export const createPostObject = (

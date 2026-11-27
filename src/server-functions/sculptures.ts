@@ -7,17 +7,7 @@ import {
 } from "~/db/schema";
 import { Image, SculptureCategory } from "~/lib/type";
 import { getNoCategory } from "~/utils/commonUtils";
-import {
-  and,
-  asc,
-  desc,
-  eq,
-  getColumns,
-  gte,
-  inArray,
-  isNull,
-  lte,
-} from "drizzle-orm";
+import { asc, eq, inArray } from "drizzle-orm";
 import {
   createAdminCategoryObjects,
   createCategoryData,
@@ -67,64 +57,78 @@ export const getSculptureCategoriesFn = createServerFn().handler(
 export const getSculptureByYearFn = createServerFn({ method: "POST" })
   .validator((d: string) => d)
   .handler(async ({ data }) => {
-    const rows = await db
-      .select({
-        sculpture: sculpture,
-        sculptureImage: sculptureImage,
-      })
-      .from(sculpture)
-      .where(
-        and(
-          gte(sculpture.date, new Date(`${data}-01-01`)),
-          lte(sculpture.date, new Date(`${data}-12-31`)),
-        ),
-      )
-      .innerJoin(sculptureImage, eq(sculptureImage.sculptureId, sculpture.id))
-      .orderBy(asc(sculpture.date));
+    const sculptures = await db.query.sculpture.findMany({
+      columns: { createdAt: false },
+      where: {
+        date: {
+          AND: [
+            { gte: new Date(`${data}-01-01`) },
+            { lte: new Date(`${data}-12-31`) },
+          ],
+        },
+      },
+      orderBy: { date: "asc" },
+    });
 
-    if (rows.length === 0) throw notFound();
+    if (sculptures.length === 0) throw notFound();
 
-    const works = createSculptureWorkObject(rows);
+    const ids = sculptures.map((s) => s.id);
+    const images = await db.query.sculptureImage.findMany({
+      where: {
+        sculptureId: { OR: ids },
+      },
+    });
+
+    const works = createSculptureWorkObject(sculptures, images);
     return { works, year: data };
   });
 
 export const getSculptureByCategoryFn = createServerFn({ method: "POST" })
   .validator((d: string) => d)
   .handler(async ({ data }) => {
-    const { createdAt, ...rest } = getColumns(sculpture);
     let category: SculptureCategory | undefined;
-    let rows;
+    let sculptures, images;
 
     if (data === "no-category") {
       category = getNoCategory(TYPE.SCULPTURE) as SculptureCategory;
-      rows = await db
-        .select({
-          sculpture: { ...rest },
-          sculptureImage: sculptureImage,
-        })
-        .from(sculpture)
-        .where(isNull(sculpture.categoryId))
-        .innerJoin(sculptureImage, eq(sculptureImage.sculptureId, sculpture.id))
-        .orderBy(asc(sculpture.date));
+
+      sculptures = await db.query.sculpture.findMany({
+        columns: { createdAt: false },
+        where: { categoryId: { isNull: true } },
+        orderBy: { date: "asc" },
+      });
+
+      if (sculptures.length === 0) throw notFound();
+
+      const ids = sculptures.map((s) => s.id);
+      images = await db.query.sculptureImage.findMany({
+        where: {
+          sculptureId: { OR: ids },
+        },
+      });
     } else {
       category = await db.query.sculptureCategory.findFirst({
         where: { key: data },
       });
       if (!category) throw notFound();
 
-      rows = await db
-        .select({
-          sculpture: { ...rest },
-          sculptureImage: sculptureImage,
-        })
-        .from(sculpture)
-        .where(eq(sculpture.categoryId, category.id))
-        .innerJoin(sculptureImage, eq(sculptureImage.sculptureId, sculpture.id))
-        .orderBy(asc(sculpture.date));
-    }
-    if (rows.length === 0) throw notFound();
+      sculptures = await db.query.sculpture.findMany({
+        columns: { createdAt: false },
+        where: { categoryId: category.id },
+        orderBy: { date: "asc" },
+      });
 
-    const works = createSculptureWorkObject(rows);
+      if (sculptures.length === 0) throw notFound();
+
+      const ids = sculptures.map((s) => s.id);
+      images = await db.query.sculptureImage.findMany({
+        where: {
+          sculptureId: { OR: ids },
+        },
+      });
+    }
+
+    const works = createSculptureWorkObject(sculptures, images);
     return { works, category };
   });
 
@@ -136,18 +140,12 @@ ADMIN
 
 export const getAdminSculptureCategoriesFn = createServerFn().handler(
   async () => {
-    const { createdAt, ...rest } = getColumns(sculpture);
-
-    const rows = await db
-      .select({
-        sculpture: { ...rest },
-        sculptureImage: sculptureImage,
-      })
-      .from(sculpture)
-      .innerJoin(sculptureImage, eq(sculptureImage.sculptureId, sculpture.id))
-      .orderBy(desc(sculpture.date));
-
-    const works = createSculptureWorkObject(rows);
+    const sculptures = await db.query.sculpture.findMany({
+      columns: { createdAt: false },
+      orderBy: { date: "desc" },
+    });
+    const images = await db.query.sculptureImage.findMany();
+    const works = createSculptureWorkObject(sculptures, images);
 
     const categories = await db.query.sculptureCategory.findMany({
       orderBy: { value: "asc" },

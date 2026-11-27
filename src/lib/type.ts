@@ -13,6 +13,7 @@ import {
   presetColor,
   sculpture,
   sculptureCategory,
+  sculptureImage,
   theme,
   TYPE,
 } from "~/db/schema";
@@ -26,6 +27,7 @@ export type OnlyString<T> = { [k in StringKeys<T>]: boolean };
 export type PaintingDb = Omit<typeof painting.$inferSelect, "createdAt">;
 export type DrawingDb = Omit<typeof drawing.$inferSelect, "createdAt">;
 export type SculptureDb = Omit<typeof sculpture.$inferSelect, "createdAt">;
+export type SculptureImageDb = Omit<typeof sculptureImage.$inferSelect, "id">;
 
 export interface Item {
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING | TYPE.POST;
