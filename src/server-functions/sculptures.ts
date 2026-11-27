@@ -30,7 +30,7 @@ export const getSculptureCategoriesFn = createServerFn().handler(
   }> => {
     const categories = await db.query.sculptureCategory.findMany({
       where: { sculptures: true },
-      orderBy: { value: "desc" },
+      orderBy: { value: "asc" },
     });
 
     const sculptureWithNoCategory = await db.query.sculpture.findFirst({
@@ -54,7 +54,7 @@ export const getSculptureCategoriesFn = createServerFn().handler(
   },
 );
 
-export const getSculptureByYearFn = createServerFn({ method: "POST" })
+export const getSculptureByYearFn = createServerFn()
   .validator((d: string) => d)
   .handler(async ({ data }) => {
     const sculptures = await db.query.sculpture.findMany({
@@ -67,7 +67,7 @@ export const getSculptureByYearFn = createServerFn({ method: "POST" })
           ],
         },
       },
-      orderBy: { date: "asc" },
+      orderBy: { date: "desc" },
     });
 
     if (sculptures.length === 0) throw notFound();
@@ -83,7 +83,7 @@ export const getSculptureByYearFn = createServerFn({ method: "POST" })
     return { works, year: data };
   });
 
-export const getSculptureByCategoryFn = createServerFn({ method: "POST" })
+export const getSculptureByCategoryFn = createServerFn()
   .validator((d: string) => d)
   .handler(async ({ data }) => {
     let category: SculptureCategory | undefined;
@@ -95,7 +95,7 @@ export const getSculptureByCategoryFn = createServerFn({ method: "POST" })
       sculptures = await db.query.sculpture.findMany({
         columns: { createdAt: false },
         where: { categoryId: { isNull: true } },
-        orderBy: { date: "asc" },
+        orderBy: { date: "desc" },
       });
 
       if (sculptures.length === 0) throw notFound();
@@ -115,7 +115,7 @@ export const getSculptureByCategoryFn = createServerFn({ method: "POST" })
       sculptures = await db.query.sculpture.findMany({
         columns: { createdAt: false },
         where: { categoryId: category.id },
-        orderBy: { date: "asc" },
+        orderBy: { date: "desc" },
       });
 
       if (sculptures.length === 0) throw notFound();

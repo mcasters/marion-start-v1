@@ -22,7 +22,7 @@ export const getDrawingCategoriesFn = createServerFn().handler(
   async (): Promise<{ categories: DrawingCategory[]; years: number[] }> => {
     const categories = await db.query.drawingCategory.findMany({
       where: { drawings: true },
-      orderBy: { value: "desc" },
+      orderBy: { value: "asc" },
     });
 
     const drawingWithNoCategory = await db.query.drawing.findFirst({
@@ -46,7 +46,7 @@ export const getDrawingCategoriesFn = createServerFn().handler(
   },
 );
 
-export const getDrawingByYearFn = createServerFn({ method: "POST" })
+export const getDrawingByYearFn = createServerFn()
   .validator((d: string) => d)
   .handler(async ({ data }) => {
     const drawings = await db.query.drawing.findMany({
@@ -66,7 +66,7 @@ export const getDrawingByYearFn = createServerFn({ method: "POST" })
     return { works, year: data };
   });
 
-export const getDrawingsByCategoryFn = createServerFn({ method: "POST" })
+export const getDrawingsByCategoryFn = createServerFn()
   .validator((d: string) => d)
   .handler(async ({ data }) => {
     let category: DrawingCategory | undefined;
