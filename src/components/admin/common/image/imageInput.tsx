@@ -17,6 +17,7 @@ interface Props extends HTMLProps<HTMLInputElement> {
   smallImageOption: boolean;
   isMultiple?: boolean;
   onChange?: () => void;
+  onDelete?: (filename: string) => void;
   isMain?: boolean;
   required?: boolean;
   title?: string;
@@ -26,6 +27,7 @@ export default function ImageInput({
   filesPath,
   smallImageOption,
   onChange,
+  onDelete,
   isMultiple = false,
   isMain = false,
   required = false,
@@ -43,12 +45,12 @@ export default function ImageInput({
     if (inputRef.current) inputRef.current.files = dataTransfer.files;
   }, [newFiles]);
 
-  const handleDelete = (filepath: string) => {
-    const filename = filepath.substring(filepath.lastIndexOf("/") + 1);
+  const handleDelete = (filename: string) => {
     setFilenamesToDelete((prev) =>
       isMultiple ? [...prev, filename] : [filename],
     );
     if (onChange) onChange();
+    if (onDelete) onDelete(filename);
   };
 
   const handleAdd = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -82,11 +84,14 @@ export default function ImageInput({
 
   return (
     <div className="inputContainer">
-      <input
-        name={isMain ? "mainFilenameToDelete" : "filenamesToDelete"}
-        type="hidden"
-        value={filenamesToDelete}
-      />
+      {filenamesToDelete.map((filename) => (
+        <input
+          key={filename}
+          name={isMain ? "mainFilenameToDelete" : "filenamesToDelete"}
+          type="hidden"
+          value={filename}
+        />
+      ))}
       {title && <p className="label">{title}</p>}
       <div className={s.dropZone}>
         <div
@@ -138,17 +143,12 @@ export default function ImageInput({
         {filesPath.length === 0 && <p className={s.emptyInfo}>Aucune image</p>}
         {filesPath.map((filepath, i) => {
           const filename = filepath.substring(filepath.lastIndexOf("/") + 1);
-          if (
-            !filenamesToDelete.find(
-              (filenameToDelete) => filenameToDelete === filename,
-            )
-          )
-            return (
-              <div key={i} className={s.imageWrapper}>
-                <Thumbnail src={filepath} />
-                <DeleteButton onDelete={() => handleDelete(filepath)} />
-              </div>
-            );
+          return (
+            <div key={i} className={s.imageWrapper}>
+              <Thumbnail src={filepath} />
+              <DeleteButton onDelete={() => handleDelete(filename)} />
+            </div>
+          );
         })}
       </div>
     </div>

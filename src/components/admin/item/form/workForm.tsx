@@ -63,7 +63,10 @@ export default function WorkForm({ work, onClose, categories, fn }: Props) {
               type="date"
               value={workItem.date.toISOString().substring(0, 10)}
               onChange={(e) =>
-                setWorkItem({ ...workItem, date: new Date(e.target.value) })
+                setWorkItem({
+                  ...workItem,
+                  date: new Date(e.target.value) ?? new Date(),
+                })
               }
               required
             />
@@ -256,6 +259,12 @@ export default function WorkForm({ work, onClose, categories, fn }: Props) {
         isMultiple={isSculpture}
         smallImageOption={true}
         title={isSculpture ? "Images * :" : "Image * :"}
+        onDelete={(filename: string) => {
+          const images = workItem.images.filter(
+            (image) => image.filename !== filename,
+          );
+          setWorkItem({ ...workItem, images });
+        }}
         required
       />
       <FormButtons onCancel={onClose} />
