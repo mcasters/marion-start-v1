@@ -121,4 +121,16 @@ export const MESSAGE = {
     "Dimension de l'image trop petite. Largeur minimum : 2000 pixels",
   error_imageType:
     "Type de fichier incorrect.\nFichier accepté : jpeg, jpg, png",
+  layout_mono_title: "Une seule image dans la largeur :",
+  layout_mono:
+    "Les œuvres sont individualisées et se suivent les unes en dessous des autres, l'image est plus grande, et la description est à côté.",
+  layout_twoImages_title: "Deux images dans la largeur :",
+  layout_twoImages:
+    "Les œuvres sont individualisées et se suivent les unes en dessous des autres, mais par deux dans la largeur, leur description est en dessous.",
+  layout_sculpture_title: "Images de la sculpture groupées :",
+  layout_sculpture:
+    "Chaque sculpture est individualisée, avec sa description en dessous de ses images qui sont groupées ensemble. À tester mais il est plus joli que, pour une même sculpture, ses images soient dans le même format portrait ou paysage.",
+  layout_gallery_title: "Galerie : toutes les images s'imbriquent :",
+  layout_gallery:
+    "Vision d'ensemble, toutes les œuvres sont ensembles, et leur description n'apparait que lorsqu'on ouvre la \"lightbox\" (lorsqu'on clic sur l'image et qu'elle s'affiche en grand sur fond noir).",
 };
