@@ -1,21 +1,22 @@
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { DrawingCategory, Work } from "~/lib/type";
+import { DrawingCategory, Image, Work } from "~/lib/type";
 import { drawing, drawingCategory, TYPE } from "~/db/schema";
 import { db } from "~/db";
 import { getNoCategory } from "~/utils/commonUtils";
 import {
   createAdminCategoryObjects,
   createCategoryData,
-  createDrawingData,
+  createCommonData,
   createWorkObject,
 } from "~/utils/workUtils";
 import { asc, eq } from "drizzle-orm";
 import {
-  handleAddFiles,
-  handleRemoveFiles,
+  deleteFile,
+  resizeAndSaveImages,
 } from "~/server-functions/serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
+import { PublicError } from "~/server-functions/errors";
 
 export const getDrawingCategoriesFn = createServerFn().handler(
   async (): Promise<{ categories: DrawingCategory[]; years: number[] }> => {
@@ -133,22 +134,44 @@ export const createDrawingFn = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data: formData }) => {
-    const title = formData.get("title") as string;
+    const rawFormData = Object.fromEntries(formData);
+    const title = String(rawFormData.title ?? "").trim();
+    const fileToAdd = formData.get("filesToAdd") as File | null;
+    let image: Image | null = null;
 
     try {
-      if (await db.query.drawing.findFirst({ where: { title } }))
+      if (await db.query.drawing.findFirst({ where: { title } })) {
         return {
           message: `Erreur : le titre "${title}" existe déjà`,
           isError: true,
         };
+      }
 
-      const images = await handleAddFiles(TYPE.DRAWING, formData);
-      const data = createDrawingData(formData, images);
+      if (!fileToAdd || (fileToAdd && fileToAdd.size === 0))
+        return {
+          message: `Erreur : aucune image à enregistrer`,
+          isError: true,
+        };
+
+      image = await resizeAndSaveImages(fileToAdd, title, TYPE.DRAWING, false);
+
+      const data = createCommonData(rawFormData, image);
       await db.insert(drawing).values(data);
 
       return { message: `Dessin ajouté`, isError: false };
-    } catch (e) {
-      return { message: `Erreur à l'enregistrement : ${e}`, isError: true };
+    } catch (err) {
+      if (image) {
+        await deleteFile(TYPE.DRAWING, image.filename);
+      }
+      console.error("[createDrawingFn]", err);
+
+      return {
+        message:
+          err instanceof PublicError
+            ? err.message
+            : "Erreur serveur lors de la sauvegarde. Aucune modification appliquée.",
+        isError: true,
+      };
     }
   });
 
@@ -161,15 +184,20 @@ export const updateDrawingFn = createServerFn({ method: "POST" })
   .handler(async ({ data: formData }) => {
     const rawFormData = Object.fromEntries(formData);
     const type = TYPE.DRAWING;
-    const id = Number(rawFormData.id as string);
-    const title = rawFormData.title as string;
+    const id = Number(rawFormData.id);
+    const title = String(rawFormData.title ?? "").trim();
+    const fileToAdd = formData.get("filesToAdd") as File | null;
+    let image: Image | null = null;
 
     try {
-      const itemToUpdate = await db.query.drawing.findFirst({ where: { id } });
-      if (!itemToUpdate)
-        return { message: `Dessin introuvable`, isError: true };
+      const toUpdate = await db.query.drawing.findFirst({ where: { id } });
+      if (!toUpdate)
+        return {
+          message: `Erreur : dessin introuvable`,
+          isError: true,
+        };
 
-      if (itemToUpdate.title !== title) {
+      if (toUpdate.title !== title) {
         const titleAlreadyExists = await db.query.drawing.findFirst({
           where: { title },
         });
@@ -180,30 +208,36 @@ export const updateDrawingFn = createServerFn({ method: "POST" })
           };
       }
 
-      if (!!formData.get("oldCategoryId"))
-        await db
-          .update(drawingCategory)
-          .set({
-            imageFilename: "",
-          })
-          .where(eq(drawingCategory.imageFilename, itemToUpdate.imageFilename));
+      if (fileToAdd && fileToAdd.size > 0)
+        image = await resizeAndSaveImages(fileToAdd, title, type);
 
-      const images = await handleAddFiles(type, formData);
-      const data = createDrawingData(formData, images);
+      const data = createCommonData(rawFormData, image);
       await db.update(drawing).set(data).where(eq(drawing.id, id));
 
-      const filenamesDeleted = await handleRemoveFiles(type, formData);
-      if (filenamesDeleted) {
-        for (const filename of filenamesDeleted)
-          await db
-            .update(drawingCategory)
-            .set({ imageFilename: "" })
-            .where(eq(drawingCategory.imageFilename, filename));
+      if (image) {
+        await deleteFile(type, toUpdate.imageFilename);
+
+        await db
+          .update(drawingCategory)
+          .set({ imageFilename: "" })
+          .where(eq(drawingCategory.imageFilename, toUpdate.imageFilename));
       }
 
       return { message: "Dessin modifié", isError: false };
-    } catch (e) {
-      return { message: `Erreur à l'enregistrement : ${e}`, isError: true };
+    } catch (err) {
+      // Erreur d'analyse Webstorm, à garder !
+      if (image) {
+        await deleteFile(type, image.filename);
+      }
+      console.error("[updateDrawingFn]", err);
+
+      return {
+        message:
+          err instanceof PublicError
+            ? err.message
+            : "Erreur serveur lors de la sauvegarde. Aucune modification appliquée.",
+        isError: true,
+      };
     }
   });
 
@@ -212,17 +246,19 @@ export const deleteDrawingFn = createServerFn({ method: "POST" })
   .validator((data: { id: number }) => data)
   .handler(async ({ data: { id } }) => {
     try {
-      const itemToDelete = await db.query.drawing.findFirst({
+      const toDelete = await db.query.drawing.findFirst({
         where: { id },
       });
 
-      if (!itemToDelete)
-        return { message: `Dessin introuvable`, isError: true };
+      if (!toDelete)
+        return { message: `Erreur : dessin introuvable`, isError: true };
 
+      await deleteFile(TYPE.DRAWING, toDelete.imageFilename);
       await db.delete(drawing).where(eq(drawing.id, id));
-      await handleRemoveFiles(TYPE.DRAWING, undefined, [
-        itemToDelete.imageFilename,
-      ]);
+      await db
+        .update(drawingCategory)
+        .set({ imageFilename: "" })
+        .where(eq(drawingCategory.imageFilename, toDelete.imageFilename));
 
       return { message: `Dessin supprimé`, isError: false };
     } catch (e) {
@@ -237,8 +273,9 @@ export const createDrawingCategoryFn = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data: formData }) => {
-    const value = formData.get("value") as string;
-    const data = createCategoryData(formData);
+    const rawFormData = Object.fromEntries(formData);
+    const value = String(rawFormData.value ?? "").trim();
+    const data = createCategoryData(rawFormData);
 
     try {
       const alreadyExists = await db.query.drawingCategory.findFirst({
@@ -249,6 +286,7 @@ export const createDrawingCategoryFn = createServerFn({ method: "POST" })
           message: "Erreur : nom de catégorie déjà existant",
           isError: true,
         };
+
       await db.insert(drawingCategory).values(data);
 
       return { message: "Catégorie ajoutée", isError: false };
@@ -264,19 +302,37 @@ export const updateDrawingCategoryFn = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data: formData }) => {
-    const id = Number(formData.get("id"));
-    const data = createCategoryData(formData);
+    const rawFormData = Object.fromEntries(formData);
+    const id = Number(rawFormData.id);
+    const value = String(rawFormData.value ?? "").trim();
+    const data = createCategoryData(rawFormData);
 
     try {
       const catToUpdate = await db.query.drawingCategory.findFirst({
         where: { id },
       });
-      if (catToUpdate) {
-        await db
-          .update(drawingCategory)
-          .set(data)
-          .where(eq(drawingCategory.id, id));
+
+      if (!catToUpdate) {
+        return {
+          message: "Erreur : catégorie à modifier inexistante",
+          isError: true,
+        };
       }
+
+      const valueAlreadyExist = await db.query.drawingCategory.findFirst({
+        where: { NOT: { id }, value },
+      });
+      if (valueAlreadyExist) {
+        return {
+          message: "Erreur : nom de la catégorie déjà existant",
+          isError: true,
+        };
+      }
+
+      await db
+        .update(drawingCategory)
+        .set(data)
+        .where(eq(drawingCategory.id, id));
 
       return { message: "Catégorie modifiée", isError: false };
     } catch (e) {
@@ -292,11 +348,13 @@ export const deleteDrawingCategoryFn = createServerFn({ method: "POST" })
       const catToDelete = await db.query.drawingCategory.findFirst({
         where: { id },
       });
-      if (catToDelete) {
-        await db.delete(drawingCategory).where(eq(drawingCategory.id, id));
+
+      if (!catToDelete) {
+        return { message: "Erreur : catégorie inexistante", isError: true };
       }
 
-      return { message: "Catégorie supprimée", isError: false };
+      await db.delete(drawingCategory).where(eq(drawingCategory.id, id));
+      return { message: "Catégorie supprimé", isError: false };
     } catch (e) {
       return { message: `Erreur à la suppression : ${e}`, isError: true };
     }

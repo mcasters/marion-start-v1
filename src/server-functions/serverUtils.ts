@@ -5,6 +5,7 @@ import { TYPE } from "~/db/schema";
 import { Image } from "~/lib/type";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { PublicError } from "~/server-functions/errors";
 
 export const resizeAndSaveImages = async (
   file: File,
@@ -48,61 +49,77 @@ export const resizeAndSaveImages = async (
 
   const rawBuffer = Buffer.from(await file.arrayBuffer());
 
-  // 1. Redimensionnement haute précision (Lanczos3 par défaut) vers pixels bruts (.raw)
-  // Zéro compression intermédiaire = qualité maximale préservée
-  const { data: rawPixels, info: outputInfo } = await sharp(rawBuffer, {
-    failOn: "none",
-  })
-    .rotate()
-    .toColorspace("srgb")
-    .resize({
-      width: 2000,
-      height: 2000,
-      fit: sharp.fit.inside,
-      withoutEnlargement: true,
+  try {
+    // 1. Redimensionnement haute précision (Lanczos3 par défaut) vers pixels bruts (.raw)
+    // Zéro compression intermédiaire = qualité maximale préservée
+    const { data: rawPixels, info: outputInfo } = await sharp(rawBuffer, {
+      failOn: "none",
     })
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+      .rotate()
+      .toColorspace("srgb")
+      .resize({
+        width: 2000,
+        height: 2000,
+        fit: sharp.fit.inside,
+        withoutEnlargement: true,
+      })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
 
-  const rawOptions = {
-    raw: {
+    const rawOptions = {
+      raw: {
+        width: outputInfo.width,
+        height: outputInfo.height,
+        channels: outputInfo.channels,
+      },
+    };
+
+    // 2. Génération des 3 formats en parallèle depuis les pixels bruts
+    await Promise.all([
+      saveConstrainedWebp(rawPixels, rawOptions, filePath, copyright),
+
+      sharp(rawPixels, rawOptions)
+        .resize({
+          width: IMAGE.MD_PX,
+          fit: sharp.fit.inside,
+          withoutEnlargement: true,
+        })
+        .withExif({ IFD0: { Copyright: copyright } })
+        .webp({ quality: 86, effort: 5, smartSubsample: false })
+        .toFile(filePathMD),
+
+      sharp(rawPixels, rawOptions)
+        .resize({
+          width: IMAGE.SM_PX,
+          fit: sharp.fit.inside,
+          withoutEnlargement: true,
+        })
+        .withExif({ IFD0: { Copyright: copyright } })
+        .webp({ quality: 86, effort: 5, smartSubsample: false })
+        .toFile(filePathSM),
+    ]);
+
+    return {
+      filename: newFilename,
       width: outputInfo.width,
       height: outputInfo.height,
-      channels: outputInfo.channels,
-    },
-  };
+      isMain,
+    };
+  } catch (err) {
+    console.error("Erreur à l'écriture des fichiers images, nettoyage...", err);
+    await deleteFile(type, newFilename);
 
-  // 2. Génération des 3 formats en parallèle depuis les pixels bruts
-  await Promise.all([
-    saveConstrainedWebp(rawPixels, rawOptions, filePath, copyright),
+    if (
+      err instanceof Error &&
+      err.message.includes("unsupported image format")
+    ) {
+      throw new PublicError(
+        "Format d'image non supporté. Utilisez JPEG, PNG, WebP ou TIFF.",
+      );
+    }
 
-    sharp(rawPixels, rawOptions)
-      .resize({
-        width: IMAGE.MD_PX,
-        fit: sharp.fit.inside,
-        withoutEnlargement: true,
-      })
-      .withExif({ IFD0: { Copyright: copyright } })
-      .webp({ quality: 86, effort: 5, smartSubsample: false })
-      .toFile(filePathMD),
-
-    sharp(rawPixels, rawOptions)
-      .resize({
-        width: IMAGE.SM_PX,
-        fit: sharp.fit.inside,
-        withoutEnlargement: true,
-      })
-      .withExif({ IFD0: { Copyright: copyright } })
-      .webp({ quality: 86, effort: 5, smartSubsample: false })
-      .toFile(filePathSM),
-  ]);
-
-  return {
-    filename: newFilename,
-    width: outputInfo.width,
-    height: outputInfo.height,
-    isMain,
-  };
+    throw err;
+  }
 };
 
 const saveConstrainedWebp = async (
@@ -110,7 +127,7 @@ const saveConstrainedWebp = async (
   rawOptions: SharpOptions,
   filePath: string,
   copyright: string,
-  maxBytes = 250_000,
+  maxBytes = 350_000,
   quality = 92,
   drop = 6,
 ): Promise<void> => {
@@ -142,53 +159,6 @@ const saveConstrainedWebp = async (
   await fs.writeFile(filePath, outputBuffer);
 };
 
-export const handleAddFiles = async (
-  type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING | TYPE.POST,
-  formData: FormData,
-): Promise<Image[] | null> => {
-  const images: Image[] = [];
-  const title = formData.get("title") as string;
-  const mainFileToAdd = formData.get("mainFileToAdd") as File;
-  const filesToAdd = formData.getAll("filesToAdd") as File[];
-  if (type === TYPE.POST && mainFileToAdd.size > 0)
-    images.push(
-      <Image>await resizeAndSaveImages(mainFileToAdd, title, type, true),
-    );
-
-  if (filesToAdd.length) {
-    for await (const file of filesToAdd) {
-      if (file.size > 0)
-        images.push(<Image>await resizeAndSaveImages(file, title, type, false));
-    }
-  }
-  return images.length > 0 ? images : null;
-};
-
-export const handleRemoveFiles = async (
-  type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING | TYPE.POST,
-  formData?: FormData,
-  filenamesToDelete?: string[],
-): Promise<string[] | null> => {
-  let _filenamesToDelete: string[] = filenamesToDelete ?? [];
-
-  if (formData) {
-    const mainToDelete = formData.get("mainFilenameToDelete") as string;
-    const toDelete = formData.get("filenamesToDelete") as string;
-
-    if (mainToDelete) _filenamesToDelete.push(...mainToDelete.split(","));
-    if (toDelete) _filenamesToDelete.push(...toDelete.split(","));
-  }
-
-  let filenamesDeleted: string[] = [];
-  for (const filename of _filenamesToDelete) {
-    if (filename !== "") {
-      await deleteFile(type, filename);
-      filenamesDeleted.push(filename);
-    }
-  }
-  return filenamesDeleted.length > 0 ? filenamesDeleted : null;
-};
-
 export const deleteFile = async (
   type:
     | TYPE.PAINTING
@@ -211,7 +181,10 @@ export const deleteFile = async (
       const fullPath = path.resolve(baseDir, relPath);
 
       // Sécurité : s'assurer qu'on reste bien dans PHOTOS_PATH
-      if (!fullPath.startsWith(baseDir + path.sep)) return;
+      if (!fullPath.startsWith(baseDir + path.sep)) {
+        console.error("Erreur de path à la suppression des images");
+        throw new Error();
+      }
 
       await fs.rm(fullPath, { force: true });
     }),

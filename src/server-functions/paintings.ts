@@ -1,18 +1,19 @@
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { PaintingCategory, PaintingDb, Work } from "~/lib/type";
+import { Image, PaintingCategory, PaintingDb, Work } from "~/lib/type";
 import { painting, paintingCategory, TYPE } from "~/db/schema";
 import { db } from "~/db";
 import { getNoCategory } from "~/utils/commonUtils";
 import {
   createAdminCategoryObjects,
   createCategoryData,
-  createPaintingData,
+  createCommonData,
   createWorkObject,
 } from "~/utils/workUtils";
 import { asc, eq } from "drizzle-orm";
-import { handleAddFiles, handleRemoveFiles } from "./serverUtils";
+import { deleteFile, resizeAndSaveImages } from "./serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
+import { PublicError } from "~/server-functions/errors";
 
 export const getPaintingCategoriesFn = createServerFn().handler(
   async (): Promise<{ categories: PaintingCategory[]; years: number[] }> => {
@@ -132,22 +133,45 @@ export const createPaintingFn = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data: formData }) => {
-    const title = formData.get("title") as string;
+    const rawFormData = Object.fromEntries(formData);
+    const type = TYPE.PAINTING;
+    const title = String(rawFormData.title ?? "").trim();
+    const fileToAdd = formData.get("filesToAdd") as File | null;
+    let image: Image | null = null;
 
     try {
-      if (await db.query.painting.findFirst({ where: { title } }))
+      if (await db.query.painting.findFirst({ where: { title } })) {
         return {
           message: `Erreur : le titre "${title}" existe déjà`,
           isError: true,
         };
+      }
 
-      const images = await handleAddFiles(TYPE.PAINTING, formData);
-      const data = createPaintingData(formData, images);
+      if (!fileToAdd || (fileToAdd && fileToAdd.size === 0))
+        return {
+          message: `Erreur : aucune image à enregistrer`,
+          isError: true,
+        };
+
+      image = await resizeAndSaveImages(fileToAdd, title, type, false);
+
+      const data = createCommonData(rawFormData, image);
       await db.insert(painting).values(data);
 
       return { message: `Peinture ajoutée`, isError: false };
-    } catch (e) {
-      return { message: `Erreur à l'enregistrement : ${e}`, isError: true };
+    } catch (err) {
+      if (image) {
+        await deleteFile(type, image.filename);
+      }
+      console.error("[createPaintingFn]", err);
+
+      return {
+        message:
+          err instanceof PublicError
+            ? err.message
+            : "Erreur serveur lors de la sauvegarde. Aucune modification appliquée.",
+        isError: true,
+      };
     }
   });
 
@@ -160,15 +184,19 @@ export const updatePaintingFn = createServerFn({ method: "POST" })
   .handler(async ({ data: formData }) => {
     const rawFormData = Object.fromEntries(formData);
     const type = TYPE.PAINTING;
-    const id = Number(rawFormData.id as string);
-    const title = rawFormData.title as string;
+    const id = Number(rawFormData.id);
+    const title = String(rawFormData.title ?? "").trim();
+    const fileToAdd = formData.get("filesToAdd") as File | null;
+    let image: Image | null = null;
+
+    console.log("//// ", formData);
 
     try {
-      const itemToUpdate = await db.query.painting.findFirst({ where: { id } });
-      if (!itemToUpdate)
-        return { message: `Peinture introuvable`, isError: true };
+      const toUpdate = await db.query.painting.findFirst({ where: { id } });
+      if (!toUpdate)
+        return { message: `Erreur : peinture introuvable`, isError: true };
 
-      if (itemToUpdate.title !== title) {
+      if (toUpdate.title !== title) {
         const titleAlreadyExists = await db.query.painting.findFirst({
           where: { title },
         });
@@ -179,32 +207,35 @@ export const updatePaintingFn = createServerFn({ method: "POST" })
           };
       }
 
-      if (!!formData.get("oldCategoryId"))
-        await db
-          .update(paintingCategory)
-          .set({
-            imageFilename: "",
-          })
-          .where(
-            eq(paintingCategory.imageFilename, itemToUpdate.imageFilename),
-          );
+      if (fileToAdd && fileToAdd.size > 0)
+        image = await resizeAndSaveImages(fileToAdd, title, type);
 
-      const images = await handleAddFiles(type, formData);
-      const data = createPaintingData(formData, images);
+      const data = createCommonData(rawFormData, image);
       await db.update(painting).set(data).where(eq(painting.id, id));
 
-      const filenamesDeleted = await handleRemoveFiles(type, formData);
-      if (filenamesDeleted) {
-        for (const filename of filenamesDeleted)
-          await db
-            .update(paintingCategory)
-            .set({ imageFilename: "" })
-            .where(eq(paintingCategory.imageFilename, filename));
+      if (image) {
+        await deleteFile(type, toUpdate.imageFilename);
+        await db
+          .update(paintingCategory)
+          .set({ imageFilename: "" })
+          .where(eq(paintingCategory.imageFilename, toUpdate.imageFilename));
       }
 
       return { message: "Peinture modifiée", isError: false };
-    } catch (e) {
-      return { message: `Erreur à l'enregistrement : ${e}`, isError: true };
+    } catch (err) {
+      // Erreur d'analyse Webstorm, à garder !
+      if (image) {
+        await deleteFile(type, image.filename);
+      }
+      console.error("[updatePaintingFn]", err);
+
+      return {
+        message:
+          err instanceof PublicError
+            ? err.message
+            : "Erreur serveur lors de la sauvegarde. Aucune modification appliquée.",
+        isError: true,
+      };
     }
   });
 
@@ -213,17 +244,19 @@ export const deletePaintingFn = createServerFn({ method: "POST" })
   .validator((data: { id: number }) => data)
   .handler(async ({ data: { id } }) => {
     try {
-      const itemToDelete = await db.query.painting.findFirst({
+      const toDelete = await db.query.painting.findFirst({
         where: { id },
       });
 
-      if (!itemToDelete)
-        return { message: `Peinture introuvable`, isError: true };
+      if (!toDelete)
+        return { message: `Erreur : peinture introuvable`, isError: true };
 
+      await deleteFile(TYPE.PAINTING, toDelete.imageFilename);
       await db.delete(painting).where(eq(painting.id, id));
-      await handleRemoveFiles(TYPE.PAINTING, undefined, [
-        itemToDelete.imageFilename,
-      ]);
+      await db
+        .update(paintingCategory)
+        .set({ imageFilename: "" })
+        .where(eq(paintingCategory.imageFilename, toDelete.imageFilename));
 
       return { message: `Peinture supprimée`, isError: false };
     } catch (e) {
@@ -238,8 +271,9 @@ export const createPaintingCategoryFn = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data: formData }) => {
-    const value = formData.get("value") as string;
-    const data = createCategoryData(formData);
+    const rawFormData = Object.fromEntries(formData);
+    const value = String(rawFormData.value ?? "").trim();
+    const data = createCategoryData(rawFormData);
 
     try {
       const alreadyExists = await db.query.paintingCategory.findFirst({
@@ -250,7 +284,9 @@ export const createPaintingCategoryFn = createServerFn({ method: "POST" })
           message: "Erreur : nom de catégorie déjà existant",
           isError: true,
         };
+
       await db.insert(paintingCategory).values(data);
+
       return { message: "Catégorie ajoutée", isError: false };
     } catch (e) {
       return { message: "Erreur à la création", isError: true };
@@ -264,19 +300,38 @@ export const updatePaintingCategoryFn = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data: formData }) => {
-    const id = Number(formData.get("id"));
-    const data = createCategoryData(formData);
+    const rawFormData = Object.fromEntries(formData);
+    const id = Number(rawFormData.id);
+    const value = String(rawFormData.value ?? "").trim();
+    const data = createCategoryData(rawFormData);
 
     try {
-      const catToUpdate = await db.query.paintingCategory.findFirst({
+      const toUpdate = await db.query.paintingCategory.findFirst({
         where: { id },
       });
-      if (catToUpdate) {
-        await db
-          .update(paintingCategory)
-          .set(data)
-          .where(eq(paintingCategory.id, id));
+
+      if (!toUpdate) {
+        return {
+          message: "Erreur : catégorie à modifier inexistante",
+          isError: true,
+        };
       }
+
+      const valueAlreadyExist = await db.query.paintingCategory.findFirst({
+        where: { NOT: { id }, value },
+      });
+      if (valueAlreadyExist) {
+        return {
+          message: "Erreur : nom de la catégorie déjà existant",
+          isError: true,
+        };
+      }
+
+      await db
+        .update(paintingCategory)
+        .set(data)
+        .where(eq(paintingCategory.id, id));
+
       return { message: "Catégorie modifiée", isError: false };
     } catch (e) {
       return { message: "Erreur à la modification", isError: true };
@@ -288,12 +343,16 @@ export const deletePaintingCategoryFn = createServerFn({ method: "POST" })
   .validator((data: { id: number }) => data)
   .handler(async ({ data: { id } }) => {
     try {
-      const catToDelete = await db.query.paintingCategory.findFirst({
+      const toDelete = await db.query.paintingCategory.findFirst({
         where: { id },
       });
-      if (catToDelete) {
-        await db.delete(paintingCategory).where(eq(paintingCategory.id, id));
+
+      if (!toDelete) {
+        return { message: "Erreur : catégorie inexistante", isError: true };
       }
+
+      await db.delete(paintingCategory).where(eq(paintingCategory.id, id));
+
       return { message: "Catégorie supprimée", isError: false };
     } catch (e) {
       return { message: `Erreur à la suppression : ${e}`, isError: true };

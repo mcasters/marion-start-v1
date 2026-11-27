@@ -11,69 +11,71 @@ import {
 } from "~/lib/type";
 import { getNoCategory, transformValueToKey } from "~/utils/commonUtils";
 
-export const createPaintingData = (
-  formData: FormData,
-  images: Image[] | null,
-) => getCommonData(formData, images);
+export const createCommonData = (
+  rawFormData: { [k: string]: FormDataEntryValue },
+  image: Image | null,
+) => {
+  const categoryId = Number(rawFormData.categoryId);
+  const price = String(rawFormData.price ?? "").trim();
+  const rawDate = String(rawFormData.date ?? "").trim();
 
-export const createDrawingData = (formData: FormData, images: Image[] | null) =>
-  getCommonData(formData, images);
-
-export const createSculptureData = (formData: FormData) => {
-  const rawFormData = Object.fromEntries(formData);
-  const common = getCommonData(formData, null);
-  return {
-    ...common,
-    length: Number(rawFormData.length as string),
-  };
-};
-
-const getCommonData = (formData: FormData, images: Image[] | null) => {
-  const rawFormData = Object.fromEntries(formData);
-  const categoryId = Number(rawFormData.categoryId as string);
-  const price = rawFormData.price as string;
-
-  const file = images
+  const file = image
     ? {
-        imageFilename: images[0].filename,
-        imageHeight: images[0].height,
-        imageWidth: images[0].width,
+        imageFilename: image.filename,
+        imageHeight: image.height,
+        imageWidth: image.width,
       }
     : {};
+
   return {
-    title: rawFormData.title as string,
-    date: new Date(rawFormData.date as string),
-    technique: rawFormData.technique as string,
-    description: rawFormData.description as string,
-    height: Number(rawFormData.height as string),
-    width: Number(rawFormData.width as string),
-    categoryId: categoryId === 0 ? null : categoryId,
+    title: String(rawFormData.title ?? "").trim(),
+    date: rawDate ? new Date(rawDate) : new Date(),
+    technique: String(rawFormData.technique ?? "").trim(),
+    description: String(rawFormData.description ?? "").trim(),
+    height: Number(rawFormData.height) || 0,
+    width: Number(rawFormData.width) || 0,
+    categoryId: !categoryId || categoryId === 0 ? null : categoryId,
     isToSell: rawFormData.isToSell === "on",
-    price: price ? Number(price) : null,
+    price: price !== "" ? Number(price) : null,
     sold: rawFormData.sold === "on",
     isOut: rawFormData.isOut === "on",
-    outInformation: rawFormData.outInformation as string,
+    outInformation: String(rawFormData.outInformation ?? "").trim(),
     ...file,
   };
 };
-export const createPostData = (formData: FormData) => {
-  const rawFormData = Object.fromEntries(formData);
+
+export const createSculptureData = (rawFormData: {
+  [k: string]: FormDataEntryValue;
+}) => {
+  const common = createCommonData(rawFormData, null);
   return {
-    title: rawFormData.title as string,
-    date: new Date(rawFormData.date as string),
-    text: rawFormData.text as string,
+    ...common,
+    length: Number(rawFormData.length) || 0,
   };
 };
-export const createCategoryData = (formData: FormData) => {
-  const rawFormData = Object.fromEntries(formData);
-  const value = rawFormData.value as string;
+
+export const createPostData = (rawFormData: {
+  [k: string]: FormDataEntryValue;
+}) => {
+  const rawDate = String(rawFormData.date ?? "").trim();
+
+  return {
+    title: String(rawFormData.title ?? "").trim(),
+    date: rawDate ? new Date(rawDate) : new Date(),
+    text: String(rawFormData.text ?? "").trim(),
+  };
+};
+export const createCategoryData = (rawFormData: {
+  [k: string]: FormDataEntryValue;
+}) => {
+  const value = String(rawFormData.value ?? "").trim();
 
   return {
     key: transformValueToKey(value),
     value,
-    title: rawFormData.title as string,
-    text: rawFormData.text as string,
-    imageFilename: rawFormData.filename as string,
+    title: String(rawFormData.title ?? "").trim(),
+    text: String(rawFormData.text ?? "").trim(),
+    imageFilename: String(rawFormData.filename ?? "").trim(),
   };
 };
 export const createWorkObject = (data: PaintingDb | DrawingDb): Work => {

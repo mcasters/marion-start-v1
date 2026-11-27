@@ -5,9 +5,19 @@ import {
   sculptureImage,
   TYPE,
 } from "~/db/schema";
-import { SculptureCategory } from "~/lib/type";
+import { Image, SculptureCategory } from "~/lib/type";
 import { getNoCategory } from "~/utils/commonUtils";
-import { and, asc, desc, eq, getColumns, gte, isNull, lte } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  getColumns,
+  gte,
+  inArray,
+  isNull,
+  lte,
+} from "drizzle-orm";
 import {
   createAdminCategoryObjects,
   createCategoryData,
@@ -17,10 +27,11 @@ import {
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import {
-  handleAddFiles,
-  handleRemoveFiles,
+  deleteFile,
+  resizeAndSaveImages,
 } from "~/server-functions/serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
+import { PublicError } from "~/server-functions/errors";
 
 export const getSculptureCategoriesFn = createServerFn().handler(
   async (): Promise<{
@@ -152,28 +163,66 @@ export const createSculptureFn = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data: formData }) => {
-    const title = formData.get("title") as string;
+    const rawFormData = Object.fromEntries(formData);
+    const title = String(rawFormData.title ?? "").trim();
+    const type = TYPE.SCULPTURE;
+    const filesToAdd = formData.getAll("filesToAdd") as File[] | null;
+    const images: Image[] = [];
 
     try {
-      if (await db.query.sculpture.findFirst({ where: { title } }))
+      if (await db.query.sculpture.findFirst({ where: { title } })) {
         return {
           message: `Erreur : le titre "${title}" existe déjà`,
           isError: true,
         };
-
-      const data = createSculptureData(formData);
-      const newId = await db.insert(sculpture).values(data).$returningId();
-
-      const images = await handleAddFiles(TYPE.SCULPTURE, formData);
-      if (images) {
-        const imagesWithId = images.map((image) => {
-          return { ...image, sculptureId: newId[0].id };
-        });
-        await db.insert(sculptureImage).values(imagesWithId);
       }
+
+      if (!filesToAdd || filesToAdd.length === 0)
+        return {
+          message: `Erreur : aucune image à enregistrer`,
+          isError: true,
+        };
+
+      for await (const file of filesToAdd) {
+        if (file.size > 0) {
+          const image = await resizeAndSaveImages(file, title, type, false);
+          images.push(image);
+        }
+      }
+
+      if (images.length === 0)
+        return {
+          message: `Erreur : aucune image à enregistrer`,
+          isError: true,
+        };
+
+      const data = createSculptureData(rawFormData);
+      const sculptureId = await db
+        .insert(sculpture)
+        .values(data)
+        .$returningId();
+
+      const imagesWithId = images.map((image) => {
+        return { ...image, sculptureId: sculptureId[0].id };
+      });
+      await db.insert(sculptureImage).values(imagesWithId);
+
       return { message: `Sculpture ajoutée`, isError: false };
-    } catch (e) {
-      return { message: `Erreur à l'enregistrement : ${e}`, isError: true };
+    } catch (err) {
+      if (images.length > 0) {
+        for await (const image of images) {
+          await deleteFile(type, image.filename);
+        }
+      }
+      console.error("[createSculptureFn]", err);
+
+      return {
+        message:
+          err instanceof PublicError
+            ? err.message
+            : "Erreur serveur lors de la sauvegarde. Aucun ajout.",
+        isError: true,
+      };
     }
   });
 
@@ -186,67 +235,92 @@ export const updateSculptureFn = createServerFn({ method: "POST" })
   .handler(async ({ data: formData }) => {
     const rawFormData = Object.fromEntries(formData);
     const type = TYPE.SCULPTURE;
-    const id = Number(rawFormData.id as string);
-    const title = rawFormData.title as string;
+    const id = Number(rawFormData.id ?? "");
+    const title = String(rawFormData.title ?? "").trim();
+    const filesToAdd = formData.getAll("filesToAdd") as File[] | null;
+    const oldCategoryId = Number(rawFormData.oldCategoryId) || null;
+    const filenamesToDelete = formData.getAll("filenamesToDelete") as
+      string[] | null;
+    let images: Image[] = [];
 
     try {
-      const sculptureToUpdate = await db.query.sculpture.findFirst({
-        where: { id },
-      });
-      if (!sculptureToUpdate)
-        return { message: `Sculpture introuvable`, isError: true };
+      const toUpdate = await db.query.sculpture.findFirst({ where: { id } });
+      if (!toUpdate)
+        return { message: `Erreur : sculpture introuvable`, isError: true };
 
-      const dbImages = await db.query.sculptureImage.findMany({
-        where: { sculptureId: sculptureToUpdate.id },
+      const titleAlreadyExists = await db.query.sculpture.findFirst({
+        where: { NOT: { id }, title },
       });
+      if (titleAlreadyExists)
+        return {
+          message: `Erreur : Le titre "${title}" existe déjà`,
+          isError: true,
+        };
 
-      if (sculptureToUpdate.title !== title) {
-        const titleAlreadyExists = await db.query.sculpture.findFirst({
-          where: { title },
-        });
-        if (titleAlreadyExists)
-          return {
-            message: `Erreur : le titre "${title}" existe déjà`,
-            isError: true,
-          };
+      if (filesToAdd && filesToAdd.length > 0) {
+        for await (const file of filesToAdd) {
+          if (file.size > 0) {
+            const imageSaved = await resizeAndSaveImages(
+              file,
+              title,
+              type,
+              false,
+            );
+            images.push(imageSaved);
+          }
+        }
       }
 
-      if (!!formData.get("oldCategoryId"))
-        for await (const image of dbImages) {
-          await db
-            .update(sculptureCategory)
-            .set({
-              imageFilename: "",
-            })
-            .where(eq(sculptureCategory.imageFilename, image.filename));
-        }
-
-      const data = createSculptureData(formData);
+      const data = createSculptureData(rawFormData);
       await db.update(sculpture).set(data).where(eq(sculpture.id, id));
 
-      const images = await handleAddFiles(type, formData);
-      if (images) {
+      if (images.length > 0) {
         const imagesWithId = images.map((image) => {
           return { ...image, sculptureId: id };
         });
         await db.insert(sculptureImage).values(imagesWithId);
       }
 
-      const filenamesDeleted = await handleRemoveFiles(type, formData);
-      if (filenamesDeleted) {
-        for (const filename of filenamesDeleted) {
-          await db
-            .update(sculptureCategory)
-            .set({ imageFilename: "" })
-            .where(eq(sculptureCategory.imageFilename, filename));
-          await db
-            .delete(sculptureImage)
-            .where(eq(sculptureImage.filename, filename));
+      if (filenamesToDelete && filenamesToDelete.length > 0) {
+        for (const filename of filenamesToDelete) {
+          await deleteFile(type, filename);
+        }
+        await db
+          .delete(sculptureImage)
+          .where(inArray(sculptureImage.filename, filenamesToDelete));
+        await db
+          .update(sculptureCategory)
+          .set({ imageFilename: "" })
+          .where(inArray(sculptureCategory.imageFilename, filenamesToDelete));
+      }
+
+      if (oldCategoryId) {
+        const images = await db.query.sculptureImage.findMany({
+          where: { sculptureId: id },
+        });
+        const filenames = images.map((image) => image.filename);
+        await db
+          .update(sculptureCategory)
+          .set({ imageFilename: "" })
+          .where(inArray(sculptureCategory.imageFilename, filenames));
+      }
+
+      return { message: "Sculpture modifiée", isError: false };
+    } catch (err) {
+      if (images.length > 0) {
+        for await (const image of images) {
+          await deleteFile(type, image.filename);
         }
       }
-      return { message: "Sculpture modifiée", isError: false };
-    } catch (e) {
-      return { message: `Erreur à l'enregistrement : ${e}`, isError: true };
+      console.error("[updateSculptureFn]", err);
+
+      return {
+        message:
+          err instanceof PublicError
+            ? err.message
+            : "Erreur serveur lors de la sauvegarde. Aucune modification appliquée.",
+        isError: true,
+      };
     }
   });
 
@@ -255,21 +329,29 @@ export const deleteSculptureFn = createServerFn({ method: "POST" })
   .validator((data: { id: number }) => data)
   .handler(async ({ data: { id } }) => {
     try {
-      const sculptureToDelete = await db.query.sculpture.findFirst({
+      const toDelete = await db.query.sculpture.findFirst({
         where: { id },
       });
 
-      if (!sculptureToDelete)
-        return { message: `Sculpture introuvable`, isError: true };
+      if (!toDelete)
+        return { message: `Erreur : sculpture introuvable`, isError: true };
 
       const images = await db.query.sculptureImage.findMany({
-        where: { sculptureId: sculptureToDelete.id },
+        where: { sculptureId: toDelete.id },
       });
+      const filenames = images.map((image) => image.filename);
+      for (const filename of filenames) {
+        await deleteFile(TYPE.SCULPTURE, filename);
+      }
+      await db
+        .delete(sculptureImage)
+        .where(inArray(sculptureImage.filename, filenames));
+      await db
+        .update(sculptureCategory)
+        .set({ imageFilename: "" })
+        .where(inArray(sculptureCategory.imageFilename, filenames));
 
       await db.delete(sculpture).where(eq(sculpture.id, id));
-
-      const filenamesToDelete = images.map((image) => image.filename);
-      await handleRemoveFiles(TYPE.SCULPTURE, undefined, filenamesToDelete);
 
       return { message: `Sculpture supprimée`, isError: false };
     } catch (e) {
@@ -284,8 +366,9 @@ export const createSculptureCategoryFn = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data: formData }) => {
-    const value = formData.get("value") as string;
-    const data = createCategoryData(formData);
+    const rawFormData = Object.fromEntries(formData);
+    const value = String(rawFormData.value ?? "").trim();
+    const data = createCategoryData(rawFormData);
 
     try {
       const alreadyExists = await db.query.sculptureCategory.findFirst({
@@ -296,6 +379,7 @@ export const createSculptureCategoryFn = createServerFn({ method: "POST" })
           message: "Erreur : nom de catégorie déjà existant",
           isError: true,
         };
+
       await db.insert(sculptureCategory).values(data);
 
       return { message: "Catégorie ajoutée", isError: false };
@@ -311,19 +395,39 @@ export const updateSculptureCategoryFn = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data: formData }) => {
-    const id = Number(formData.get("id"));
-    const data = createCategoryData(formData);
+    const rawFormData = Object.fromEntries(formData);
+    const id = Number(rawFormData.id);
+    const value = String(rawFormData.value ?? "").trim();
+    const data = createCategoryData(rawFormData);
 
     try {
       const catToUpdate = await db.query.sculptureCategory.findFirst({
         where: { id },
       });
-      if (catToUpdate) {
-        await db
-          .update(sculptureCategory)
-          .set(data)
-          .where(eq(sculptureCategory.id, id));
+      if (!catToUpdate) {
+        return {
+          message: "Erreur : catégorie à modifier inexistante",
+          isError: true,
+        };
       }
+
+      const valueAlreadyExist = await db.query.sculptureCategory.findFirst({
+        where: {
+          NOT: { id },
+          value,
+        },
+      });
+      if (valueAlreadyExist) {
+        return {
+          message: "Erreur : nom de la catégorie déjà existant",
+          isError: true,
+        };
+      }
+
+      await db
+        .update(sculptureCategory)
+        .set(data)
+        .where(eq(sculptureCategory.id, id));
 
       return { message: "Catégorie modifiée", isError: false };
     } catch (e) {
@@ -336,12 +440,14 @@ export const deleteSculptureCategoryFn = createServerFn({ method: "POST" })
   .validator((data: { id: number }) => data)
   .handler(async ({ data: { id } }) => {
     try {
-      const catToDelete = await db.query.sculptureCategory.findFirst({
+      const toDelete = await db.query.sculptureCategory.findFirst({
         where: { id },
       });
-      if (catToDelete) {
-        await db.delete(sculptureCategory).where(eq(sculptureCategory.id, id));
+      if (!toDelete) {
+        return { message: "Erreur : catégorie inexistante", isError: true };
       }
+
+      await db.delete(sculptureCategory).where(eq(sculptureCategory.id, id));
 
       return { message: "Catégorie supprimée", isError: false };
     } catch (e) {
