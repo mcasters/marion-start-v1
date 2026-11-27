@@ -87,7 +87,7 @@ export default function ImageInput({
       {filenamesToDelete.map((filename) => (
         <input
           key={filename}
-          name={isMain ? "mainFilenameToDelete" : "filenamesToDelete"}
+          name={"filenamesToDelete"}
           type="hidden"
           value={filename}
         />
@@ -140,7 +140,9 @@ export default function ImageInput({
         </label>
       )}
       <div className={s.previewExistantImages}>
-        {filesPath.length === 0 && <p className={s.emptyInfo}>Aucune image</p>}
+        {filesPath.length === 0 && newFiles.length === 0 && (
+          <p className={s.emptyInfo}>Aucune image</p>
+        )}
         {filesPath.map((filepath, i) => {
           const filename = filepath.substring(filepath.lastIndexOf("/") + 1);
           return (

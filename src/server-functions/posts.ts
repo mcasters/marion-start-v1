@@ -5,7 +5,7 @@ import {
   deleteFile,
   resizeAndSaveImages,
 } from "~/server-functions/serverUtils";
-import { asc, eq, inArray } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { createServerFn } from "@tanstack/react-start";
 import { notFound } from "@tanstack/react-router";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
@@ -13,34 +13,32 @@ import { Image } from "~/lib/type";
 import { PublicError } from "~/server-functions/errors";
 
 export const getPostsFn = createServerFn().handler(async () => {
-  const rows = await db
-    .select({
-      post: post,
-      postImage: postImage,
-    })
-    .from(post)
-    .innerJoin(postImage, eq(postImage.postId, post.id))
-    .orderBy(asc(post.date));
+  const posts = await db.query.post.findMany({
+    columns: { createdAt: false },
+    orderBy: { date: "desc" },
+  });
 
-  return createPostObject(rows);
+  if (posts.length === 0) throw notFound();
+
+  const images = await db.query.postImage.findMany();
+
+  return createPostObject(posts, images);
 });
 
-export const getPostFn = createServerFn({ method: "POST" })
+export const getPostFn = createServerFn()
   .validator((d: { id: string }) => d)
   .handler(async ({ data }) => {
-    const { id } = data;
-    const postRow = await db
-      .select({
-        post: post,
-        postImage: postImage,
-      })
-      .from(post)
-      .where(eq(post.id, Number(id)))
-      .innerJoin(postImage, eq(postImage.postId, Number(id)))
-      .orderBy(asc(post.date));
+    const id = Number(data.id);
+    const post = await db.query.post.findFirst({
+      columns: { createdAt: false },
+      where: { id },
+    });
 
-    if (postRow.length === 0) throw notFound();
-    return createPostObject(postRow)[0];
+    if (!post) throw notFound();
+
+    const images = await db.query.postImage.findMany({ where: { postId: id } });
+
+    return createPostObject([post], images)[0];
   });
 
 export const createPostFn = createServerFn({ method: "POST" })

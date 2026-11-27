@@ -10,6 +10,8 @@ import {
   meta,
   painting,
   paintingCategory,
+  post,
+  postImage,
   presetColor,
   sculpture,
   sculptureCategory,
@@ -28,6 +30,8 @@ export type PaintingDb = Omit<typeof painting.$inferSelect, "createdAt">;
 export type DrawingDb = Omit<typeof drawing.$inferSelect, "createdAt">;
 export type SculptureDb = Omit<typeof sculpture.$inferSelect, "createdAt">;
 export type SculptureImageDb = Omit<typeof sculptureImage.$inferSelect, "id">;
+export type PostDb = Omit<typeof post.$inferSelect, "createdAt">;
+export type PostImageDb = Omit<typeof postImage.$inferSelect, "id">;
 
 export interface Item {
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING | TYPE.POST;

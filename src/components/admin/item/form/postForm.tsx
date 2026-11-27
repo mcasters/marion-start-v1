@@ -66,6 +66,12 @@ export default function PostForm({ post, onClose }: Props) {
         smallImageOption={true}
         title="Image principale - une seule image (facultative)"
         isMain={true}
+        onDelete={(filename: string) => {
+          const images = workPost.images.filter(
+            (image) => image.filename !== filename,
+          );
+          setWorkPost({ ...workPost, images });
+        }}
       />
       <ImageInput
         key="album"
@@ -76,6 +82,12 @@ export default function PostForm({ post, onClose }: Props) {
         smallImageOption={true}
         isMain={false}
         title="Album d'images (facultatif)"
+        onDelete={(filename: string) => {
+          const images = workPost.images.filter(
+            (image) => image.filename !== filename,
+          );
+          setWorkPost({ ...workPost, images });
+        }}
       />
       <FormButtons onCancel={onClose} />
     </form>
