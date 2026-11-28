@@ -53,27 +53,31 @@ function RouteComponent() {
   const alt = `Photo du post "${post.title}" de ${owner}`;
 
   const { mainImages, images } = splitImages(post.images);
+  let mainSlide,
+    galleryData = null;
 
-  const mainSlide = useMemo(
-    () =>
-      getSlide(post.type, mainImages[0], alt, {
-        title: post.title,
-        year: post.date.getFullYear(),
-      }),
-    [post],
-  );
-  const galleryData = useMemo(
-    () =>
-      getGalleryDataForPost(images, alt, {
-        title: post.title,
-        year: post.date.getFullYear(),
-      }),
-    [post, owner],
-  );
+  if (mainImages.length && images.length) {
+    mainSlide = useMemo(
+      () =>
+        getSlide(post.type, mainImages[0], alt, {
+          title: post.title,
+          year: post.date.getFullYear(),
+        }),
+      [post],
+    );
+    galleryData = useMemo(
+      () =>
+        getGalleryDataForPost(images, alt, {
+          title: post.title,
+          year: post.date.getFullYear(),
+        }),
+      [post, owner],
+    );
+  }
 
   return (
     <article className={s.postContainer}>
-      {mainImages.length > 0 && (
+      {mainSlide && (
         <>
           <FormattedImage
             folder={TYPE.POST}
@@ -100,7 +104,7 @@ function RouteComponent() {
           {post.text}
         </p>
       </div>
-      {images.length > 0 && <Gallery galleryData={galleryData} />}
+      {galleryData && <Gallery galleryData={galleryData} />}
     </article>
   );
 }
