@@ -8,7 +8,7 @@
   border-bottom: solid var(--color-xdark) 1px;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
   text-align: center;
-  z-index: 2;
+  z-index: 5;
   user-select: none;
   line-height: 1.4;
 }

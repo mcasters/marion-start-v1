@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Image } from "~/lib/type";
 import ImageInput from "~/components/admin/common/image/imageInput";
 import { LABEL } from "~/db/schema";
@@ -28,9 +28,15 @@ export default function ImagesForm({
   const alert = useAlert();
   const [resetInput, setResetInput] = useState<number>(0);
   const [changed, setChanged] = useState<boolean>(false);
+  const [_images, set_images] = useState<Image[]>(images);
 
-  const reset = (): void => {
+  useEffect(() => {
+    set_images(images);
+  }, [images]);
+
+  const reset = () => {
     setResetInput(resetInput + 1);
+    set_images(images);
     setChanged(false);
   };
 
@@ -38,21 +44,25 @@ export default function ImagesForm({
     const res = await updateImageContentFn({ data: formData });
     alert(res.message, res.isError);
     await router.invalidate();
-    reset();
+    setResetInput(resetInput + 1);
+    setChanged(false);
   };
-
   return (
     <form action={action}>
       <input type="hidden" name="key" value={label} />
       <input type="hidden" name="isMain" value={isMain?.toString()} />
       <ImageInput
         key={resetInput}
-        filesPath={images.map(
+        filesPath={_images.map(
           (i: Image) => `/images/miscellaneous/sm/${i.filename}`,
         )}
         isMultiple={isMultiple}
         smallImageOption={acceptSmallImage}
-        onChange={() => setChanged(true)}
+        onDelete={(filename) => {
+          set_images(_images.filter((i) => i.filename !== filename));
+          setChanged(true);
+        }}
+        onAdd={() => setChanged(true)}
         title={title}
       />
       <FormButtons onCancel={reset} disabled={!changed} />

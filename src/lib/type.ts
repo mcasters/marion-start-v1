@@ -32,6 +32,10 @@ export type SculptureDb = Omit<typeof sculpture.$inferSelect, "createdAt">;
 export type SculptureImageDb = Omit<typeof sculptureImage.$inferSelect, "id">;
 export type PostDb = Omit<typeof post.$inferSelect, "createdAt">;
 export type PostImageDb = Omit<typeof postImage.$inferSelect, "id">;
+export type PaintingCategory = typeof paintingCategory.$inferSelect;
+export type SculptureCategory = typeof sculptureCategory.$inferSelect;
+export type DrawingCategory = typeof drawingCategory.$inferSelect;
+export type Category = PaintingCategory | SculptureCategory | DrawingCategory;
 
 export interface Item {
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING | TYPE.POST;
@@ -59,11 +63,6 @@ export type Post = Item & {
   id: number;
   text: string;
 };
-
-export type PaintingCategory = typeof paintingCategory.$inferSelect;
-export type SculptureCategory = typeof sculptureCategory.$inferSelect;
-export type DrawingCategory = typeof drawingCategory.$inferSelect;
-export type Category = PaintingCategory | SculptureCategory | DrawingCategory;
 
 export type Theme = typeof theme.$inferSelect;
 export type PresetColor = typeof presetColor.$inferSelect;

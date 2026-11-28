@@ -16,8 +16,8 @@ interface Props extends HTMLProps<HTMLInputElement> {
   filesPath: string[];
   smallImageOption: boolean;
   isMultiple?: boolean;
-  onChange?: () => void;
-  onDelete?: (filename: string) => void;
+  onDelete: (filename: string) => void;
+  onAdd?: () => void;
   isMain?: boolean;
   required?: boolean;
   title?: string;
@@ -26,9 +26,9 @@ interface Props extends HTMLProps<HTMLInputElement> {
 export default function ImageInput({
   filesPath,
   smallImageOption,
-  onChange,
-  onDelete,
   isMultiple = false,
+  onDelete,
+  onAdd,
   isMain = false,
   required = false,
   title = "",
@@ -49,7 +49,6 @@ export default function ImageInput({
     setFilenamesToDelete((prev) =>
       isMultiple ? [...prev, filename] : [filename],
     );
-    if (onChange) onChange();
     if (onDelete) onDelete(filename);
   };
 
@@ -72,14 +71,17 @@ export default function ImageInput({
 
     if (!isMultiple) {
       setNewFiles(validatedFiles);
-      if (filesPath.length)
-        setFilenamesToDelete([
-          filesPath[0].substring(filesPath[0].lastIndexOf("/") + 1),
-        ]);
+      if (filesPath.length) {
+        const filenameToDelete = filesPath[0].substring(
+          filesPath[0].lastIndexOf("/") + 1,
+        );
+        setFilenamesToDelete([filenameToDelete]);
+        onDelete(filenameToDelete);
+      }
     } else {
       setNewFiles((prev) => [...prev, ...validatedFiles]);
     }
-    if (onChange) onChange();
+    if (onAdd) onAdd();
   };
 
   return (
@@ -93,13 +95,24 @@ export default function ImageInput({
         />
       ))}
       {title && <p className="label">{title}</p>}
-      <div className={s.dropZone}>
-        <div
-          className={s.previewNewImages}
-          style={{
-            border: newFiles.length ? "2px solid var(--color-main)" : undefined,
-          }}
-        >
+      <div className={s.previewExistantImages}>
+        {filesPath.length === 0 && newFiles.length === 0 && (
+          <p className={s.emptyInfo}>Aucune image</p>
+        )}
+        {filesPath.map((filepath, i) => {
+          const filename = filepath.substring(filepath.lastIndexOf("/") + 1);
+          return (
+            <div key={i} className={s.imageWrapper}>
+              <Thumbnail src={filepath} />
+              <DeleteButton onDelete={() => handleDelete(filename)} />
+            </div>
+          );
+        })}
+      </div>
+      <div
+        className={`${s.dropZone} ${newFiles.length ? s.highLighted : undefined}`}
+      >
+        <div className={s.previewNewImages}>
           {newFiles.map((file, i) => (
             <div key={i} className={s.imageWrapper}>
               <Thumbnail
@@ -139,20 +152,6 @@ export default function ImageInput({
           Accepter les images en dessous de 2000 px de large
         </label>
       )}
-      <div className={s.previewExistantImages}>
-        {filesPath.length === 0 && newFiles.length === 0 && (
-          <p className={s.emptyInfo}>Aucune image</p>
-        )}
-        {filesPath.map((filepath, i) => {
-          const filename = filepath.substring(filepath.lastIndexOf("/") + 1);
-          return (
-            <div key={i} className={s.imageWrapper}>
-              <Thumbnail src={filepath} />
-              <DeleteButton onDelete={() => handleDelete(filename)} />
-            </div>
-          );
-        })}
-      </div>
     </div>
   );
 }
