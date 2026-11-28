@@ -9,7 +9,7 @@ export default function FormButtons({ onCancel, disabled }: Props) {
   const { pending } = useFormStatus();
 
   return (
-    <div>
+    <>
       {pending && (
         <img
           src="/assets/loading.gif"
@@ -39,6 +39,6 @@ export default function FormButtons({ onCancel, disabled }: Props) {
       >
         Annuler
       </button>
-    </div>
+    </>
   );
 }

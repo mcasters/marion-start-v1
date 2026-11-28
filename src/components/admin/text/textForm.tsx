@@ -53,7 +53,7 @@ export function TextForm({
             name="text"
             value={_text}
             onChange={(e) => set_text(e.target.value)}
-            rows={metaLayout ? 3 : 7}
+            rows={metaLayout ? 4 : 7}
           />
         ) : (
           <input
