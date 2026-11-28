@@ -45,7 +45,7 @@ export const getContactContentFn = createServerFn().handler(async () => {
 
 export const getPresentationContentFn = createServerFn().handler(async () => {
   const contents = await db.query.content.findMany({
-    columns: { label: true, text: true },
+    columns: { id: true, label: true, text: true },
     where: {
       label: {
         OR: [LABEL.DEMARCHE, LABEL.INSPIRATION, LABEL.PRESENTATION],
@@ -53,32 +53,23 @@ export const getPresentationContentFn = createServerFn().handler(async () => {
     },
   });
 
-  const presentation = await db
-    .select({
-      label: content.label,
-      text: content.text,
-      filename: contentImage.filename,
-      width: contentImage.width,
-      height: contentImage.height,
-    })
-    .from(content)
-    .where(eq(content.label, LABEL.PRESENTATION))
-    .innerJoin(contentImage, eq(contentImage.contentId, content.id));
-
   const map = new Map();
-  contents.forEach((content) => {
-    map.set(content.label, {
-      text: content.text,
-    });
-  });
-  map.set(presentation[0].label, {
-    text: presentation[0].text,
-    image: {
-      filename: presentation[0].filename,
-      width: presentation[0].width,
-      height: presentation[0].height,
-    },
-  });
+  for await (const content of contents) {
+    if (content.label === LABEL.PRESENTATION) {
+      const image = await db.query.contentImage.findFirst({
+        where: { contentId: content.id },
+      });
+
+      map.set(LABEL.PRESENTATION, {
+        text: content.text,
+        image,
+      });
+    } else {
+      map.set(content.label, {
+        text: content.text,
+      });
+    }
+  }
   return map;
 });
 
@@ -112,37 +103,36 @@ export const updateImageContentFn = createServerFn({ method: "POST" })
 
     try {
       if (label === LABEL.SLIDER) await updateImageSlider(data);
-      else {
-        await updateImagePresentation(data);
-      }
+      else await updateImagePresentation(data);
 
       return { message: "Enregistré", isError: false };
     } catch (e) {
-      return { message: `Erreur à l'enregistrement`, isError: true };
+      return { message: `Erreur à l'enregistrement : ${e}`, isError: true };
     }
   });
 
 const updateImageSlider = async (formData: FormData) => {
-  const filesToAdd = formData.getAll("filesToAdd") as File[];
-  const filenamesToDelete = formData.get("filenamesToDelete") as string;
+  const filesToAdd = formData.getAll("filesToAdd") as File[] | null;
+  const filenamesToDelete = formData.getAll("filenamesToDelete") as
+    string[] | null;
 
-  if (filesToAdd.length > 0) {
+  if (filesToAdd && filesToAdd.length > 0) {
     const isMain = formData.get("isMain") === "true";
     const title = isMain ? "mobileSlider" : "desktopSlider";
     await saveContentImage(LABEL.SLIDER, filesToAdd, title, isMain);
   }
 
-  if (filenamesToDelete !== "")
-    for await (const filename of filenamesToDelete.split(",")) {
+  if (filenamesToDelete && filenamesToDelete.length > 0)
+    for await (const filename of filenamesToDelete) {
       await deleteImageContent(filename);
     }
 };
 
 const updateImagePresentation = async (formData: FormData) => {
-  const filesToAdd = formData.getAll("filesToAdd") as File[];
-  const filenamesToDelete = formData.get("filenamesToDelete") as string;
+  const filesToAdd = formData.getAll("filesToAdd") as File[] | null;
+  const filenamesToDelete = formData.get("filenamesToDelete") as string | null;
 
-  if (filesToAdd.length > 0)
+  if (filesToAdd && filesToAdd.length > 0)
     await saveContentImage(
       LABEL.PRESENTATION,
       filesToAdd,
@@ -150,7 +140,7 @@ const updateImagePresentation = async (formData: FormData) => {
       false,
     );
 
-  if (filenamesToDelete !== "") await deleteImageContent(filenamesToDelete);
+  if (filenamesToDelete) await deleteImageContent(filenamesToDelete);
 };
 
 const saveContentImage = async (
@@ -159,11 +149,10 @@ const saveContentImage = async (
   title: string,
   isMain: boolean,
 ) => {
-  let contentToUpdateId = (
-    await db.query.content.findFirst({ where: { label } })
-  )?.id;
+  const _content = await db.query.content.findFirst({ where: { label } });
+  let contentId;
 
-  if (!contentToUpdateId) {
+  if (!_content) {
     const newContent = await db
       .insert(content)
       .values({
@@ -172,8 +161,8 @@ const saveContentImage = async (
         title: "",
       })
       .$returningId();
-    contentToUpdateId = newContent[0].id;
-  }
+    contentId = newContent[0].id;
+  } else contentId = _content.id;
 
   for await (const file of filesToAdd) {
     if (file.size > 0) {
@@ -183,13 +172,14 @@ const saveContentImage = async (
         TYPE.MISCELLANEOUS,
         isMain,
       );
+
       if (image)
         await db.insert(contentImage).values({
           filename: image.filename,
           width: image.width,
           height: image.height,
           isMain,
-          contentId: contentToUpdateId,
+          contentId,
         });
     }
   }
