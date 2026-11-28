@@ -62,12 +62,14 @@ export default function WorkForm({ work, onClose, categories, fn }: Props) {
               name="date"
               type="date"
               value={workItem.date.toISOString().substring(0, 10)}
-              onChange={(e) =>
+              onChange={(e) => {
+                const parsedDate = new Date(e.target.value);
+                const isValid = !isNaN(parsedDate.getTime());
                 setWorkItem({
                   ...workItem,
-                  date: new Date(e.target.value) ?? new Date(),
-                })
-              }
+                  date: isValid ? parsedDate : new Date(),
+                });
+              }}
               required
             />
           </label>

@@ -45,9 +45,14 @@ export default function PostForm({ post, onClose }: Props) {
         min={1980}
         max={2100}
         value={new Date(workPost.date).getFullYear().toString()}
-        onChange={(e) =>
-          setWorkPost({ ...workPost, date: new Date(e.target.value) })
-        }
+        onChange={(e) => {
+          const parsedDate = new Date(e.target.value);
+          const isValid = !isNaN(parsedDate.getTime());
+          setWorkPost({
+            ...workPost,
+            date: isValid ? parsedDate : new Date(),
+          });
+        }}
         required
       />
       <br />
