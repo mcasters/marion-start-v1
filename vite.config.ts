@@ -29,4 +29,19 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rolldownOptions: {
+      onLog(level, log, defaultHandler) {
+        if (
+          (level === "warn" &&
+            (log.code === "MODULE_LEVEL_DIRECTIVE" ||
+              log.code === "INEFFECTIVE_DYNAMIC_IMPORT")) ||
+          log.message.includes("output.codeSplitting.groups")
+        ) {
+          return;
+        }
+        defaultHandler(level, log);
+      },
+    },
+  },
 });
