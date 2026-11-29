@@ -13,12 +13,14 @@
     "dev": "vite dev",
     "build": "vite build && tsc --noEmit",
     "preview": "vite preview",
-    "start": "node .output/server/index.mjs"
+    "start": "node .output/server/index.mjs",
+    "audit:desktop": "mkdir -p .reports && lighthouse https://marioncasters.fr/peintures/annee/2018 --preset=desktop --chrome-flags=\"--headless\" --output=html --output-path=./.reports/audit-desktop.html --view",
+    "audit:mobile": "mkdir -p .reports && lighthouse http://localhost:3000 --chrome-flags=\"--headless\" --output=html --output-path=./.reports/audit-mobile.html --view"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.170.46",
-    "@tanstack/react-router-devtools": "^1.167.2",
-    "@tanstack/react-start": "^1.169.4",
+    "@tanstack/react-router-devtools": "^1.167.4",
+    "@tanstack/react-start": "^1.170.0",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.9",
     "drizzle-kit": "^1.0.0-rc.5",
