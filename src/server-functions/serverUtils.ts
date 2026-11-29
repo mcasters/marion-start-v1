@@ -1,4 +1,3 @@
-import sharp, { SharpOptions } from "sharp";
 import { transformValueToKey } from "~/utils/commonUtils";
 import { IMAGE } from "~/constants/image";
 import { TYPE } from "~/db/schema";
@@ -6,6 +5,7 @@ import { Image } from "~/lib/type";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { PublicError } from "~/server-functions/errors";
+import type { SharpConstructor, SharpOptions } from "sharp";
 
 export const resizeAndSaveImages = async (
   file: File,
@@ -40,6 +40,8 @@ export const resizeAndSaveImages = async (
       "Impossible de traiter ou d'enregistrer la nouvelle image.",
     );
   }
+
+  const { default: sharp } = await import("sharp");
 
   await Promise.all([
     fs.mkdir(dirOriginal, { recursive: true }),
@@ -76,7 +78,7 @@ export const resizeAndSaveImages = async (
 
     // 2. Génération des 3 formats en parallèle depuis les pixels bruts
     await Promise.all([
-      saveConstrainedWebp(rawPixels, rawOptions, filePath, copyright),
+      saveConstrainedWebp(sharp, rawPixels, rawOptions, filePath, copyright),
 
       sharp(rawPixels, rawOptions)
         .resize({
@@ -123,6 +125,7 @@ export const resizeAndSaveImages = async (
 };
 
 const saveConstrainedWebp = async (
+  sharp: SharpConstructor,
   rawPixels: Buffer,
   rawOptions: SharpOptions,
   filePath: string,
@@ -146,6 +149,7 @@ const saveConstrainedWebp = async (
 
   if (outputBuffer.byteLength > maxBytes && quality - drop > 10) {
     return saveConstrainedWebp(
+      sharp,
       rawPixels,
       rawOptions,
       filePath,
