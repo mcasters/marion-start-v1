@@ -24,6 +24,7 @@ import { Route as AdminPeinturesRouteImport } from './routes/admin/peintures'
 import { Route as AdminPostsRouteImport } from './routes/admin/posts'
 import { Route as AdminPresentationRouteImport } from './routes/admin/presentation'
 import { Route as AdminSculpturesRouteImport } from './routes/admin/sculptures'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as DessinsIndexRouteImport } from './routes/dessins/index'
 import { Route as ImagesSplatRouteImport } from './routes/images/$'
 import { Route as PeinturesIndexRouteImport } from './routes/peintures/index'
@@ -111,6 +112,11 @@ const AdminSculpturesRoute = AdminSculpturesRouteImport.update({
   path: '/sculptures',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const ApiHealthRoute = ApiHealthRouteImport.update({
+  id: '/api/health',
+  path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DessinsIndexRoute = DessinsIndexRouteImport.update({
   id: '/dessins/',
   path: '/dessins/',
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/admin/posts': typeof AdminPostsRoute
   '/admin/presentation': typeof AdminPresentationRoute
   '/admin/sculptures': typeof AdminSculpturesRoute
+  '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -212,6 +219,7 @@ export interface FileRoutesByTo {
   '/admin/posts': typeof AdminPostsRoute
   '/admin/presentation': typeof AdminPresentationRoute
   '/admin/sculptures': typeof AdminSculpturesRoute
+  '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/admin': typeof AdminIndexRoute
@@ -241,6 +249,7 @@ export interface FileRoutesById {
   '/admin/posts': typeof AdminPostsRoute
   '/admin/presentation': typeof AdminPresentationRoute
   '/admin/sculptures': typeof AdminSculpturesRoute
+  '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -271,6 +280,7 @@ export interface FileRouteTypes {
     | '/admin/posts'
     | '/admin/presentation'
     | '/admin/sculptures'
+    | '/api/health'
     | '/images/$'
     | '/posts/$postId'
     | '/admin/'
@@ -298,6 +308,7 @@ export interface FileRouteTypes {
     | '/admin/posts'
     | '/admin/presentation'
     | '/admin/sculptures'
+    | '/api/health'
     | '/images/$'
     | '/posts/$postId'
     | '/admin'
@@ -326,6 +337,7 @@ export interface FileRouteTypes {
     | '/admin/posts'
     | '/admin/presentation'
     | '/admin/sculptures'
+    | '/api/health'
     | '/images/$'
     | '/posts/$postId'
     | '/admin/'
@@ -347,6 +359,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PostsRoute: typeof PostsRouteWithChildren
   PresentationRoute: typeof PresentationRoute
+  ApiHealthRoute: typeof ApiHealthRoute
   ImagesSplatRoute: typeof ImagesSplatRoute
   DessinsIndexRoute: typeof DessinsIndexRoute
   PeinturesIndexRoute: typeof PeinturesIndexRoute
@@ -465,6 +478,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/sculptures'
       preLoaderRoute: typeof AdminSculpturesRouteImport
       parentRoute: typeof AdminRouteRoute
+    }
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/dessins/': {
       id: '/dessins/'
@@ -591,6 +611,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PostsRoute: PostsRouteWithChildren,
   PresentationRoute: PresentationRoute,
+  ApiHealthRoute: ApiHealthRoute,
   ImagesSplatRoute: ImagesSplatRoute,
   DessinsIndexRoute: DessinsIndexRoute,
   PeinturesIndexRoute: PeinturesIndexRoute,
