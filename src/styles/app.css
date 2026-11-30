@@ -1,13 +1,13 @@
-@import '@fontsource-variable/eb-garamond';
-@import "@fontsource/cormorant-sc";
+@import '@fontsource-variable/eb-garamond/wght.css';
+@import '@fontsource/cormorant-sc/latin-400.css';
 
 :root {
   /*
    * Typography
    * ======================================================================== */
 
-  --font-family-serif: EB Garamond Variable, serif;
-  --font-family-serif-caps: Cormorant SC, serif;
+  --font-family-serif: 'EB Garamond Variable', serif;
+  --font-family-serif-caps: 'Cormorant SC', serif;
   --font-family-sans: Tahoma, sans-serif;
 
   /*
