@@ -6,7 +6,6 @@ import {
   useLocation,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
-import * as React from "react";
 import { DefaultCatchBoundary } from "~/components/DefaultCatchBoundary";
 import { NotFound } from "~/components/NotFound";
 import appCss from "~/styles/app.css?url";
@@ -14,11 +13,15 @@ import { HomeLayout } from "~/lib/type";
 import { getHomeLayout } from "~/utils/commonUtils";
 import { ROUTES } from "~/constants/specific/routes";
 import { getStructHexaTheme, hexToRgb } from "~/utils/themeUtils";
-import AuthStatus from "~/components/auth/authStatus";
 import s from "~/components/layout/layout.module.css";
 import { getActiveThemeFn, getPresetColorsFn } from "~/server-functions/theme";
 import { getMetasFn } from "~/server-functions/meta";
 import { getCurrentSessionFn } from "~/server-functions/auth";
+import ebGaramondWoff2 from "@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url";
+import cormorantScWoff2 from "@fontsource/cormorant-sc/files/cormorant-sc-latin-400-normal.woff2?url";
+import { lazy, Suspense } from "react";
+
+const AuthStatus = lazy(() => import("~/components/auth/authStatus"));
 
 export const Route = createRootRoute({
   // context
@@ -32,8 +35,31 @@ export const Route = createRootRoute({
     };
   },
   head: () => ({
+    meta: [
+      {
+        charSet: "utf-8",
+      },
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1",
+      },
+    ],
     links: [
       { rel: "stylesheet", href: appCss },
+      {
+        rel: "preload",
+        href: ebGaramondWoff2,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: cormorantScWoff2,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       { rel: "icon", href: "/favicon.ico" },
       {
         rel: "icon",
@@ -96,7 +122,11 @@ function RootComponent() {
             className={s.line}
             style={{ backgroundColor: structTheme.general.lineColor }}
           ></div>
-          {session && session.email && <AuthStatus email={session.email} />}
+          {session && session.email && (
+            <Suspense fallback={null}>
+              <AuthStatus email={session.email} />
+            </Suspense>
+          )}
           {isHome && !isPlainHomeLayout && (
             <div
               className={s.gradient}
