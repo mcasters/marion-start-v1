@@ -30,7 +30,11 @@ export default function Nav2({ fixed, themePage }: Props) {
           if (menuItem.TAG === "Home")
             return (
               <li key={menuItem.TAG}>
-                <Link to={menuItem.ROUTE} key={menuItem.TAG}>
+                <Link
+                  to={menuItem.ROUTE}
+                  key={menuItem.TAG}
+                  aria-label="Accueil"
+                >
                   {owner?.startsWith("T") && (
                     <LogoIconT width={30} height={30} />
                   )}
