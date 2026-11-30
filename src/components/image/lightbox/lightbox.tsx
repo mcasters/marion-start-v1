@@ -2,7 +2,7 @@ import { Lightbox as YetLightbox } from "yet-another-react-lightbox";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "yet-another-react-lightbox/plugins/captions.css";
 import "yet-another-react-lightbox/styles.css";
-import { Work, Slide, Infos } from "~/lib/type";
+import { Infos, Slide, Work } from "~/lib/type";
 import { getSizeText } from "~/utils/commonUtils";
 import { rootRouteId, useRouteContext } from "@tanstack/react-router";
 import s from "./lightbox.module.css";
@@ -17,7 +17,6 @@ export default function Lightbox({ slides, index, onClose }: Props) {
   const { structTheme } = useRouteContext({ from: rootRouteId });
   return (
     <YetLightbox
-
       className={s.lightbox}
       index={index}
       open={index >= 0}
@@ -44,6 +43,18 @@ export default function Lightbox({ slides, index, onClose }: Props) {
             );
         },
       }}
+      controller={{
+        closeOnPullUp: true,
+        closeOnPullDown: true,
+        closeOnBackdropClick: true,
+      }}
+      plugins={[Zoom]}
+      zoom={{
+        scrollToZoom: true,
+        maxZoomPixelRatio: 2,
+        zoomInMultiplier: 1.5,
+        doubleTapDelay: 300,
+      }}
       styles={{
         container: {
           backgroundColor: structTheme.general.lightbox,
@@ -55,13 +66,6 @@ export default function Lightbox({ slides, index, onClose }: Props) {
           padding: 0,
         },
         icon: { color: structTheme.general.lightboxText },
-      }}
-      plugins={[Zoom]}
-      zoom={{
-        scrollToZoom: true,
-        maxZoomPixelRatio: 2,
-        zoomInMultiplier: 1.5,
-        doubleTapDelay: 300,
       }}
     />
   );
