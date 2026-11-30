@@ -51,17 +51,18 @@
    * Colors
    * ======================================================================== */
 
-  --color-main: #be2d01;
+  --color-red: #be2d01;
+
+  --link-color-xdark: #8a2101;
+  --link-color-dark: var(--color-red);
+  --link-color-light: #e57c52;
+  --link-color-xlight: #e0bb89;
+
+  --color-main: var(--color-red);
   --color-light: #dcdcdc;
   --color-medium: #c4c3c3;
   --color-dark: #818181;
   --color-xdark: #333;
-
-  --link-color-xdark: #8a2101;
-  --link-color-dark: var(--color-main);
-  --link-color-light: #e57c52;
-  --link-color-xlight: #e0bb89;
-
 
   --overlayer: hsla(5, 15%, 5%, 0.6); /* works darkBackground */
   /*
