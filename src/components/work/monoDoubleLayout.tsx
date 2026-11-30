@@ -11,8 +11,14 @@ interface Props {
   work: Work;
   layout: Layout.MONO | Layout.DOUBLE | Layout.SCULPTURE;
   owner: string | undefined;
+  priority?: boolean;
 }
-export default function MonoDoubleLayout({ work, layout, owner }: Props) {
+export default function MonoDoubleLayout({
+  work,
+  layout,
+  owner,
+  priority = false,
+}: Props) {
   const [index, setIndex] = useState(-1);
   const alt = `${work.title} - ${work.type} de ${owner}`;
   const slides = useMemo(
@@ -59,6 +65,7 @@ export default function MonoDoubleLayout({ work, layout, owner }: Props) {
               alt={alt}
               setIndex={() => setIndex(i)}
               location={location}
+              priority={priority}
             />
           );
         })}

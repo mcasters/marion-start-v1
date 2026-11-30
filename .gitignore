@@ -8,7 +8,7 @@ yarn.lock
 .vercel
 .output
 .nitro
-build.tar.gz
+build*.tar.gz
 /api/
 /server/build
 /public/build# Sentry Config File

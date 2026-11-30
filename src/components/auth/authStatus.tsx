@@ -2,7 +2,6 @@ import s from "./authentication.module.css";
 import { ROUTES } from "~/constants/specific/routes";
 import { logoutFn } from "~/server-functions/auth";
 import { Link, useRouter } from "@tanstack/react-router";
-import React from "react";
 
 type Props = {
   email: string;
@@ -15,8 +14,8 @@ export default function AuthStatus({ email }: Props) {
     e.preventDefault();
     const res = await logoutFn();
     if (res.success) {
-      router.navigate({ to: "/" });
-      router.invalidate();
+      await router.navigate({ to: "/" });
+      await router.invalidate();
     }
   };
 

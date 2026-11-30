@@ -44,6 +44,7 @@ export default function WorkPage({ works, year, category, type }: Props) {
               layout={itemLayout}
               work={work}
               owner={owner}
+              priority={type === TYPE.SCULPTURE ? i < 2 : i < 4}
             />
           ))}
         </div>

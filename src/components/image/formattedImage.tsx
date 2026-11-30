@@ -12,6 +12,7 @@ interface FormattedImageProps extends ComponentProps<"img"> {
   setIndex?: () => void;
   withLightbox?: boolean;
   location?: "left" | "right";
+  priority?: boolean;
 }
 
 export default function FormattedImage({
@@ -24,6 +25,7 @@ export default function FormattedImage({
   setIndex,
   withLightbox = true,
   location,
+  priority = false,
   ...props
 }: FormattedImageProps) {
   const isLandscape = width / height >= 1.03;
@@ -49,7 +51,7 @@ export default function FormattedImage({
     <img
       key={props.key}
       className={`${s.responsiveImg} ${location ? s[location] : ""}`}
-      sizes={`auto, (max-width: 768px) ${smallSize}, ${largeSize}`}
+      sizes={`${priority ? "" : "auto"}, (max-width: 768px) ${smallSize}, ${largeSize}`}
       srcSet={`/images/${folder}/sm/${filename} 384w, /images/${folder}/md/${filename} 640w`}
       src={`/images/${folder}/sm/${filename}`}
       width={width}
@@ -58,8 +60,8 @@ export default function FormattedImage({
       alt={props.alt}
       onClick={setIndex}
       title={withLightbox ? "Agrandir" : ""}
-      loading="lazy"
-      decoding="async"
+      fetchPriority={priority ? "high" : "auto"}
+      loading={priority ? "eager" : "lazy"}
     />
   );
 }
