@@ -11,10 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as PostsRouteImport } from './routes/posts'
-import { Route as PresentationRouteImport } from './routes/presentation'
+import { Route as ContactRouteRouteImport } from './routes/contact/route'
+import { Route as LoginRouteRouteImport } from './routes/login/route'
+import { Route as PostsRouteRouteImport } from './routes/posts/route'
+import { Route as PresentationRouteRouteImport } from './routes/presentation/route'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminContactRouteImport } from './routes/admin/contact'
 import { Route as AdminDessinsRouteImport } from './routes/admin/dessins'
@@ -28,7 +28,7 @@ import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as DessinsIndexRouteImport } from './routes/dessins/index'
 import { Route as ImagesSplatRouteImport } from './routes/images/$'
 import { Route as PeinturesIndexRouteImport } from './routes/peintures/index'
-import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
+import { Route as PostsPostIdRouteImport } from './routes/posts/$postId'
 import { Route as SculpturesIndexRouteImport } from './routes/sculptures/index'
 import { Route as DessinsAnneeYearRouteImport } from './routes/dessins/annee.$year'
 import { Route as DessinsCategorieCategoryKeyRouteImport } from './routes/dessins/categorie.$categoryKey'
@@ -47,22 +47,22 @@ const AdminRouteRoute = AdminRouteRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContactRoute = ContactRouteImport.update({
+const ContactRouteRoute = ContactRouteRouteImport.update({
   id: '/contact',
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LoginRoute = LoginRouteImport.update({
+const LoginRouteRoute = LoginRouteRouteImport.update({
   id: '/login',
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PostsRoute = PostsRouteImport.update({
+const PostsRouteRoute = PostsRouteRouteImport.update({
   id: '/posts',
   path: '/posts',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PresentationRoute = PresentationRouteImport.update({
+const PresentationRouteRoute = PresentationRouteRouteImport.update({
   id: '/presentation',
   path: '/presentation',
   getParentRoute: () => rootRouteImport,
@@ -135,7 +135,7 @@ const PeinturesIndexRoute = PeinturesIndexRouteImport.update({
 const PostsPostIdRoute = PostsPostIdRouteImport.update({
   id: '/$postId',
   path: '/$postId',
-  getParentRoute: () => PostsRoute,
+  getParentRoute: () => PostsRouteRoute,
 } as any)
 const SculpturesIndexRoute = SculpturesIndexRouteImport.update({
   id: '/sculptures/',
@@ -179,10 +179,10 @@ const SculpturesCategorieCategoryKeyRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
-  '/contact': typeof ContactRoute
-  '/login': typeof LoginRoute
-  '/posts': typeof PostsRouteWithChildren
-  '/presentation': typeof PresentationRoute
+  '/contact': typeof ContactRouteRoute
+  '/login': typeof LoginRouteRoute
+  '/posts': typeof PostsRouteRouteWithChildren
+  '/presentation': typeof PresentationRouteRoute
   '/admin/contact': typeof AdminContactRoute
   '/admin/dessins': typeof AdminDessinsRoute
   '/admin/home': typeof AdminHomeRoute
@@ -207,10 +207,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/contact': typeof ContactRoute
-  '/login': typeof LoginRoute
-  '/posts': typeof PostsRouteWithChildren
-  '/presentation': typeof PresentationRoute
+  '/contact': typeof ContactRouteRoute
+  '/login': typeof LoginRouteRoute
+  '/posts': typeof PostsRouteRouteWithChildren
+  '/presentation': typeof PresentationRouteRoute
   '/admin/contact': typeof AdminContactRoute
   '/admin/dessins': typeof AdminDessinsRoute
   '/admin/home': typeof AdminHomeRoute
@@ -237,10 +237,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
-  '/contact': typeof ContactRoute
-  '/login': typeof LoginRoute
-  '/posts': typeof PostsRouteWithChildren
-  '/presentation': typeof PresentationRoute
+  '/contact': typeof ContactRouteRoute
+  '/login': typeof LoginRouteRoute
+  '/posts': typeof PostsRouteRouteWithChildren
+  '/presentation': typeof PresentationRouteRoute
   '/admin/contact': typeof AdminContactRoute
   '/admin/dessins': typeof AdminDessinsRoute
   '/admin/home': typeof AdminHomeRoute
@@ -355,10 +355,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRouteRoute: typeof AdminRouteRouteWithChildren
-  ContactRoute: typeof ContactRoute
-  LoginRoute: typeof LoginRoute
-  PostsRoute: typeof PostsRouteWithChildren
-  PresentationRoute: typeof PresentationRoute
+  ContactRouteRoute: typeof ContactRouteRoute
+  LoginRouteRoute: typeof LoginRouteRoute
+  PostsRouteRoute: typeof PostsRouteRouteWithChildren
+  PresentationRouteRoute: typeof PresentationRouteRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ImagesSplatRoute: typeof ImagesSplatRoute
   DessinsIndexRoute: typeof DessinsIndexRoute
@@ -392,28 +392,28 @@ declare module '@tanstack/react-router' {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
+      preLoaderRoute: typeof ContactRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+      preLoaderRoute: typeof LoginRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/posts': {
       id: '/posts'
       path: '/posts'
       fullPath: '/posts'
-      preLoaderRoute: typeof PostsRouteImport
+      preLoaderRoute: typeof PostsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/presentation': {
       id: '/presentation'
       path: '/presentation'
       fullPath: '/presentation'
-      preLoaderRoute: typeof PresentationRouteImport
+      preLoaderRoute: typeof PresentationRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -512,7 +512,7 @@ declare module '@tanstack/react-router' {
       path: '/$postId'
       fullPath: '/posts/$postId'
       preLoaderRoute: typeof PostsPostIdRouteImport
-      parentRoute: typeof PostsRoute
+      parentRoute: typeof PostsRouteRoute
     }
     '/sculptures/': {
       id: '/sculptures/'
@@ -594,23 +594,25 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
   AdminRouteRouteChildren,
 )
 
-interface PostsRouteChildren {
+interface PostsRouteRouteChildren {
   PostsPostIdRoute: typeof PostsPostIdRoute
 }
 
-const PostsRouteChildren: PostsRouteChildren = {
+const PostsRouteRouteChildren: PostsRouteRouteChildren = {
   PostsPostIdRoute: PostsPostIdRoute,
 }
 
-const PostsRouteWithChildren = PostsRoute._addFileChildren(PostsRouteChildren)
+const PostsRouteRouteWithChildren = PostsRouteRoute._addFileChildren(
+  PostsRouteRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRouteRoute: AdminRouteRouteWithChildren,
-  ContactRoute: ContactRoute,
-  LoginRoute: LoginRoute,
-  PostsRoute: PostsRouteWithChildren,
-  PresentationRoute: PresentationRoute,
+  ContactRouteRoute: ContactRouteRoute,
+  LoginRouteRoute: LoginRouteRoute,
+  PostsRouteRoute: PostsRouteRouteWithChildren,
+  PresentationRouteRoute: PresentationRouteRoute,
   ApiHealthRoute: ApiHealthRoute,
   ImagesSplatRoute: ImagesSplatRoute,
   DessinsIndexRoute: DessinsIndexRoute,

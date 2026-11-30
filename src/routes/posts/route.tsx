@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
-import { getPostsFn } from "~/server-functions/posts";
 import s from "~/styles/page.module.css";
+import { getPostsFn } from "~/server-functions/posts";
 
 export const Route = createFileRoute("/posts")({
   loader: async () => await getPostsFn(),
