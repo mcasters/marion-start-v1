@@ -9,117 +9,89 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteRouteImport } from './routes/admin/route'
-import { Route as ContactRouteRouteImport } from './routes/contact/route'
-import { Route as LoginRouteRouteImport } from './routes/login/route'
-import { Route as PostsRouteRouteImport } from './routes/posts/route'
-import { Route as PresentationRouteRouteImport } from './routes/presentation/route'
-import { Route as AdminIndexRouteImport } from './routes/admin/index'
-import { Route as AdminContactRouteImport } from './routes/admin/contact'
-import { Route as AdminDessinsRouteImport } from './routes/admin/dessins'
-import { Route as AdminHomeRouteImport } from './routes/admin/home'
-import { Route as AdminMetaRouteImport } from './routes/admin/meta'
-import { Route as AdminPeinturesRouteImport } from './routes/admin/peintures'
-import { Route as AdminPostsRouteImport } from './routes/admin/posts'
-import { Route as AdminPresentationRouteImport } from './routes/admin/presentation'
-import { Route as AdminSculpturesRouteImport } from './routes/admin/sculptures'
+import { Route as AdminLayoutRouteImport } from './routes/_adminLayout'
+import { Route as CommonLayoutRouteImport } from './routes/_commonLayout'
+import { Route as HomeLayoutRouteImport } from './routes/_homeLayout'
+import { Route as WorkLayoutRouteImport } from './routes/_workLayout'
+import { Route as AdminLayoutAdminRouteRouteImport } from './routes/_adminLayout/admin/route'
+import { Route as CommonLayoutContactRouteRouteImport } from './routes/_commonLayout/contact/route'
+import { Route as CommonLayoutLoginRouteRouteImport } from './routes/_commonLayout/login/route'
+import { Route as CommonLayoutPostsRouteRouteImport } from './routes/_commonLayout/posts/route'
+import { Route as CommonLayoutPresentationRouteRouteImport } from './routes/_commonLayout/presentation/route'
+import { Route as HomeLayoutIndexRouteImport } from './routes/_homeLayout/index'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
-import { Route as DessinsIndexRouteImport } from './routes/dessins/index'
 import { Route as ImagesSplatRouteImport } from './routes/images/$'
-import { Route as PeinturesIndexRouteImport } from './routes/peintures/index'
-import { Route as PostsPostIdRouteImport } from './routes/posts/$postId'
-import { Route as SculpturesIndexRouteImport } from './routes/sculptures/index'
-import { Route as DessinsAnneeYearRouteImport } from './routes/dessins/annee.$year'
-import { Route as DessinsCategorieCategoryKeyRouteImport } from './routes/dessins/categorie.$categoryKey'
-import { Route as PeinturesAnneeYearRouteImport } from './routes/peintures/annee.$year'
-import { Route as PeinturesCategorieCategoryKeyRouteImport } from './routes/peintures/categorie.$categoryKey'
-import { Route as SculpturesAnneeYearRouteImport } from './routes/sculptures/annee.$year'
-import { Route as SculpturesCategorieCategoryKeyRouteImport } from './routes/sculptures/categorie.$categoryKey'
+import { Route as AdminLayoutAdminIndexRouteImport } from './routes/_adminLayout/admin/index'
+import { Route as AdminLayoutAdminContactRouteImport } from './routes/_adminLayout/admin/contact'
+import { Route as AdminLayoutAdminDessinsRouteImport } from './routes/_adminLayout/admin/dessins'
+import { Route as AdminLayoutAdminHomeRouteImport } from './routes/_adminLayout/admin/home'
+import { Route as AdminLayoutAdminMetaRouteImport } from './routes/_adminLayout/admin/meta'
+import { Route as AdminLayoutAdminPeinturesRouteImport } from './routes/_adminLayout/admin/peintures'
+import { Route as AdminLayoutAdminPostsRouteImport } from './routes/_adminLayout/admin/posts'
+import { Route as AdminLayoutAdminPresentationRouteImport } from './routes/_adminLayout/admin/presentation'
+import { Route as AdminLayoutAdminSculpturesRouteImport } from './routes/_adminLayout/admin/sculptures'
+import { Route as CommonLayoutPostsPostIdRouteImport } from './routes/_commonLayout/posts/$postId'
+import { Route as WorkLayoutDessinsIndexRouteImport } from './routes/_workLayout/dessins/index'
+import { Route as WorkLayoutPeinturesIndexRouteImport } from './routes/_workLayout/peintures/index'
+import { Route as WorkLayoutSculpturesIndexRouteImport } from './routes/_workLayout/sculptures/index'
+import { Route as WorkLayoutDessinsAnneeYearRouteImport } from './routes/_workLayout/dessins/annee.$year'
+import { Route as WorkLayoutDessinsCategorieCategoryKeyRouteImport } from './routes/_workLayout/dessins/categorie.$categoryKey'
+import { Route as WorkLayoutPeinturesAnneeYearRouteImport } from './routes/_workLayout/peintures/annee.$year'
+import { Route as WorkLayoutPeinturesCategorieCategoryKeyRouteImport } from './routes/_workLayout/peintures/categorie.$categoryKey'
+import { Route as WorkLayoutSculpturesAnneeYearRouteImport } from './routes/_workLayout/sculptures/annee.$year'
+import { Route as WorkLayoutSculpturesCategorieCategoryKeyRouteImport } from './routes/_workLayout/sculptures/categorie.$categoryKey'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AdminLayoutRoute = AdminLayoutRouteImport.update({
+  id: '/_adminLayout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRouteRoute = AdminRouteRouteImport.update({
+const CommonLayoutRoute = CommonLayoutRouteImport.update({
+  id: '/_commonLayout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeLayoutRoute = HomeLayoutRouteImport.update({
+  id: '/_homeLayout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkLayoutRoute = WorkLayoutRouteImport.update({
+  id: '/_workLayout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLayoutAdminRouteRoute = AdminLayoutAdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AdminLayoutRoute,
 } as any)
-const ContactRouteRoute = ContactRouteRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRouteRoute = LoginRouteRouteImport.update({
+const CommonLayoutContactRouteRoute =
+  CommonLayoutContactRouteRouteImport.update({
+    id: '/contact',
+    path: '/contact',
+    getParentRoute: () => CommonLayoutRoute,
+  } as any)
+const CommonLayoutLoginRouteRoute = CommonLayoutLoginRouteRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => CommonLayoutRoute,
 } as any)
-const PostsRouteRoute = PostsRouteRouteImport.update({
+const CommonLayoutPostsRouteRoute = CommonLayoutPostsRouteRouteImport.update({
   id: '/posts',
   path: '/posts',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => CommonLayoutRoute,
 } as any)
-const PresentationRouteRoute = PresentationRouteRouteImport.update({
-  id: '/presentation',
-  path: '/presentation',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
+const CommonLayoutPresentationRouteRoute =
+  CommonLayoutPresentationRouteRouteImport.update({
+    id: '/presentation',
+    path: '/presentation',
+    getParentRoute: () => CommonLayoutRoute,
+  } as any)
+const HomeLayoutIndexRoute = HomeLayoutIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminContactRoute = AdminContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminDessinsRoute = AdminDessinsRouteImport.update({
-  id: '/dessins',
-  path: '/dessins',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminHomeRoute = AdminHomeRouteImport.update({
-  id: '/home',
-  path: '/home',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminMetaRoute = AdminMetaRouteImport.update({
-  id: '/meta',
-  path: '/meta',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminPeinturesRoute = AdminPeinturesRouteImport.update({
-  id: '/peintures',
-  path: '/peintures',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminPostsRoute = AdminPostsRouteImport.update({
-  id: '/posts',
-  path: '/posts',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminPresentationRoute = AdminPresentationRouteImport.update({
-  id: '/presentation',
-  path: '/presentation',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-const AdminSculpturesRoute = AdminSculpturesRouteImport.update({
-  id: '/sculptures',
-  path: '/sculptures',
-  getParentRoute: () => AdminRouteRoute,
+  getParentRoute: () => HomeLayoutRoute,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
   path: '/api/health',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DessinsIndexRoute = DessinsIndexRouteImport.update({
-  id: '/dessins/',
-  path: '/dessins/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImagesSplatRoute = ImagesSplatRouteImport.update({
@@ -127,141 +99,203 @@ const ImagesSplatRoute = ImagesSplatRouteImport.update({
   path: '/images/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PeinturesIndexRoute = PeinturesIndexRouteImport.update({
-  id: '/peintures/',
-  path: '/peintures/',
-  getParentRoute: () => rootRouteImport,
+const AdminLayoutAdminIndexRoute = AdminLayoutAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminLayoutAdminRouteRoute,
 } as any)
-const PostsPostIdRoute = PostsPostIdRouteImport.update({
+const AdminLayoutAdminContactRoute = AdminLayoutAdminContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => AdminLayoutAdminRouteRoute,
+} as any)
+const AdminLayoutAdminDessinsRoute = AdminLayoutAdminDessinsRouteImport.update({
+  id: '/dessins',
+  path: '/dessins',
+  getParentRoute: () => AdminLayoutAdminRouteRoute,
+} as any)
+const AdminLayoutAdminHomeRoute = AdminLayoutAdminHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => AdminLayoutAdminRouteRoute,
+} as any)
+const AdminLayoutAdminMetaRoute = AdminLayoutAdminMetaRouteImport.update({
+  id: '/meta',
+  path: '/meta',
+  getParentRoute: () => AdminLayoutAdminRouteRoute,
+} as any)
+const AdminLayoutAdminPeinturesRoute =
+  AdminLayoutAdminPeinturesRouteImport.update({
+    id: '/peintures',
+    path: '/peintures',
+    getParentRoute: () => AdminLayoutAdminRouteRoute,
+  } as any)
+const AdminLayoutAdminPostsRoute = AdminLayoutAdminPostsRouteImport.update({
+  id: '/posts',
+  path: '/posts',
+  getParentRoute: () => AdminLayoutAdminRouteRoute,
+} as any)
+const AdminLayoutAdminPresentationRoute =
+  AdminLayoutAdminPresentationRouteImport.update({
+    id: '/presentation',
+    path: '/presentation',
+    getParentRoute: () => AdminLayoutAdminRouteRoute,
+  } as any)
+const AdminLayoutAdminSculpturesRoute =
+  AdminLayoutAdminSculpturesRouteImport.update({
+    id: '/sculptures',
+    path: '/sculptures',
+    getParentRoute: () => AdminLayoutAdminRouteRoute,
+  } as any)
+const CommonLayoutPostsPostIdRoute = CommonLayoutPostsPostIdRouteImport.update({
   id: '/$postId',
   path: '/$postId',
-  getParentRoute: () => PostsRouteRoute,
+  getParentRoute: () => CommonLayoutPostsRouteRoute,
 } as any)
-const SculpturesIndexRoute = SculpturesIndexRouteImport.update({
-  id: '/sculptures/',
-  path: '/sculptures/',
-  getParentRoute: () => rootRouteImport,
+const WorkLayoutDessinsIndexRoute = WorkLayoutDessinsIndexRouteImport.update({
+  id: '/dessins/',
+  path: '/dessins/',
+  getParentRoute: () => WorkLayoutRoute,
 } as any)
-const DessinsAnneeYearRoute = DessinsAnneeYearRouteImport.update({
-  id: '/dessins/annee/$year',
-  path: '/dessins/annee/$year',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DessinsCategorieCategoryKeyRoute =
-  DessinsCategorieCategoryKeyRouteImport.update({
+const WorkLayoutPeinturesIndexRoute =
+  WorkLayoutPeinturesIndexRouteImport.update({
+    id: '/peintures/',
+    path: '/peintures/',
+    getParentRoute: () => WorkLayoutRoute,
+  } as any)
+const WorkLayoutSculpturesIndexRoute =
+  WorkLayoutSculpturesIndexRouteImport.update({
+    id: '/sculptures/',
+    path: '/sculptures/',
+    getParentRoute: () => WorkLayoutRoute,
+  } as any)
+const WorkLayoutDessinsAnneeYearRoute =
+  WorkLayoutDessinsAnneeYearRouteImport.update({
+    id: '/dessins/annee/$year',
+    path: '/dessins/annee/$year',
+    getParentRoute: () => WorkLayoutRoute,
+  } as any)
+const WorkLayoutDessinsCategorieCategoryKeyRoute =
+  WorkLayoutDessinsCategorieCategoryKeyRouteImport.update({
     id: '/dessins/categorie/$categoryKey',
     path: '/dessins/categorie/$categoryKey',
-    getParentRoute: () => rootRouteImport,
+    getParentRoute: () => WorkLayoutRoute,
   } as any)
-const PeinturesAnneeYearRoute = PeinturesAnneeYearRouteImport.update({
-  id: '/peintures/annee/$year',
-  path: '/peintures/annee/$year',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PeinturesCategorieCategoryKeyRoute =
-  PeinturesCategorieCategoryKeyRouteImport.update({
+const WorkLayoutPeinturesAnneeYearRoute =
+  WorkLayoutPeinturesAnneeYearRouteImport.update({
+    id: '/peintures/annee/$year',
+    path: '/peintures/annee/$year',
+    getParentRoute: () => WorkLayoutRoute,
+  } as any)
+const WorkLayoutPeinturesCategorieCategoryKeyRoute =
+  WorkLayoutPeinturesCategorieCategoryKeyRouteImport.update({
     id: '/peintures/categorie/$categoryKey',
     path: '/peintures/categorie/$categoryKey',
-    getParentRoute: () => rootRouteImport,
+    getParentRoute: () => WorkLayoutRoute,
   } as any)
-const SculpturesAnneeYearRoute = SculpturesAnneeYearRouteImport.update({
-  id: '/sculptures/annee/$year',
-  path: '/sculptures/annee/$year',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SculpturesCategorieCategoryKeyRoute =
-  SculpturesCategorieCategoryKeyRouteImport.update({
+const WorkLayoutSculpturesAnneeYearRoute =
+  WorkLayoutSculpturesAnneeYearRouteImport.update({
+    id: '/sculptures/annee/$year',
+    path: '/sculptures/annee/$year',
+    getParentRoute: () => WorkLayoutRoute,
+  } as any)
+const WorkLayoutSculpturesCategorieCategoryKeyRoute =
+  WorkLayoutSculpturesCategorieCategoryKeyRouteImport.update({
     id: '/sculptures/categorie/$categoryKey',
     path: '/sculptures/categorie/$categoryKey',
-    getParentRoute: () => rootRouteImport,
+    getParentRoute: () => WorkLayoutRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/admin': typeof AdminRouteRouteWithChildren
-  '/contact': typeof ContactRouteRoute
-  '/login': typeof LoginRouteRoute
-  '/posts': typeof PostsRouteRouteWithChildren
-  '/presentation': typeof PresentationRouteRoute
-  '/admin/contact': typeof AdminContactRoute
-  '/admin/dessins': typeof AdminDessinsRoute
-  '/admin/home': typeof AdminHomeRoute
-  '/admin/meta': typeof AdminMetaRoute
-  '/admin/peintures': typeof AdminPeinturesRoute
-  '/admin/posts': typeof AdminPostsRoute
-  '/admin/presentation': typeof AdminPresentationRoute
-  '/admin/sculptures': typeof AdminSculpturesRoute
+  '/': typeof HomeLayoutIndexRoute
+  '/admin': typeof AdminLayoutAdminRouteRouteWithChildren
+  '/contact': typeof CommonLayoutContactRouteRoute
+  '/login': typeof CommonLayoutLoginRouteRoute
+  '/posts': typeof CommonLayoutPostsRouteRouteWithChildren
+  '/presentation': typeof CommonLayoutPresentationRouteRoute
   '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
-  '/posts/$postId': typeof PostsPostIdRoute
-  '/admin/': typeof AdminIndexRoute
-  '/dessins/': typeof DessinsIndexRoute
-  '/peintures/': typeof PeinturesIndexRoute
-  '/sculptures/': typeof SculpturesIndexRoute
-  '/dessins/annee/$year': typeof DessinsAnneeYearRoute
-  '/dessins/categorie/$categoryKey': typeof DessinsCategorieCategoryKeyRoute
-  '/peintures/annee/$year': typeof PeinturesAnneeYearRoute
-  '/peintures/categorie/$categoryKey': typeof PeinturesCategorieCategoryKeyRoute
-  '/sculptures/annee/$year': typeof SculpturesAnneeYearRoute
-  '/sculptures/categorie/$categoryKey': typeof SculpturesCategorieCategoryKeyRoute
+  '/admin/contact': typeof AdminLayoutAdminContactRoute
+  '/admin/dessins': typeof AdminLayoutAdminDessinsRoute
+  '/admin/home': typeof AdminLayoutAdminHomeRoute
+  '/admin/meta': typeof AdminLayoutAdminMetaRoute
+  '/admin/peintures': typeof AdminLayoutAdminPeinturesRoute
+  '/admin/posts': typeof AdminLayoutAdminPostsRoute
+  '/admin/presentation': typeof AdminLayoutAdminPresentationRoute
+  '/admin/sculptures': typeof AdminLayoutAdminSculpturesRoute
+  '/posts/$postId': typeof CommonLayoutPostsPostIdRoute
+  '/admin/': typeof AdminLayoutAdminIndexRoute
+  '/dessins/': typeof WorkLayoutDessinsIndexRoute
+  '/peintures/': typeof WorkLayoutPeinturesIndexRoute
+  '/sculptures/': typeof WorkLayoutSculpturesIndexRoute
+  '/dessins/annee/$year': typeof WorkLayoutDessinsAnneeYearRoute
+  '/dessins/categorie/$categoryKey': typeof WorkLayoutDessinsCategorieCategoryKeyRoute
+  '/peintures/annee/$year': typeof WorkLayoutPeinturesAnneeYearRoute
+  '/peintures/categorie/$categoryKey': typeof WorkLayoutPeinturesCategorieCategoryKeyRoute
+  '/sculptures/annee/$year': typeof WorkLayoutSculpturesAnneeYearRoute
+  '/sculptures/categorie/$categoryKey': typeof WorkLayoutSculpturesCategorieCategoryKeyRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/contact': typeof ContactRouteRoute
-  '/login': typeof LoginRouteRoute
-  '/posts': typeof PostsRouteRouteWithChildren
-  '/presentation': typeof PresentationRouteRoute
-  '/admin/contact': typeof AdminContactRoute
-  '/admin/dessins': typeof AdminDessinsRoute
-  '/admin/home': typeof AdminHomeRoute
-  '/admin/meta': typeof AdminMetaRoute
-  '/admin/peintures': typeof AdminPeinturesRoute
-  '/admin/posts': typeof AdminPostsRoute
-  '/admin/presentation': typeof AdminPresentationRoute
-  '/admin/sculptures': typeof AdminSculpturesRoute
+  '/': typeof HomeLayoutIndexRoute
+  '/contact': typeof CommonLayoutContactRouteRoute
+  '/login': typeof CommonLayoutLoginRouteRoute
+  '/posts': typeof CommonLayoutPostsRouteRouteWithChildren
+  '/presentation': typeof CommonLayoutPresentationRouteRoute
   '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
-  '/posts/$postId': typeof PostsPostIdRoute
-  '/admin': typeof AdminIndexRoute
-  '/dessins': typeof DessinsIndexRoute
-  '/peintures': typeof PeinturesIndexRoute
-  '/sculptures': typeof SculpturesIndexRoute
-  '/dessins/annee/$year': typeof DessinsAnneeYearRoute
-  '/dessins/categorie/$categoryKey': typeof DessinsCategorieCategoryKeyRoute
-  '/peintures/annee/$year': typeof PeinturesAnneeYearRoute
-  '/peintures/categorie/$categoryKey': typeof PeinturesCategorieCategoryKeyRoute
-  '/sculptures/annee/$year': typeof SculpturesAnneeYearRoute
-  '/sculptures/categorie/$categoryKey': typeof SculpturesCategorieCategoryKeyRoute
+  '/admin/contact': typeof AdminLayoutAdminContactRoute
+  '/admin/dessins': typeof AdminLayoutAdminDessinsRoute
+  '/admin/home': typeof AdminLayoutAdminHomeRoute
+  '/admin/meta': typeof AdminLayoutAdminMetaRoute
+  '/admin/peintures': typeof AdminLayoutAdminPeinturesRoute
+  '/admin/posts': typeof AdminLayoutAdminPostsRoute
+  '/admin/presentation': typeof AdminLayoutAdminPresentationRoute
+  '/admin/sculptures': typeof AdminLayoutAdminSculpturesRoute
+  '/posts/$postId': typeof CommonLayoutPostsPostIdRoute
+  '/admin': typeof AdminLayoutAdminIndexRoute
+  '/dessins': typeof WorkLayoutDessinsIndexRoute
+  '/peintures': typeof WorkLayoutPeinturesIndexRoute
+  '/sculptures': typeof WorkLayoutSculpturesIndexRoute
+  '/dessins/annee/$year': typeof WorkLayoutDessinsAnneeYearRoute
+  '/dessins/categorie/$categoryKey': typeof WorkLayoutDessinsCategorieCategoryKeyRoute
+  '/peintures/annee/$year': typeof WorkLayoutPeinturesAnneeYearRoute
+  '/peintures/categorie/$categoryKey': typeof WorkLayoutPeinturesCategorieCategoryKeyRoute
+  '/sculptures/annee/$year': typeof WorkLayoutSculpturesAnneeYearRoute
+  '/sculptures/categorie/$categoryKey': typeof WorkLayoutSculpturesCategorieCategoryKeyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/admin': typeof AdminRouteRouteWithChildren
-  '/contact': typeof ContactRouteRoute
-  '/login': typeof LoginRouteRoute
-  '/posts': typeof PostsRouteRouteWithChildren
-  '/presentation': typeof PresentationRouteRoute
-  '/admin/contact': typeof AdminContactRoute
-  '/admin/dessins': typeof AdminDessinsRoute
-  '/admin/home': typeof AdminHomeRoute
-  '/admin/meta': typeof AdminMetaRoute
-  '/admin/peintures': typeof AdminPeinturesRoute
-  '/admin/posts': typeof AdminPostsRoute
-  '/admin/presentation': typeof AdminPresentationRoute
-  '/admin/sculptures': typeof AdminSculpturesRoute
+  '/_adminLayout': typeof AdminLayoutRouteWithChildren
+  '/_commonLayout': typeof CommonLayoutRouteWithChildren
+  '/_homeLayout': typeof HomeLayoutRouteWithChildren
+  '/_workLayout': typeof WorkLayoutRouteWithChildren
+  '/_adminLayout/admin': typeof AdminLayoutAdminRouteRouteWithChildren
+  '/_commonLayout/contact': typeof CommonLayoutContactRouteRoute
+  '/_commonLayout/login': typeof CommonLayoutLoginRouteRoute
+  '/_commonLayout/posts': typeof CommonLayoutPostsRouteRouteWithChildren
+  '/_commonLayout/presentation': typeof CommonLayoutPresentationRouteRoute
   '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
-  '/posts/$postId': typeof PostsPostIdRoute
-  '/admin/': typeof AdminIndexRoute
-  '/dessins/': typeof DessinsIndexRoute
-  '/peintures/': typeof PeinturesIndexRoute
-  '/sculptures/': typeof SculpturesIndexRoute
-  '/dessins/annee/$year': typeof DessinsAnneeYearRoute
-  '/dessins/categorie/$categoryKey': typeof DessinsCategorieCategoryKeyRoute
-  '/peintures/annee/$year': typeof PeinturesAnneeYearRoute
-  '/peintures/categorie/$categoryKey': typeof PeinturesCategorieCategoryKeyRoute
-  '/sculptures/annee/$year': typeof SculpturesAnneeYearRoute
-  '/sculptures/categorie/$categoryKey': typeof SculpturesCategorieCategoryKeyRoute
+  '/_homeLayout/': typeof HomeLayoutIndexRoute
+  '/_adminLayout/admin/contact': typeof AdminLayoutAdminContactRoute
+  '/_adminLayout/admin/dessins': typeof AdminLayoutAdminDessinsRoute
+  '/_adminLayout/admin/home': typeof AdminLayoutAdminHomeRoute
+  '/_adminLayout/admin/meta': typeof AdminLayoutAdminMetaRoute
+  '/_adminLayout/admin/peintures': typeof AdminLayoutAdminPeinturesRoute
+  '/_adminLayout/admin/posts': typeof AdminLayoutAdminPostsRoute
+  '/_adminLayout/admin/presentation': typeof AdminLayoutAdminPresentationRoute
+  '/_adminLayout/admin/sculptures': typeof AdminLayoutAdminSculpturesRoute
+  '/_commonLayout/posts/$postId': typeof CommonLayoutPostsPostIdRoute
+  '/_adminLayout/admin/': typeof AdminLayoutAdminIndexRoute
+  '/_workLayout/dessins/': typeof WorkLayoutDessinsIndexRoute
+  '/_workLayout/peintures/': typeof WorkLayoutPeinturesIndexRoute
+  '/_workLayout/sculptures/': typeof WorkLayoutSculpturesIndexRoute
+  '/_workLayout/dessins/annee/$year': typeof WorkLayoutDessinsAnneeYearRoute
+  '/_workLayout/dessins/categorie/$categoryKey': typeof WorkLayoutDessinsCategorieCategoryKeyRoute
+  '/_workLayout/peintures/annee/$year': typeof WorkLayoutPeinturesAnneeYearRoute
+  '/_workLayout/peintures/categorie/$categoryKey': typeof WorkLayoutPeinturesCategorieCategoryKeyRoute
+  '/_workLayout/sculptures/annee/$year': typeof WorkLayoutSculpturesAnneeYearRoute
+  '/_workLayout/sculptures/categorie/$categoryKey': typeof WorkLayoutSculpturesCategorieCategoryKeyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -272,6 +306,8 @@ export interface FileRouteTypes {
     | '/login'
     | '/posts'
     | '/presentation'
+    | '/api/health'
+    | '/images/$'
     | '/admin/contact'
     | '/admin/dessins'
     | '/admin/home'
@@ -280,8 +316,6 @@ export interface FileRouteTypes {
     | '/admin/posts'
     | '/admin/presentation'
     | '/admin/sculptures'
-    | '/api/health'
-    | '/images/$'
     | '/posts/$postId'
     | '/admin/'
     | '/dessins/'
@@ -300,6 +334,8 @@ export interface FileRouteTypes {
     | '/login'
     | '/posts'
     | '/presentation'
+    | '/api/health'
+    | '/images/$'
     | '/admin/contact'
     | '/admin/dessins'
     | '/admin/home'
@@ -308,8 +344,6 @@ export interface FileRouteTypes {
     | '/admin/posts'
     | '/admin/presentation'
     | '/admin/sculptures'
-    | '/api/health'
-    | '/images/$'
     | '/posts/$postId'
     | '/admin'
     | '/dessins'
@@ -323,174 +357,125 @@ export interface FileRouteTypes {
     | '/sculptures/categorie/$categoryKey'
   id:
     | '__root__'
-    | '/'
-    | '/admin'
-    | '/contact'
-    | '/login'
-    | '/posts'
-    | '/presentation'
-    | '/admin/contact'
-    | '/admin/dessins'
-    | '/admin/home'
-    | '/admin/meta'
-    | '/admin/peintures'
-    | '/admin/posts'
-    | '/admin/presentation'
-    | '/admin/sculptures'
+    | '/_adminLayout'
+    | '/_commonLayout'
+    | '/_homeLayout'
+    | '/_workLayout'
+    | '/_adminLayout/admin'
+    | '/_commonLayout/contact'
+    | '/_commonLayout/login'
+    | '/_commonLayout/posts'
+    | '/_commonLayout/presentation'
     | '/api/health'
     | '/images/$'
-    | '/posts/$postId'
-    | '/admin/'
-    | '/dessins/'
-    | '/peintures/'
-    | '/sculptures/'
-    | '/dessins/annee/$year'
-    | '/dessins/categorie/$categoryKey'
-    | '/peintures/annee/$year'
-    | '/peintures/categorie/$categoryKey'
-    | '/sculptures/annee/$year'
-    | '/sculptures/categorie/$categoryKey'
+    | '/_homeLayout/'
+    | '/_adminLayout/admin/contact'
+    | '/_adminLayout/admin/dessins'
+    | '/_adminLayout/admin/home'
+    | '/_adminLayout/admin/meta'
+    | '/_adminLayout/admin/peintures'
+    | '/_adminLayout/admin/posts'
+    | '/_adminLayout/admin/presentation'
+    | '/_adminLayout/admin/sculptures'
+    | '/_commonLayout/posts/$postId'
+    | '/_adminLayout/admin/'
+    | '/_workLayout/dessins/'
+    | '/_workLayout/peintures/'
+    | '/_workLayout/sculptures/'
+    | '/_workLayout/dessins/annee/$year'
+    | '/_workLayout/dessins/categorie/$categoryKey'
+    | '/_workLayout/peintures/annee/$year'
+    | '/_workLayout/peintures/categorie/$categoryKey'
+    | '/_workLayout/sculptures/annee/$year'
+    | '/_workLayout/sculptures/categorie/$categoryKey'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AdminRouteRoute: typeof AdminRouteRouteWithChildren
-  ContactRouteRoute: typeof ContactRouteRoute
-  LoginRouteRoute: typeof LoginRouteRoute
-  PostsRouteRoute: typeof PostsRouteRouteWithChildren
-  PresentationRouteRoute: typeof PresentationRouteRoute
+  AdminLayoutRoute: typeof AdminLayoutRouteWithChildren
+  CommonLayoutRoute: typeof CommonLayoutRouteWithChildren
+  HomeLayoutRoute: typeof HomeLayoutRouteWithChildren
+  WorkLayoutRoute: typeof WorkLayoutRouteWithChildren
   ApiHealthRoute: typeof ApiHealthRoute
   ImagesSplatRoute: typeof ImagesSplatRoute
-  DessinsIndexRoute: typeof DessinsIndexRoute
-  PeinturesIndexRoute: typeof PeinturesIndexRoute
-  SculpturesIndexRoute: typeof SculpturesIndexRoute
-  DessinsAnneeYearRoute: typeof DessinsAnneeYearRoute
-  DessinsCategorieCategoryKeyRoute: typeof DessinsCategorieCategoryKeyRoute
-  PeinturesAnneeYearRoute: typeof PeinturesAnneeYearRoute
-  PeinturesCategorieCategoryKeyRoute: typeof PeinturesCategorieCategoryKeyRoute
-  SculpturesAnneeYearRoute: typeof SculpturesAnneeYearRoute
-  SculpturesCategorieCategoryKeyRoute: typeof SculpturesCategorieCategoryKeyRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
+    '/_adminLayout': {
+      id: '/_adminLayout'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof AdminLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
+    '/_commonLayout': {
+      id: '/_commonLayout'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof CommonLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_homeLayout': {
+      id: '/_homeLayout'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof HomeLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_workLayout': {
+      id: '/_workLayout'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof WorkLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_adminLayout/admin': {
+      id: '/_adminLayout/admin'
       path: '/admin'
       fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AdminLayoutAdminRouteRouteImport
+      parentRoute: typeof AdminLayoutRoute
     }
-    '/contact': {
-      id: '/contact'
+    '/_commonLayout/contact': {
+      id: '/_commonLayout/contact'
       path: '/contact'
       fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof CommonLayoutContactRouteRouteImport
+      parentRoute: typeof CommonLayoutRoute
     }
-    '/login': {
-      id: '/login'
+    '/_commonLayout/login': {
+      id: '/_commonLayout/login'
       path: '/login'
       fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof CommonLayoutLoginRouteRouteImport
+      parentRoute: typeof CommonLayoutRoute
     }
-    '/posts': {
-      id: '/posts'
+    '/_commonLayout/posts': {
+      id: '/_commonLayout/posts'
       path: '/posts'
       fullPath: '/posts'
-      preLoaderRoute: typeof PostsRouteRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof CommonLayoutPostsRouteRouteImport
+      parentRoute: typeof CommonLayoutRoute
     }
-    '/presentation': {
-      id: '/presentation'
+    '/_commonLayout/presentation': {
+      id: '/_commonLayout/presentation'
       path: '/presentation'
       fullPath: '/presentation'
-      preLoaderRoute: typeof PresentationRouteRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof CommonLayoutPresentationRouteRouteImport
+      parentRoute: typeof CommonLayoutRoute
     }
-    '/admin/': {
-      id: '/admin/'
+    '/_homeLayout/': {
+      id: '/_homeLayout/'
       path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/contact': {
-      id: '/admin/contact'
-      path: '/contact'
-      fullPath: '/admin/contact'
-      preLoaderRoute: typeof AdminContactRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/dessins': {
-      id: '/admin/dessins'
-      path: '/dessins'
-      fullPath: '/admin/dessins'
-      preLoaderRoute: typeof AdminDessinsRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/home': {
-      id: '/admin/home'
-      path: '/home'
-      fullPath: '/admin/home'
-      preLoaderRoute: typeof AdminHomeRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/meta': {
-      id: '/admin/meta'
-      path: '/meta'
-      fullPath: '/admin/meta'
-      preLoaderRoute: typeof AdminMetaRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/peintures': {
-      id: '/admin/peintures'
-      path: '/peintures'
-      fullPath: '/admin/peintures'
-      preLoaderRoute: typeof AdminPeinturesRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/posts': {
-      id: '/admin/posts'
-      path: '/posts'
-      fullPath: '/admin/posts'
-      preLoaderRoute: typeof AdminPostsRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/presentation': {
-      id: '/admin/presentation'
-      path: '/presentation'
-      fullPath: '/admin/presentation'
-      preLoaderRoute: typeof AdminPresentationRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
-    '/admin/sculptures': {
-      id: '/admin/sculptures'
-      path: '/sculptures'
-      fullPath: '/admin/sculptures'
-      preLoaderRoute: typeof AdminSculpturesRouteImport
-      parentRoute: typeof AdminRouteRoute
+      fullPath: '/'
+      preLoaderRoute: typeof HomeLayoutIndexRouteImport
+      parentRoute: typeof HomeLayoutRoute
     }
     '/api/health': {
       id: '/api/health'
       path: '/api/health'
       fullPath: '/api/health'
       preLoaderRoute: typeof ApiHealthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dessins/': {
-      id: '/dessins/'
-      path: '/dessins'
-      fullPath: '/dessins/'
-      preLoaderRoute: typeof DessinsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/images/$': {
@@ -500,130 +485,265 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImagesSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/peintures/': {
-      id: '/peintures/'
-      path: '/peintures'
-      fullPath: '/peintures/'
-      preLoaderRoute: typeof PeinturesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_adminLayout/admin/': {
+      id: '/_adminLayout/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminLayoutAdminIndexRouteImport
+      parentRoute: typeof AdminLayoutAdminRouteRoute
     }
-    '/posts/$postId': {
-      id: '/posts/$postId'
+    '/_adminLayout/admin/contact': {
+      id: '/_adminLayout/admin/contact'
+      path: '/contact'
+      fullPath: '/admin/contact'
+      preLoaderRoute: typeof AdminLayoutAdminContactRouteImport
+      parentRoute: typeof AdminLayoutAdminRouteRoute
+    }
+    '/_adminLayout/admin/dessins': {
+      id: '/_adminLayout/admin/dessins'
+      path: '/dessins'
+      fullPath: '/admin/dessins'
+      preLoaderRoute: typeof AdminLayoutAdminDessinsRouteImport
+      parentRoute: typeof AdminLayoutAdminRouteRoute
+    }
+    '/_adminLayout/admin/home': {
+      id: '/_adminLayout/admin/home'
+      path: '/home'
+      fullPath: '/admin/home'
+      preLoaderRoute: typeof AdminLayoutAdminHomeRouteImport
+      parentRoute: typeof AdminLayoutAdminRouteRoute
+    }
+    '/_adminLayout/admin/meta': {
+      id: '/_adminLayout/admin/meta'
+      path: '/meta'
+      fullPath: '/admin/meta'
+      preLoaderRoute: typeof AdminLayoutAdminMetaRouteImport
+      parentRoute: typeof AdminLayoutAdminRouteRoute
+    }
+    '/_adminLayout/admin/peintures': {
+      id: '/_adminLayout/admin/peintures'
+      path: '/peintures'
+      fullPath: '/admin/peintures'
+      preLoaderRoute: typeof AdminLayoutAdminPeinturesRouteImport
+      parentRoute: typeof AdminLayoutAdminRouteRoute
+    }
+    '/_adminLayout/admin/posts': {
+      id: '/_adminLayout/admin/posts'
+      path: '/posts'
+      fullPath: '/admin/posts'
+      preLoaderRoute: typeof AdminLayoutAdminPostsRouteImport
+      parentRoute: typeof AdminLayoutAdminRouteRoute
+    }
+    '/_adminLayout/admin/presentation': {
+      id: '/_adminLayout/admin/presentation'
+      path: '/presentation'
+      fullPath: '/admin/presentation'
+      preLoaderRoute: typeof AdminLayoutAdminPresentationRouteImport
+      parentRoute: typeof AdminLayoutAdminRouteRoute
+    }
+    '/_adminLayout/admin/sculptures': {
+      id: '/_adminLayout/admin/sculptures'
+      path: '/sculptures'
+      fullPath: '/admin/sculptures'
+      preLoaderRoute: typeof AdminLayoutAdminSculpturesRouteImport
+      parentRoute: typeof AdminLayoutAdminRouteRoute
+    }
+    '/_commonLayout/posts/$postId': {
+      id: '/_commonLayout/posts/$postId'
       path: '/$postId'
       fullPath: '/posts/$postId'
-      preLoaderRoute: typeof PostsPostIdRouteImport
-      parentRoute: typeof PostsRouteRoute
+      preLoaderRoute: typeof CommonLayoutPostsPostIdRouteImport
+      parentRoute: typeof CommonLayoutPostsRouteRoute
     }
-    '/sculptures/': {
-      id: '/sculptures/'
+    '/_workLayout/dessins/': {
+      id: '/_workLayout/dessins/'
+      path: '/dessins'
+      fullPath: '/dessins/'
+      preLoaderRoute: typeof WorkLayoutDessinsIndexRouteImport
+      parentRoute: typeof WorkLayoutRoute
+    }
+    '/_workLayout/peintures/': {
+      id: '/_workLayout/peintures/'
+      path: '/peintures'
+      fullPath: '/peintures/'
+      preLoaderRoute: typeof WorkLayoutPeinturesIndexRouteImport
+      parentRoute: typeof WorkLayoutRoute
+    }
+    '/_workLayout/sculptures/': {
+      id: '/_workLayout/sculptures/'
       path: '/sculptures'
       fullPath: '/sculptures/'
-      preLoaderRoute: typeof SculpturesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof WorkLayoutSculpturesIndexRouteImport
+      parentRoute: typeof WorkLayoutRoute
     }
-    '/dessins/annee/$year': {
-      id: '/dessins/annee/$year'
+    '/_workLayout/dessins/annee/$year': {
+      id: '/_workLayout/dessins/annee/$year'
       path: '/dessins/annee/$year'
       fullPath: '/dessins/annee/$year'
-      preLoaderRoute: typeof DessinsAnneeYearRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof WorkLayoutDessinsAnneeYearRouteImport
+      parentRoute: typeof WorkLayoutRoute
     }
-    '/dessins/categorie/$categoryKey': {
-      id: '/dessins/categorie/$categoryKey'
+    '/_workLayout/dessins/categorie/$categoryKey': {
+      id: '/_workLayout/dessins/categorie/$categoryKey'
       path: '/dessins/categorie/$categoryKey'
       fullPath: '/dessins/categorie/$categoryKey'
-      preLoaderRoute: typeof DessinsCategorieCategoryKeyRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof WorkLayoutDessinsCategorieCategoryKeyRouteImport
+      parentRoute: typeof WorkLayoutRoute
     }
-    '/peintures/annee/$year': {
-      id: '/peintures/annee/$year'
+    '/_workLayout/peintures/annee/$year': {
+      id: '/_workLayout/peintures/annee/$year'
       path: '/peintures/annee/$year'
       fullPath: '/peintures/annee/$year'
-      preLoaderRoute: typeof PeinturesAnneeYearRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof WorkLayoutPeinturesAnneeYearRouteImport
+      parentRoute: typeof WorkLayoutRoute
     }
-    '/peintures/categorie/$categoryKey': {
-      id: '/peintures/categorie/$categoryKey'
+    '/_workLayout/peintures/categorie/$categoryKey': {
+      id: '/_workLayout/peintures/categorie/$categoryKey'
       path: '/peintures/categorie/$categoryKey'
       fullPath: '/peintures/categorie/$categoryKey'
-      preLoaderRoute: typeof PeinturesCategorieCategoryKeyRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof WorkLayoutPeinturesCategorieCategoryKeyRouteImport
+      parentRoute: typeof WorkLayoutRoute
     }
-    '/sculptures/annee/$year': {
-      id: '/sculptures/annee/$year'
+    '/_workLayout/sculptures/annee/$year': {
+      id: '/_workLayout/sculptures/annee/$year'
       path: '/sculptures/annee/$year'
       fullPath: '/sculptures/annee/$year'
-      preLoaderRoute: typeof SculpturesAnneeYearRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof WorkLayoutSculpturesAnneeYearRouteImport
+      parentRoute: typeof WorkLayoutRoute
     }
-    '/sculptures/categorie/$categoryKey': {
-      id: '/sculptures/categorie/$categoryKey'
+    '/_workLayout/sculptures/categorie/$categoryKey': {
+      id: '/_workLayout/sculptures/categorie/$categoryKey'
       path: '/sculptures/categorie/$categoryKey'
       fullPath: '/sculptures/categorie/$categoryKey'
-      preLoaderRoute: typeof SculpturesCategorieCategoryKeyRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof WorkLayoutSculpturesCategorieCategoryKeyRouteImport
+      parentRoute: typeof WorkLayoutRoute
     }
   }
 }
 
-interface AdminRouteRouteChildren {
-  AdminContactRoute: typeof AdminContactRoute
-  AdminDessinsRoute: typeof AdminDessinsRoute
-  AdminHomeRoute: typeof AdminHomeRoute
-  AdminMetaRoute: typeof AdminMetaRoute
-  AdminPeinturesRoute: typeof AdminPeinturesRoute
-  AdminPostsRoute: typeof AdminPostsRoute
-  AdminPresentationRoute: typeof AdminPresentationRoute
-  AdminSculpturesRoute: typeof AdminSculpturesRoute
-  AdminIndexRoute: typeof AdminIndexRoute
+interface AdminLayoutAdminRouteRouteChildren {
+  AdminLayoutAdminContactRoute: typeof AdminLayoutAdminContactRoute
+  AdminLayoutAdminDessinsRoute: typeof AdminLayoutAdminDessinsRoute
+  AdminLayoutAdminHomeRoute: typeof AdminLayoutAdminHomeRoute
+  AdminLayoutAdminMetaRoute: typeof AdminLayoutAdminMetaRoute
+  AdminLayoutAdminPeinturesRoute: typeof AdminLayoutAdminPeinturesRoute
+  AdminLayoutAdminPostsRoute: typeof AdminLayoutAdminPostsRoute
+  AdminLayoutAdminPresentationRoute: typeof AdminLayoutAdminPresentationRoute
+  AdminLayoutAdminSculpturesRoute: typeof AdminLayoutAdminSculpturesRoute
+  AdminLayoutAdminIndexRoute: typeof AdminLayoutAdminIndexRoute
 }
 
-const AdminRouteRouteChildren: AdminRouteRouteChildren = {
-  AdminContactRoute: AdminContactRoute,
-  AdminDessinsRoute: AdminDessinsRoute,
-  AdminHomeRoute: AdminHomeRoute,
-  AdminMetaRoute: AdminMetaRoute,
-  AdminPeinturesRoute: AdminPeinturesRoute,
-  AdminPostsRoute: AdminPostsRoute,
-  AdminPresentationRoute: AdminPresentationRoute,
-  AdminSculpturesRoute: AdminSculpturesRoute,
-  AdminIndexRoute: AdminIndexRoute,
+const AdminLayoutAdminRouteRouteChildren: AdminLayoutAdminRouteRouteChildren = {
+  AdminLayoutAdminContactRoute: AdminLayoutAdminContactRoute,
+  AdminLayoutAdminDessinsRoute: AdminLayoutAdminDessinsRoute,
+  AdminLayoutAdminHomeRoute: AdminLayoutAdminHomeRoute,
+  AdminLayoutAdminMetaRoute: AdminLayoutAdminMetaRoute,
+  AdminLayoutAdminPeinturesRoute: AdminLayoutAdminPeinturesRoute,
+  AdminLayoutAdminPostsRoute: AdminLayoutAdminPostsRoute,
+  AdminLayoutAdminPresentationRoute: AdminLayoutAdminPresentationRoute,
+  AdminLayoutAdminSculpturesRoute: AdminLayoutAdminSculpturesRoute,
+  AdminLayoutAdminIndexRoute: AdminLayoutAdminIndexRoute,
 }
 
-const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
-  AdminRouteRouteChildren,
+const AdminLayoutAdminRouteRouteWithChildren =
+  AdminLayoutAdminRouteRoute._addFileChildren(
+    AdminLayoutAdminRouteRouteChildren,
+  )
+
+interface AdminLayoutRouteChildren {
+  AdminLayoutAdminRouteRoute: typeof AdminLayoutAdminRouteRouteWithChildren
+}
+
+const AdminLayoutRouteChildren: AdminLayoutRouteChildren = {
+  AdminLayoutAdminRouteRoute: AdminLayoutAdminRouteRouteWithChildren,
+}
+
+const AdminLayoutRouteWithChildren = AdminLayoutRoute._addFileChildren(
+  AdminLayoutRouteChildren,
 )
 
-interface PostsRouteRouteChildren {
-  PostsPostIdRoute: typeof PostsPostIdRoute
+interface CommonLayoutPostsRouteRouteChildren {
+  CommonLayoutPostsPostIdRoute: typeof CommonLayoutPostsPostIdRoute
 }
 
-const PostsRouteRouteChildren: PostsRouteRouteChildren = {
-  PostsPostIdRoute: PostsPostIdRoute,
+const CommonLayoutPostsRouteRouteChildren: CommonLayoutPostsRouteRouteChildren =
+  {
+    CommonLayoutPostsPostIdRoute: CommonLayoutPostsPostIdRoute,
+  }
+
+const CommonLayoutPostsRouteRouteWithChildren =
+  CommonLayoutPostsRouteRoute._addFileChildren(
+    CommonLayoutPostsRouteRouteChildren,
+  )
+
+interface CommonLayoutRouteChildren {
+  CommonLayoutContactRouteRoute: typeof CommonLayoutContactRouteRoute
+  CommonLayoutLoginRouteRoute: typeof CommonLayoutLoginRouteRoute
+  CommonLayoutPostsRouteRoute: typeof CommonLayoutPostsRouteRouteWithChildren
+  CommonLayoutPresentationRouteRoute: typeof CommonLayoutPresentationRouteRoute
 }
 
-const PostsRouteRouteWithChildren = PostsRouteRoute._addFileChildren(
-  PostsRouteRouteChildren,
+const CommonLayoutRouteChildren: CommonLayoutRouteChildren = {
+  CommonLayoutContactRouteRoute: CommonLayoutContactRouteRoute,
+  CommonLayoutLoginRouteRoute: CommonLayoutLoginRouteRoute,
+  CommonLayoutPostsRouteRoute: CommonLayoutPostsRouteRouteWithChildren,
+  CommonLayoutPresentationRouteRoute: CommonLayoutPresentationRouteRoute,
+}
+
+const CommonLayoutRouteWithChildren = CommonLayoutRoute._addFileChildren(
+  CommonLayoutRouteChildren,
+)
+
+interface HomeLayoutRouteChildren {
+  HomeLayoutIndexRoute: typeof HomeLayoutIndexRoute
+}
+
+const HomeLayoutRouteChildren: HomeLayoutRouteChildren = {
+  HomeLayoutIndexRoute: HomeLayoutIndexRoute,
+}
+
+const HomeLayoutRouteWithChildren = HomeLayoutRoute._addFileChildren(
+  HomeLayoutRouteChildren,
+)
+
+interface WorkLayoutRouteChildren {
+  WorkLayoutDessinsIndexRoute: typeof WorkLayoutDessinsIndexRoute
+  WorkLayoutPeinturesIndexRoute: typeof WorkLayoutPeinturesIndexRoute
+  WorkLayoutSculpturesIndexRoute: typeof WorkLayoutSculpturesIndexRoute
+  WorkLayoutDessinsAnneeYearRoute: typeof WorkLayoutDessinsAnneeYearRoute
+  WorkLayoutDessinsCategorieCategoryKeyRoute: typeof WorkLayoutDessinsCategorieCategoryKeyRoute
+  WorkLayoutPeinturesAnneeYearRoute: typeof WorkLayoutPeinturesAnneeYearRoute
+  WorkLayoutPeinturesCategorieCategoryKeyRoute: typeof WorkLayoutPeinturesCategorieCategoryKeyRoute
+  WorkLayoutSculpturesAnneeYearRoute: typeof WorkLayoutSculpturesAnneeYearRoute
+  WorkLayoutSculpturesCategorieCategoryKeyRoute: typeof WorkLayoutSculpturesCategorieCategoryKeyRoute
+}
+
+const WorkLayoutRouteChildren: WorkLayoutRouteChildren = {
+  WorkLayoutDessinsIndexRoute: WorkLayoutDessinsIndexRoute,
+  WorkLayoutPeinturesIndexRoute: WorkLayoutPeinturesIndexRoute,
+  WorkLayoutSculpturesIndexRoute: WorkLayoutSculpturesIndexRoute,
+  WorkLayoutDessinsAnneeYearRoute: WorkLayoutDessinsAnneeYearRoute,
+  WorkLayoutDessinsCategorieCategoryKeyRoute:
+    WorkLayoutDessinsCategorieCategoryKeyRoute,
+  WorkLayoutPeinturesAnneeYearRoute: WorkLayoutPeinturesAnneeYearRoute,
+  WorkLayoutPeinturesCategorieCategoryKeyRoute:
+    WorkLayoutPeinturesCategorieCategoryKeyRoute,
+  WorkLayoutSculpturesAnneeYearRoute: WorkLayoutSculpturesAnneeYearRoute,
+  WorkLayoutSculpturesCategorieCategoryKeyRoute:
+    WorkLayoutSculpturesCategorieCategoryKeyRoute,
+}
+
+const WorkLayoutRouteWithChildren = WorkLayoutRoute._addFileChildren(
+  WorkLayoutRouteChildren,
 )
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AdminRouteRoute: AdminRouteRouteWithChildren,
-  ContactRouteRoute: ContactRouteRoute,
-  LoginRouteRoute: LoginRouteRoute,
-  PostsRouteRoute: PostsRouteRouteWithChildren,
-  PresentationRouteRoute: PresentationRouteRoute,
+  AdminLayoutRoute: AdminLayoutRouteWithChildren,
+  CommonLayoutRoute: CommonLayoutRouteWithChildren,
+  HomeLayoutRoute: HomeLayoutRouteWithChildren,
+  WorkLayoutRoute: WorkLayoutRouteWithChildren,
   ApiHealthRoute: ApiHealthRoute,
   ImagesSplatRoute: ImagesSplatRoute,
-  DessinsIndexRoute: DessinsIndexRoute,
-  PeinturesIndexRoute: PeinturesIndexRoute,
-  SculpturesIndexRoute: SculpturesIndexRoute,
-  DessinsAnneeYearRoute: DessinsAnneeYearRoute,
-  DessinsCategorieCategoryKeyRoute: DessinsCategorieCategoryKeyRoute,
-  PeinturesAnneeYearRoute: PeinturesAnneeYearRoute,
-  PeinturesCategorieCategoryKeyRoute: PeinturesCategorieCategoryKeyRoute,
-  SculpturesAnneeYearRoute: SculpturesAnneeYearRoute,
-  SculpturesCategorieCategoryKeyRoute: SculpturesCategorieCategoryKeyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

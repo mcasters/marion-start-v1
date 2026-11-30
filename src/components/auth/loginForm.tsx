@@ -22,11 +22,7 @@ export default function LoginForm() {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className={s.loginForm}
-      style={{ width: "50%", margin: "auto" }}
-    >
+    <form onSubmit={handleSubmit} className={s.loginForm}>
       {error !== "" && <p>{error}</p>}
       <input
         type="email"

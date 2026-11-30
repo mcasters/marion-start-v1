@@ -18,13 +18,14 @@
 
 .container {
   border: var(--color-border-auth-status) solid 1px;
-  text-align: center;
   padding: 5px;
   line-height: 1.2;
 }
 
 .loginForm {
-  padding-top: 3rem;
+  text-align: center;
+  width: 300px;
+  margin: 0 auto;
 }
 
 .loginForm input {

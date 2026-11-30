@@ -14,17 +14,11 @@ import { HomeLayout } from "~/lib/type";
 import { getHomeLayout } from "~/utils/commonUtils";
 import { ROUTES } from "~/constants/specific/routes";
 import { getStructHexaTheme, hexToRgb } from "~/utils/themeUtils";
-import Footer from "~/components/layout/footer";
-import Header from "~/components/layout/header";
-import { KEY_META } from "~/constants/admin";
-import HomeHeader from "~/components/layout/homeHeader";
-import AdminNav from "~/components/layout/admin/adminNav";
 import AuthStatus from "~/components/auth/authStatus";
 import s from "~/components/layout/layout.module.css";
 import { getActiveThemeFn, getPresetColorsFn } from "~/server-functions/theme";
 import { getMetasFn } from "~/server-functions/meta";
 import { getCurrentSessionFn } from "~/server-functions/auth";
-import { getHomeTextFn } from "~/server-functions/content";
 
 export const Route = createRootRoute({
   // context
@@ -37,7 +31,6 @@ export const Route = createRootRoute({
       structTheme: getStructHexaTheme(theme, presetColors),
     };
   },
-  loader: async () => await getHomeTextFn(),
   head: () => ({
     links: [
       { rel: "stylesheet", href: appCss },
@@ -74,7 +67,6 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   const { metas, session, structTheme } = Route.useRouteContext();
-  const homeText = Route.useLoaderData();
   const location = useLocation();
   const path = location.pathname;
   const isPlainHomeLayout = getHomeLayout(metas) === HomeLayout.PLAIN;
@@ -132,21 +124,7 @@ function RootComponent() {
               }}
             ></div>
           )}
-          {path.startsWith(ROUTES.ADMIN) ? (
-            <AdminNav />
-          ) : isHome ? (
-            <HomeHeader
-              isPlainHomeLayout={isPlainHomeLayout}
-              title={metas.get(KEY_META.OWNER) || ""}
-              introduction={homeText || ""}
-            />
-          ) : (
-            <Header themePage={page} />
-          )}
-          <main className={isHome ? undefined : s.main}>
-            <Outlet />
-          </main>
-          <Footer themePage={page} />
+          <Outlet />
           <style>{`
           a,
           .buttonLink,
