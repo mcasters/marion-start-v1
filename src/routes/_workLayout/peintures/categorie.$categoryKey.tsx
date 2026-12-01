@@ -7,7 +7,9 @@ import WorkPage from "~/components/work/workPage";
 import { seo } from "~/utils/seo";
 import { KEY_META } from "~/constants/admin";
 
-export const Route = createFileRoute("/_workLayout/peintures/categorie/$categoryKey")({
+export const Route = createFileRoute(
+  "/_workLayout/peintures/categorie/$categoryKey",
+)({
   loader: async ({ params: { categoryKey } }) =>
     await getPaintingsByCategoryFn({ data: categoryKey }),
   head: ({ match, loaderData }) => {
@@ -19,11 +21,11 @@ export const Route = createFileRoute("/_workLayout/peintures/categorie/$category
         : `Série ${categoryName}`;
     return {
       meta: [
-        ...seo({
-          title: `${metas.get(KEY_META.TITLE_PAINTING)} - ${text}`,
-          description: `${metas.get(KEY_META.DESCRIPTION_PAINTING)} - ${text}`,
+        ...seo(
+          `${metas.get(KEY_META.TITLE_PAINTING)} - ${text}`,
+          `${metas.get(KEY_META.DESCRIPTION_PAINTING)} - ${text}`,
           metas,
-        }),
+        ),
       ],
     };
   },
@@ -36,10 +38,5 @@ export const Route = createFileRoute("/_workLayout/peintures/categorie/$category
 
 function RouteComponent() {
   const { works, category } = Route.useLoaderData();
-  const text =
-    category.value === "Sans catégorie"
-      ? category.value
-      : `Série ${category.value}`;
-
   return <WorkPage works={works} category={category} type={TYPE.PAINTING} />;
 }

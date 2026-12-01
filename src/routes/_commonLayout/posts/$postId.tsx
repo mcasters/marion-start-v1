@@ -19,18 +19,15 @@ import {
   getSlide,
   splitImages,
 } from "~/utils/imageUtils";
+import { getExcerpt } from "~/utils/commonUtils";
 
 export const Route = createFileRoute("/_commonLayout/posts/$postId")({
   loader: ({ params: { postId } }) => getPostFn({ data: { id: postId } }),
-  head: ({ match }) => {
+  head: ({ match, loaderData }) => {
     const { metas } = match.context;
     return {
       meta: [
-        ...seo({
-          title: metas.get(KEY_META.TITLE_POST),
-          description: metas.get(KEY_META.DESCRIPTION_POST),
-          metas,
-        }),
+        ...seo(loaderData?.title, getExcerpt(loaderData?.text || ""), metas),
       ],
     };
   },

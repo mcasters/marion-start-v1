@@ -15,11 +15,11 @@ export const Route = createFileRoute("/_workLayout/dessins/annee/$year")({
     const year = loaderData?.year;
     return {
       meta: [
-        ...seo({
-          title: `${metas.get(KEY_META.TITLE_DRAWING)} - Année ${year}`,
-          description: `${metas.get(KEY_META.DESCRIPTION_DRAWING)} de l'année ${year}`,
+        ...seo(
+          `${metas.get(KEY_META.TITLE_DRAWING)} - Année ${year}`,
+          `${metas.get(KEY_META.DESCRIPTION_DRAWING)} de l'année ${year}`,
           metas,
-        }),
+        ),
       ],
     };
   },

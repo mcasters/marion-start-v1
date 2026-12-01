@@ -7,7 +7,9 @@ import { getSculptureByCategoryFn } from "~/server-functions/sculptures";
 import { seo } from "~/utils/seo";
 import { KEY_META } from "~/constants/admin";
 
-export const Route = createFileRoute("/_workLayout/sculptures/categorie/$categoryKey")({
+export const Route = createFileRoute(
+  "/_workLayout/sculptures/categorie/$categoryKey",
+)({
   loader: async ({ params: { categoryKey } }) =>
     await getSculptureByCategoryFn({ data: categoryKey }),
   head: ({ match, loaderData }) => {
@@ -19,11 +21,11 @@ export const Route = createFileRoute("/_workLayout/sculptures/categorie/$categor
         : `Série ${categoryName}`;
     return {
       meta: [
-        ...seo({
-          title: `${metas.get(KEY_META.TITLE_SCULPTURE)} - ${text}`,
-          description: `${metas.get(KEY_META.DESCRIPTION_SCULPTURE)} - ${text}`,
+        ...seo(
+          `${metas.get(KEY_META.TITLE_SCULPTURE)} - ${text}`,
+          `${metas.get(KEY_META.DESCRIPTION_SCULPTURE)} - ${text}`,
           metas,
-        }),
+        ),
       ],
     };
   },
@@ -36,10 +38,5 @@ export const Route = createFileRoute("/_workLayout/sculptures/categorie/$categor
 
 function RouteComponent() {
   const { works, category } = Route.useLoaderData();
-  const text =
-    category.value === "Sans catégorie"
-      ? category.value
-      : `Série ${category.value}`;
-
   return <WorkPage works={works} category={category} type={TYPE.SCULPTURE} />;
 }

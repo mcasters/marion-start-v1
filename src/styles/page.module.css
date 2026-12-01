@@ -32,7 +32,7 @@ POST
   display: flex;
 }
 
-.list {
+.postList {
   text-align: left;
   flex: 20%;
 }

@@ -11,11 +11,11 @@ export const Route = createFileRoute("/_workLayout/dessins/")({
     const { metas } = match.context;
     return {
       meta: [
-        ...seo({
-          title: metas.get(KEY_META.TITLE_DRAWING_HOME),
-          description: metas.get(KEY_META.DESCRIPTION_DRAWING_HOME),
+        ...seo(
+          metas.get(KEY_META.TITLE_DRAWING_HOME),
+          metas.get(KEY_META.DESCRIPTION_DRAWING_HOME),
           metas,
-        }),
+        ),
       ],
     };
   },

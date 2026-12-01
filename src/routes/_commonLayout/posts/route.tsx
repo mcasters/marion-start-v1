@@ -11,7 +11,7 @@ function RouteComponent() {
   const posts = Route.useLoaderData();
   return (
     <div className={s.postWrapper}>
-      <div className={s.list}>
+      <div className={s.postList}>
         <h1>Posts</h1>
         <ul>
           {posts.map((post) => {

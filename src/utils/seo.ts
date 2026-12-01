@@ -36,14 +36,10 @@ const pageSeo = ({
   ];
 };
 
-export const seo = ({
+export const seo = (
   title = "",
   description = "",
-  metas,
-}: {
-  title: string | undefined;
-  description: string | undefined;
-  metas: Map<KeyMeta, string>;
-}) => {
+  metas: Map<KeyMeta, string>,
+) => {
   return [...pageSeo({ title, description }), ...generalSeo(metas)];
 };

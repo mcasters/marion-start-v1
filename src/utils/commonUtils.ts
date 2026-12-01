@@ -53,6 +53,9 @@ export const getThumbnailSrc = (item: AdminCategory | Work | Post) => {
   }
 };
 
+export const getExcerpt = (text: string, maxLength = 100) =>
+  text.length <= maxLength ? text : text.slice(0, maxLength).trim() + "...";
+
 export const getEmptyWork = (
   type: TYPE.SCULPTURE | TYPE.DRAWING | TYPE.PAINTING,
 ): Work => {
