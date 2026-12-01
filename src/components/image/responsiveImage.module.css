@@ -1,9 +1,12 @@
 .responsiveImg {
     object-fit: contain;
     max-width: 100%;
-    /*margin: auto;*/
     width: var(--w-sm);
     height: var(--h-sm);
+}
+
+.left, .right {
+    padding-top: 15px;
 }
 
 @media (min-width: 768px) {
@@ -14,9 +17,11 @@
 
     .left {
         justify-self: end;
+        padding-top: 0;
     }
 
     .right {
         justify-self: start;
+        padding-top: 0;
     }
 }

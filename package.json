@@ -15,7 +15,7 @@
     "preview": "vite preview",
     "start": "node .output/server/index.mjs",
     "audit:desktop": "mkdir -p .reports && lighthouse https://marioncasters.fr/peintures/annee/2018 --preset=desktop --chrome-flags=\"--headless\" --output=html --output-path=./.reports/audit-desktop.html --view",
-    "audit:mobile": "mkdir -p .reports && lighthouse http://localhost:3000 --chrome-flags=\"--headless\" --output=html --output-path=./.reports/audit-mobile.html --view"
+    "audit:mobile": "mkdir -p .reports && lighthouse https://marioncasters.fr/dessins/categorie/transe --chrome-flags=\"--headless\" --output=html --output-path=./.reports/audit-mobile.html --view"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.170.46",

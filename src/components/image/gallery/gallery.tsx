@@ -25,7 +25,7 @@ export default function Gallery({ galleryData }: Props) {
           return (
             <img
               key={i}
-              sizes={`auto, (max-width: 768px) ${(ratio * rowHeight_sm).toFixed(0)}vh, ${(ratio * rowHeight_md).toFixed(0)}vh`}
+              sizes={`${i < 6 ? "" : "auto, "}(max-width: 768px) ${(ratio * rowHeight_sm).toFixed(0)}vw, ${(ratio * rowHeight_md).toFixed(0)}vw`}
               srcSet={`/images/${image.type}/sm/${image.filename} 384w, /images/${image.type}/md/${image.filename} 640w`}
               src={`/images/${image.type}/sm/${image.filename}`}
               alt={image.alt}
@@ -35,8 +35,8 @@ export default function Gallery({ galleryData }: Props) {
               style={cssVars}
               onClick={() => setIndex(i)}
               title="Agrandir"
-              loading="lazy"
-              decoding="async"
+              fetchPriority={i < 6 ? "high" : "auto"}
+              loading={i < 6 ? "eager" : "lazy"}
             />
           );
         })}
