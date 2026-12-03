@@ -21,16 +21,20 @@ interface Props {
 
 export default function SubDashboard({ structuredTheme, themeKey }: Props) {
   if (themeKey === "general") {
-    return Object.entries(structuredTheme[themeKey]).map(
-      ([targetKey, value], i) => {
-        return value !== "" ? (
-          <ColorSwatch
-            key={i}
-            dbKey={`${themeKey}_${targetKey}`}
-            fullLabel={`${THEME_LABEL[themeKey as keyof StructTheme]} | ${THEME_GEN_TARGET_LABEL[targetKey as keyof ThemeGenTarget]}`}
-          />
-        ) : undefined;
-      },
+    return (
+      <div className={s.subSection}>
+        {Object.entries(structuredTheme[themeKey]).map(
+          ([targetKey, value], i) => {
+            return value !== "" ? (
+              <ColorSwatch
+                key={i}
+                dbKey={`${themeKey}_${targetKey}`}
+                fullLabel={`${THEME_LABEL[themeKey as keyof StructTheme]} | ${THEME_GEN_TARGET_LABEL[targetKey as keyof ThemeGenTarget]}`}
+              />
+            ) : undefined;
+          },
+        )}
+      </div>
     );
   } else
     return Object.entries(structuredTheme[themeKey]).map(

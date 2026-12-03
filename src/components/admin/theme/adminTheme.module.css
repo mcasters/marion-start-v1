@@ -1,4 +1,5 @@
-.dashboard, .presetColorDashboard {
+.dashboard,
+.presetColorDashboard {
   padding: 1em 0;
 }
 
@@ -11,18 +12,17 @@
 
 .dashboard section {
   display: grid;
-  gap: 1em;
   grid-template-columns: 1fr 1fr;
-  padding-bottom: 2em;
 }
 
 .sectionTitle {
   grid-column: 1/-1;
-  font-family: var( --font-family-serif-caps), serif;
+  font-family: var(--font-family-serif-caps), serif;
   letter-spacing: 3px;
   font-size: 1.1em;
-  text-align: left;
-  padding-bottom: 0.5em;
+  text-align: center;
+  margin: 0.8em 0;
+  border-bottom: 1px solid;
 }
 
 @media (min-width: 768px) {
@@ -35,7 +35,9 @@
   }
 
   .sectionTitle {
-    padding-bottom: 1.5em;
+    text-align: left;
+    margin: 0 0 1.5em;
+    border-bottom: unset;
   }
 }
 
@@ -63,6 +65,33 @@
   margin-bottom: 1em;
 }
 
+.actionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.addInputButton {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0.5em;
+
+  input {
+    flex: 1 0 200px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin: 0 auto;
+  }
+}
+
 /* ColorSwatch */
 
 .colorWrapper {
@@ -82,7 +111,6 @@
 .colorLabel {
   line-height: 35px;
   font-size: var(--font-size-min);
-  padding: 0 1em 0 0.5em;
 }
 
 .isPresetColor {

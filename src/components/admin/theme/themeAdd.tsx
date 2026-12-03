@@ -3,6 +3,7 @@ import { createThemeFn } from "~/server-functions/theme";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import { useRouter } from "@tanstack/react-router";
+import s from "./adminTheme.module.css";
 
 export default function ThemeAdd() {
   const { workTheme, setWorkTheme, setThemes, themes, setIsSaved } =
@@ -33,7 +34,7 @@ export default function ThemeAdd() {
   };
 
   return (
-    <>
+    <div className={`${s.addInputButton}`}>
       <input
         name="newTheme"
         required
@@ -44,13 +45,9 @@ export default function ThemeAdd() {
           setThemeName(e.target.value);
         }}
       />
-      <button
-        onClick={handleAdd}
-        className="adminButton"
-        style={{ marginLeft: "0" }}
-      >
+      <button onClick={handleAdd} className="adminButton">
         Sauvegarder en nouveau thème
       </button>
-    </>
+    </div>
   );
 }

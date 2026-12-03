@@ -17,7 +17,7 @@ export default function AdminTheme() {
       <div className="smallSeparate" />
       <h3 className={s.title3}>Détail du thème sélectionné :</h3>
       <Dashboard />
-      <div className={themeStyle.actionContainer}>
+      <div className={themeStyle.actionBar}>
         <ThemeAdd />
         <ThemeUpdate />
         <ThemeCancel />

@@ -194,7 +194,7 @@ figure {
  * Forms
  */
 .inputContainer {
-  margin: 0 0 1.5em;
+  margin: 0 0 1em;
 }
 
 input,
@@ -265,12 +265,6 @@ input[type="checkbox"] {
   background-color: #efefef;
   margin: 0.5em;
   padding: 0.5em;
-}
-
-@media (min-width: 768px) {
-  .adminButton {
-    margin: 0 1em;
-  }
 }
 
 .adminButton:hover {

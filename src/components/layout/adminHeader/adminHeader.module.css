@@ -27,10 +27,10 @@ html:has(dialog[open]) {
 }
 
 .nav {
-  height: 100%;
-  background-color: var(--link-color-xdark);
-  overflow-y: scroll;
   user-select: none;
+  background-color: var(--link-color-xdark);
+  height: 100%;
+  overflow-y: scroll;
 }
 
 .nav ul {
@@ -48,16 +48,10 @@ html:has(dialog[open]) {
   padding-bottom: 1rem;
 }
 
-.email {
-  font-size: var(--font-size-micro);
-  line-height: 1.1;
-  padding-top: 0.5rem;
-}
-
 .link,
 .homeLink,
 .deconnexion,
-span {
+.nav span {
   color: var(--link-color-light);
   display: block;
   padding: 6px 0;
@@ -71,12 +65,18 @@ span {
   background-color: var(--color-xdark);
 }
 
+.email {
+  font-size: var(--font-size-micro);
+  line-height: 1.1;
+  padding-top: 0.5rem;
+}
+
 @media (min-width: 768px) {
   .onlyMobile {
     display: none;
   }
 
-  .mobileDialog, nav {
+  .mobileDialog {
     display: contents;
   }
 

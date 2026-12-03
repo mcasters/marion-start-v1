@@ -25,7 +25,7 @@
   }
 
   .adminWrapper {
-   line-height: unset;
+    line-height: unset;
   }
 }
 
@@ -95,10 +95,12 @@
   grid-auto-rows: min-content;
 }
 
-.metaForm input, .metaForm label, .metaForm textarea {
+.metaForm input,
+.metaForm label,
+.metaForm textarea {
   margin-bottom: 0;
 }
-.metaForm button{
+.metaForm button {
   min-width: unset;
   align-self: end;
   margin: 0;
@@ -122,7 +124,8 @@
   text-align: center;
 }
 
-.option, .selectedOption {
+.option,
+.selectedOption {
   padding: 5px;
   border-bottom: 1px dotted var(--color-light);
   transition: background-color 0.4s ease;
@@ -144,7 +147,8 @@
   text-align: left;
 }
 
-.buttonLayout, .buttonDarkBackground  {
+.buttonLayout,
+.buttonDarkBackground {
   background: unset;
   border: solid 6px transparent;
   margin-right: 10px;
@@ -155,7 +159,7 @@
   width: 20px;
   height: 20px;
   border-radius: 20px;
-  box-shadow: 0 0 0 2px #6c6c6c ;
+  box-shadow: 0 0 0 2px #6c6c6c;
 }
 
 .buttonLayoutSelected {
@@ -164,10 +168,17 @@
 
 .layoutLabel {
   display: flex;
+  flex-direction: column;
   align-items: center;
   font-family: unset;
   letter-spacing: unset;
   font-size: var(--font-size-min);
   padding: 0;
   margin: 0;
+}
+
+@media (min-width: 768px) {
+  .layoutLabel {
+    flex-direction: row;
+  }
 }
