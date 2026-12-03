@@ -16,7 +16,7 @@ function RouteComponent() {
   const messages = Route.useLoaderData();
   const { metas } = Route.useRouteContext();
   return (
-    <div className={s.adminWrapper}>
+    <div className={s.themeContainer}>
       <h1 className={s.title1}>Administration générale</h1>
       <h2 className={s.title2}>Gestion du thème</h2>
       <AdminTheme />

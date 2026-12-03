@@ -21,9 +21,10 @@ function RouteComponent() {
       <h2 className={s.title2}>Mise en page</h2>
       <WorkLayoutForm type={type} />
       <div className="separate" />
-      <h2
-        className={s.title2}
-      >{`Gestion des peintures ( total : ${works.length} )`}</h2>
+      <h2 className={s.title2}>
+        Gestion des peintures{" "}
+        <span style={{ whiteSpace: "nowrap" }}>( total : {works.length} )</span>
+      </h2>
       <WorkManagement works={works} categories={categories} type={type} />
     </div>
   );

@@ -94,11 +94,18 @@ html:has(dialog[open]) {
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
     text-align: center;
     line-height: 1.4;
+    padding-bottom: 10px;
   }
 
   .nav ul {
     flex-direction: row;
-    padding: 0 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .nav li {
+    flex: 1;
+    text-align: center;
   }
 
   .title {
@@ -106,12 +113,6 @@ html:has(dialog[open]) {
     letter-spacing: 7px;
     color: var(--link-color-dark);
     font-size: var(--font-size-title1);
-  }
-
-  .nav li {
-    display: inline-block;
-    width: 100px;
-    margin: 0.6em auto;
   }
 
   .link:hover {

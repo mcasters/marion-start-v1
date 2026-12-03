@@ -14,30 +14,37 @@
 
 .itemList {
   border-bottom: 1px dotted var(--color-light);
-  padding-left: 1em;
   display: flex;
   width: 100%;
   height: 50px;
   line-height: 50px;
   overflow: hidden;
-}
+  padding-left: 0.5em;
 
-.part1 {
-  text-align: left;
-  font-weight: bold;
-}
+  .part1 {
+    text-align: left;
+    font-weight: bold;
+  }
 
-.part1,
-.part2 {
-  flex: 30%;
-}
+  .part1,
+  .part2 {
+    flex: 2;
+  }
 
-.part3,
-.part4,
-.itemImage {
-  flex: 10%;
-}
+  .part4 {
+    display: none;
+  }
 
-.itemIcon {
-  flex: 7%
+  .part3,
+  .itemImage,
+  .itemIcon {
+    flex: 1;
+  }
+
+  @media (min-width: 768px) {
+    .part4 {
+      display: unset;
+      flex: 1;
+    }
+  }
 }

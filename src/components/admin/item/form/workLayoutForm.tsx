@@ -127,7 +127,6 @@ export default function WorkLayoutForm({ type }: Props) {
         </span>
       </button>
       <br />
-      <br />
       <button
         onClick={() => setDarkBackground(!darkBackground)}
         className={
