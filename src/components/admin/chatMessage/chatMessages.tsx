@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import style from "~/components/admin/admin.module.css";
 import s from "./chatMessage.module.css";
 import { Message } from "~/lib/type";
 import ChatMessage from "~/components/admin/chatMessage/chatMessage";
@@ -41,7 +40,7 @@ export default function ChatMessages({ dbMessages }: Props) {
   };
 
   return (
-    <section className={style.container}>
+    <section>
       <div className={s.messagesHeader}>
         <div className={s.shadow} />
       </div>
@@ -77,6 +76,7 @@ export default function ChatMessages({ dbMessages }: Props) {
           name="text"
           placeholder="Ton message"
           value={message.text}
+          style={{ borderColor: structTheme.other.main.text }}
           onChange={(e) => setMessage({ ...message, text: e.target.value })}
           className={s.editArea}
           rows={5}
