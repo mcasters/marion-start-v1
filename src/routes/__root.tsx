@@ -13,7 +13,7 @@ import { HomeLayout } from "~/lib/type";
 import { getHomeLayout } from "~/utils/commonUtils";
 import { ROUTES } from "~/constants/specific/routes";
 import { getStructHexaTheme, hexToRgb } from "~/utils/themeUtils";
-import s from "~/components/layout/layout.module.css";
+import s from "~/styles/layout.module.css";
 import { getActiveThemeFn, getPresetColorsFn } from "~/server-functions/theme";
 import { getMetasFn } from "~/server-functions/meta";
 import { getCurrentSessionFn } from "~/server-functions/auth";

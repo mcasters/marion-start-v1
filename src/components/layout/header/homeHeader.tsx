@@ -1,7 +1,7 @@
 import { LAYOUT as L } from "~/constants";
 import Nav1 from "~/components/layout/header/nav1/nav1";
 import Nav2 from "~/components/layout/header/nav2/nav2";
-import s from "../layout.module.css";
+import s from "../../../styles/layout.module.css";
 import useElementIsUpTo from "~/components/hooks/useElementIsUpTo";
 import { rootRouteId, useRouteContext } from "@tanstack/react-router";
 

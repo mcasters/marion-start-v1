@@ -1,0 +1,10 @@
+.main {
+  flex: auto;
+  padding: 15px 0.2em 2em;
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: 150px 1em 2em;
+  }
+}

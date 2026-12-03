@@ -1,8 +1,8 @@
 .adminWrapper {
-  padding: 0 1em 1em;
+  padding: 0 0.5em 1em;
+  line-height: 1.1;
 }
 
-/* desktop */
 @media (min-width: 768px) {
   .adminWrapper {
     padding: 0 4em 3em;
@@ -15,8 +15,18 @@
 }
 
 .title1 {
-  font-size: var(--font-size-title0);
+  font-size: var(--font-size-title1);
   padding-bottom: 1.2em;
+}
+
+@media (min-width: 768px) {
+  .title1 {
+    font-size: var(--font-size-title0);
+  }
+
+  .adminWrapper {
+   line-height: unset;
+  }
 }
 
 .title2 {

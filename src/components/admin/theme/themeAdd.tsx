@@ -43,9 +43,6 @@ export default function ThemeAdd() {
         onChange={(e) => {
           setThemeName(e.target.value);
         }}
-        style={{
-          width: "230px",
-        }}
       />
       <button
         onClick={handleAdd}

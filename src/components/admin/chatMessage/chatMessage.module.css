@@ -14,18 +14,18 @@
 }
 
 .messages {
-  padding: 1em;
-  max-height: 450px;
+  padding: 0.5em;
+  height: 450px;
   overflow: scroll;
 }
 
 .textRight {
-  margin-left: 30%;
+  margin-left: 10%;
   text-align: right;
 }
 
 .textLeft {
-  margin-right: 30%;
+  margin-right: 10%;
   text-align: left;
 }
 
@@ -82,9 +82,23 @@
 }
 
 .editArea {
-  width: 70%;
+  width: 90%;
   margin: auto;
   line-height: unset;
+}
+
+@media (min-width: 768px) {
+  .textLeft {
+    margin-right: 30%;
+  }
+
+  .textRight {
+    margin-left: 30%;
+  }
+
+  .editArea {
+    width: 70%;
+  }
 }
 
 .chatButton {

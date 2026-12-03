@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import AdminHeader from "~/components/layout/adminHeader/adminHeader";
-import s from "~/components/layout/layout.module.css";
+import s from "~/styles/adminLayout.module.css";
 import Footer from "~/components/layout/footer";
 
 export const Route = createFileRoute("/_adminLayout")({

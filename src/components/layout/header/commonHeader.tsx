@@ -1,6 +1,6 @@
 import Nav1 from "~/components/layout/header/nav1/nav1";
 import Nav2 from "~/components/layout/header/nav2/nav2";
-import s from "../layout.module.css";
+import s from "../../../styles/layout.module.css";
 
 type Props = {
   themePage: "work" | "other";

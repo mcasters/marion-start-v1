@@ -1,4 +1,4 @@
-import s from "~/components/layout/layout.module.css";
+import s from "~/styles/layout.module.css";
 import { ROUTES } from "~/constants/specific/routes";
 import { KEY_META } from "~/constants/admin";
 import { Link, rootRouteId, useRouteContext } from "@tanstack/react-router";
