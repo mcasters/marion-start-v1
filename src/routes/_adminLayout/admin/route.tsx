@@ -8,7 +8,6 @@ import {
 import * as React from "react";
 import { AlertProvider } from "~/components/admin/context/alertProvider";
 import { getCurrentSessionFn } from "~/server-functions/auth";
-import AdminHeader from "~/components/layout/adminHeader/adminHeader";
 
 export const Route = createFileRoute("/_adminLayout/admin")({
   beforeLoad: async () => {
@@ -38,7 +37,6 @@ function RouteComponent() {
       defaultPresetColors={presetColors}
     >
       <AlertProvider>
-        <AdminHeader />
         <Outlet />
       </AlertProvider>
     </AdminProvider>

@@ -1,9 +1,9 @@
+import { Link, rootRouteId, useRouteContext } from "@tanstack/react-router";
 import { MENU_2 } from "~/constants/specific/routes";
 import s from "~/components/layout/header/nav2/nav2.module.css";
 import { KEY_META } from "~/constants/admin";
 import LogoIconT from "~/components/icons/logoIconT";
 import LogoIconM from "~/components/icons/logoIconM";
-import { Link, rootRouteId, useRouteContext } from "@tanstack/react-router";
 
 interface Props {
   fixed: boolean;

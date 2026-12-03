@@ -5,7 +5,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getAppSession } from "~/utils/session";
 
 export const getCurrentSessionFn = createServerFn({ method: "GET" }).handler(
-  async () => {
+  async (): Promise<Session | null> => {
     const session = await getAppSession();
     return session.userId ? (session as Session) : null;
   },

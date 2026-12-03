@@ -6,14 +6,16 @@ import { KEY_META } from "~/constants/admin";
 import { KeyMeta } from "~/lib/type";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
 
-export const getMetasFn = createServerFn().handler(async () => {
-  const metas = await db.query.meta.findMany({
-    columns: { id: false },
-  });
-  const map: Map<KeyMeta, string> = new Map();
-  metas.forEach((meta) => map.set(meta.key as KeyMeta, meta.text));
-  return map;
-});
+export const getMetasFn = createServerFn().handler(
+  async (): Promise<Map<KeyMeta, string>> => {
+    const metas = await db.query.meta.findMany({
+      columns: { id: false },
+    });
+    const map: Map<KeyMeta, string> = new Map();
+    metas.forEach((meta) => map.set(meta.key as KeyMeta, meta.text));
+    return map;
+  },
+);
 
 export const updateMetaFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])

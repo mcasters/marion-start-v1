@@ -83,7 +83,7 @@ export const Route = createRootRoute({
         sizes: "512x512",
         href: "/logo-512.png",
       },
-      { rel: "manifest", href: "/site.webmanifest", color: "#be2d01" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
   errorComponent: DefaultCatchBoundary,
@@ -101,6 +101,7 @@ function RootComponent() {
     path.startsWith(ROUTES.PAINTING) ||
     path.startsWith(ROUTES.SCULPTURE) ||
     path.startsWith(ROUTES.DRAWING);
+  const isAdminPath = path.startsWith(ROUTES.ADMIN);
   const page = isHome ? "home" : isWork ? "work" : "other";
   const gradientRgbObject = hexToRgb(structTheme.home.menu1.background);
   const gradientRgb = `${gradientRgbObject?.r},${gradientRgbObject?.g},${gradientRgbObject?.b}`;
@@ -122,7 +123,7 @@ function RootComponent() {
             className={s.line}
             style={{ backgroundColor: structTheme.general.lineColor }}
           ></div>
-          {session && session.email && (
+          {session && session.email && !isAdminPath && (
             <Suspense fallback={null}>
               <AuthStatus email={session.email} />
             </Suspense>

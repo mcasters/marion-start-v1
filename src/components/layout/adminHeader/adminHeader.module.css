@@ -1,43 +1,120 @@
-.nav {
+.mobileMenuButton {
   position: fixed;
-  top: var(--line-height);
-  left: 0;
-  width: 100%;
-  height: 90px;
-  background-color: var(--link-color-xdark);
-  border-bottom: solid var(--color-xdark) 1px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
-  text-align: center;
-  z-index: 5;
-  user-select: none;
-  line-height: 1.4;
+  top: 15px;
+  left: 15px;
+  background: none;
+  border: none;
+  color: var(--link-color-xdark);
+  font-size: 40px;
 }
 
-.nav span {
-  color: var(--link-color-dark);
-  letter-spacing: 7px;
-  font-size: var(--font-size-title1);
+.mobileDialog {
+  border: none;
+  padding: 0;
+  margin: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: 65vw;
+  color: var(--color-xdark);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.mobileDialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.nav {
+  height: 100%;
+  background-color: var(--link-color-xdark);
+  overflow-y: scroll;
+  user-select: none;
 }
 
 .nav ul {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
   list-style: none;
 }
 
-.nav li {
-  display: inline-block;
-  width: 100px;
-  margin: 0.6em auto;
+.title {
+  color: var(--link-color-dark);
+  font-size: var(--font-size-title2);
+  letter-spacing: 3px;
+  font-weight: bold;
+  padding-bottom: 1rem;
 }
 
-.link {
+.email {
+  font-size: var(--font-size-micro);
+  line-height: 1.1;
+  padding-top: 0.5rem;
+}
+
+.link,
+.homeLink,
+.deconnexion,
+span {
   color: var(--link-color-light);
-  display: inline-block;
-}
-
-.link:hover {
-  color: var(--link-color-xlight);
+  display: block;
+  padding: 6px 0;
 }
 
 .link.active {
   color: var(--link-color-xlight);
+}
+
+.deconnexion {
+  background-color: var(--color-xdark);
+}
+
+@media (min-width: 768px) {
+  .onlyMobile {
+    display: none;
+  }
+
+  .mobileDialog, nav {
+    display: contents;
+  }
+
+  .mobileDialog::backdrop {
+    display: none;
+  }
+
+  .nav {
+    position: fixed;
+    top: var(--line-height);
+    left: 0;
+    width: 100%;
+    height: unset;
+    border-bottom: solid var(--color-xdark) 1px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .nav ul {
+    flex-direction: row;
+    padding: 0 80px;
+  }
+
+  .title {
+    display: block;
+    letter-spacing: 7px;
+    color: var(--link-color-dark);
+    font-size: var(--font-size-title1);
+  }
+
+  .nav li {
+    display: inline-block;
+    width: 100px;
+    margin: 0.6em auto;
+  }
+
+  .link:hover {
+    color: var(--link-color-xlight);
+  }
 }
