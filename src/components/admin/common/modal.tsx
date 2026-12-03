@@ -1,11 +1,11 @@
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 
 import s from "./modal.module.css";
 
 interface Props {
   children: ReactNode;
   isOpen: boolean;
-  title: string;
+  title?: string;
   onClickOutside?: () => void;
   width?: number;
 }
@@ -15,9 +15,8 @@ export default function Modal({
   isOpen,
   title,
   onClickOutside,
-  width = 1000,
+  width,
 }: Props) {
-  const ref = useRef<HTMLDivElement>(null!);
   const [location, setLocation] = useState<{
     x: number;
     y: number;
@@ -51,7 +50,6 @@ export default function Modal({
           onClick={() => (onClickOutside ? onClickOutside() : undefined)}
         >
           <div
-            ref={ref}
             className={s.modalBox}
             style={{ ...styles, width }}
             onClick={(e) => {
@@ -62,16 +60,18 @@ export default function Modal({
             onDrag={onDrag}
             onDragOver={(e) => e.preventDefault()}
           >
-            <h2
-              style={{
-                fontSize:
-                  width < 500
-                    ? "var(--font-size-title4)"
-                    : "var(--font-size-title2)",
-              }}
-            >
-              {title}
-            </h2>
+            {title && (
+              <h2
+                style={{
+                  fontSize:
+                    width && width < 500
+                      ? "var(--font-size-title4)"
+                      : "var(--font-size-title2)",
+                }}
+              >
+                {title}
+              </h2>
+            )}
             <div draggable onDragStart={(e) => e.preventDefault()}>
               {children}
             </div>
