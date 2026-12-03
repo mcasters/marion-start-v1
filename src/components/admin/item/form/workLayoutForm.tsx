@@ -47,111 +47,96 @@ export default function WorkLayoutForm({ type }: Props) {
     <form action={action} className={s.layoutForm}>
       {(type === TYPE.PAINTING || type === TYPE.DRAWING) && (
         <>
-          <p className={s.layoutLabel}>
-            <button
-              onClick={() => setLayout("0")}
-              className={
-                layout === "0"
-                  ? `${s.buttonLayoutSelected} ${s.buttonLayout}`
-                  : s.buttonLayout
-              }
-            >
-              <img
-                src="/assets/mono-layout.png"
-                alt=""
-                width={200}
-                height={130}
-              />
-            </button>
-            <span>
-              <strong>{MESSAGE.layout_mono_title}</strong>
-              <br />
-              {MESSAGE.layout_mono}
-            </span>
-          </p>
-          <p className={s.layoutLabel}>
-            <button
-              onClick={() => setLayout("1")}
-              className={
-                layout === "1"
-                  ? `${s.buttonLayoutSelected} ${s.buttonLayout}`
-                  : s.buttonLayout
-              }
-            >
-              <img
-                src="/assets/double-layout.png"
-                alt=""
-                width={200}
-                height={130}
-              />
-            </button>
-            <span>
-              <strong>{MESSAGE.layout_twoImages_title}</strong>
-              <br />
-              {MESSAGE.layout_twoImages}
-            </span>
-          </p>
-        </>
-      )}
-      {type === TYPE.SCULPTURE && (
-        <p className={s.layoutLabel}>
           <button
-            onClick={() => setLayout("3")}
+            onClick={() => setLayout("0")}
             className={
-              layout === "3"
+              layout === "0"
                 ? `${s.buttonLayoutSelected} ${s.buttonLayout}`
                 : s.buttonLayout
             }
           >
             <img
-              src="/assets/sculpture-layout.png"
+              src="/assets/mono-layout.png"
               alt=""
               width={200}
               height={130}
             />
+            <span>
+              <strong>{MESSAGE.layout_mono_title}</strong>
+              <br />
+              {MESSAGE.layout_mono}
+            </span>
           </button>
-          <span>
-            <strong>{MESSAGE.layout_sculpture_title}</strong>
-            <br />
-            {MESSAGE.layout_sculpture}
-          </span>
-        </p>
+          <button
+            onClick={() => setLayout("1")}
+            className={
+              layout === "1"
+                ? `${s.buttonLayoutSelected} ${s.buttonLayout}`
+                : s.buttonLayout
+            }
+          >
+            <img
+              src="/assets/double-layout.png"
+              alt=""
+              width={200}
+              height={130}
+            />
+            <span>
+              <strong>{MESSAGE.layout_twoImages_title}</strong>
+              <br />
+              {MESSAGE.layout_twoImages}
+            </span>
+          </button>
+        </>
       )}
-      <p className={s.layoutLabel}>
+      {type === TYPE.SCULPTURE && (
         <button
-          onClick={() => setLayout("2")}
+          onClick={() => setLayout("3")}
           className={
-            layout === "2"
+            layout === "3"
               ? `${s.buttonLayoutSelected} ${s.buttonLayout}`
               : s.buttonLayout
           }
         >
           <img
-            src="/assets/gallery-layout.png"
+            src="/assets/sculpture-layout.png"
             alt=""
             width={200}
             height={130}
           />
+          <span>
+            <strong>{MESSAGE.layout_sculpture_title}</strong>
+            <br />
+            {MESSAGE.layout_sculpture}
+          </span>
         </button>
+      )}
+      <button
+        onClick={() => setLayout("2")}
+        className={
+          layout === "2"
+            ? `${s.buttonLayoutSelected} ${s.buttonLayout}`
+            : s.buttonLayout
+        }
+      >
+        <img src="/assets/gallery-layout.png" alt="" width={200} height={130} />
         <span>
           <strong>{MESSAGE.layout_gallery_title}</strong>
           <br />
           {MESSAGE.layout_gallery}
         </span>
-      </p>
+      </button>
       <br />
       <br />
-      <p className={s.layoutLabel}>
-        <button
-          onClick={() => setDarkBackground(!darkBackground)}
-          className={
-            darkBackground
-              ? `${s.buttonLayoutSelected} ${s.buttonDarkBackground}`
-              : `${s.buttonDarkBackground}`
-          }
-        />
-        <strong>Zone plus foncée derrière les œuvres</strong>
-      </p>
+      <button
+        onClick={() => setDarkBackground(!darkBackground)}
+        className={
+          darkBackground
+            ? `${s.buttonLayoutSelected} ${s.buttonDarkBackground}`
+            : `${s.buttonDarkBackground}`
+        }
+      />
+      <strong>Zone plus foncée derrière les œuvres</strong>
     </form>
   );
 }

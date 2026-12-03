@@ -147,11 +147,32 @@
   text-align: left;
 }
 
+.layoutForm > :first-child {
+  margin-top: 0;
+}
+
+.layoutForm > :last-child {
+  margin-bottom: 0;
+}
+
 .buttonLayout,
 .buttonDarkBackground {
   background: unset;
   border: solid 6px transparent;
-  margin-right: 10px;
+  color: inherit;
+}
+
+.buttonLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  margin: 1em 0;
+
+  img {
+    width: 200px;
+  }
 }
 
 .buttonDarkBackground {
@@ -160,25 +181,19 @@
   height: 20px;
   border-radius: 20px;
   box-shadow: 0 0 0 2px #6c6c6c;
+  margin-right: 10px;
 }
 
 .buttonLayoutSelected {
   border-color: #be0f02;
 }
 
-.layoutLabel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: unset;
-  letter-spacing: unset;
-  font-size: var(--font-size-min);
-  padding: 0;
-  margin: 0;
-}
-
 @media (min-width: 768px) {
-  .layoutLabel {
+  .buttonLayout {
     flex-direction: row;
+    text-align: left;
+  }
+  span {
+    padding-left: 0.5em;
   }
 }
