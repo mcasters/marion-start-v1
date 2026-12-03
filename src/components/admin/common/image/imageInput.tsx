@@ -1,11 +1,4 @@
-import {
-  ChangeEvent,
-  HTMLProps,
-  JSX,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { HTMLProps, JSX, useEffect, useRef, useState } from "react";
 import s from "./image.module.css";
 import ArrowDown from "~/components/icons/arrowDown";
 import DeleteButton from "~/components/admin/common/button/deleteButton";
@@ -52,10 +45,8 @@ export default function ImageInput({
     if (onDelete) onDelete(filename);
   };
 
-  const handleAdd = async (e: ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files) return;
-
+  const handleAdd = async (fileList: FileList) => {
+    const files = Array.from(fileList);
     let validatedFiles: File[] = [];
     let weight = 0;
     const increaseWeight = (size: number) => (weight += size);
@@ -111,6 +102,17 @@ export default function ImageInput({
       </div>
       <div
         className={`${s.dropZone} ${newFiles.length ? s.highLighted : undefined}`}
+        onClick={() => {
+          if (inputRef.current) inputRef.current.click();
+        }}
+        onDrop={async (e) => {
+          e.preventDefault();
+          if (e.dataTransfer) {
+            const droppedFiles = e.dataTransfer.files;
+            if (droppedFiles.length > 0) await handleAdd(droppedFiles);
+          }
+        }}
+        onDragOver={(e) => e.preventDefault()}
       >
         <div className={s.previewNewImages}>
           {newFiles.map((file, i) => (
@@ -135,7 +137,10 @@ export default function ImageInput({
           ref={inputRef}
           type="file"
           name={isMain ? "mainFileToAdd" : "filesToAdd"}
-          onChange={handleAdd}
+          onChange={async (e) => {
+            const files = e.target.files;
+            if (files) await handleAdd(files);
+          }}
           multiple={isMultiple}
           accept="image/jpeg,image/png,image/webp,image/tiff,.tiff,.tif"
           className={s.input}
