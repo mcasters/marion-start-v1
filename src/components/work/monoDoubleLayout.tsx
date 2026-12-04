@@ -1,5 +1,5 @@
 import s from "./monoDoubleLayout.module.css";
-import { Layout, Work } from "~/lib/type";
+import { Layout, Work } from "~/utils/type";
 import React, { useMemo, useState } from "react";
 import Lightbox from "~/components/image/lightbox/lightbox";
 import { IMAGE_SIZES } from "~/constants/image";

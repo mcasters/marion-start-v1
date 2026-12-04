@@ -4,7 +4,7 @@ import DeleteIcon from "~/components/icons/deleteIcon";
 import { BASE_PRESET_COLOR } from "~/constants/specific";
 import PresetColorPicker from "~/components/admin/theme/dashboard/presetColor/presetColorPicker";
 import useModal from "~/components/hooks/useModal";
-import { PresetColor } from "~/lib/type";
+import { PresetColor } from "~/utils/type";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import {

@@ -9,7 +9,7 @@ import { eq, inArray } from "drizzle-orm";
 import { createServerFn } from "@tanstack/react-start";
 import { notFound } from "@tanstack/react-router";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
-import { Image } from "~/lib/type";
+import { Image } from "~/utils/type";
 import { PublicError } from "~/server-functions/errors";
 
 export const getPostsFn = createServerFn().handler(async () => {

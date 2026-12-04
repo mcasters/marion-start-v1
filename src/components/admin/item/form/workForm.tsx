@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import s from "~/components/admin/admin.module.css";
-import { Category, Work } from "~/lib/type";
+import { Category, Work } from "~/utils/type";
 import ImageInput from "~/components/admin/common/image/imageInput";
 import { TYPE } from "~/db/schema";
 import { useAlert } from "~/components/admin/context/alertProvider";

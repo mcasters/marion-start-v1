@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { Session } from "~/lib/type";
+import { Session } from "~/utils/type";
 import { db } from "~/db";
 import { createServerFn } from "@tanstack/react-start";
 import { getAppSession } from "~/utils/session";

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Post } from "~/lib/type";
+import { Post } from "~/utils/type";
 import { getEmptyPost, getThumbnailSrc } from "~/utils/commonUtils";
 import SelectableList from "~/components/admin/common/selectableList/selectableList";
 import SelectableRow from "~/components/admin/common/selectableList/selectableRow";

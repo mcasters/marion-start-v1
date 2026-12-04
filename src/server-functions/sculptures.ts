@@ -5,7 +5,7 @@ import {
   sculptureImage,
   TYPE,
 } from "~/db/schema";
-import { Image, SculptureCategory } from "~/lib/type";
+import { Image, SculptureCategory } from "~/utils/type";
 import { getNoCategory } from "~/utils/commonUtils";
 import { asc, eq, inArray } from "drizzle-orm";
 import {

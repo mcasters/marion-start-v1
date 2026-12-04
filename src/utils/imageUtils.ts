@@ -5,7 +5,7 @@ import {
   Infos,
   Slide,
   Work,
-} from "~/lib/type";
+} from "~/utils/type";
 import { IMAGE } from "~/constants/image";
 import { MESSAGE } from "~/constants/admin";
 import { TYPE } from "~/db/schema";

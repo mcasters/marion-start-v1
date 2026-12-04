@@ -1,5 +1,5 @@
 import React, { ReactElement, useState } from "react";
-import { Admin } from "~/lib/type";
+import { Admin } from "~/utils/type";
 import s from "~/components/admin/common/selectableList/adminList.module.css";
 import useOnClickOutside from "~/components/hooks/useOnClickOutside";
 import useListSelection from "~/components/hooks/useListSelection";

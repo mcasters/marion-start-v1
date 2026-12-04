@@ -1,7 +1,7 @@
 import s from "~/components/work/workIndex.module.css";
 import { TYPE } from "~/db/schema";
 import { Link } from "@tanstack/react-router";
-import { Category } from "~/lib/type";
+import { Category } from "~/utils/type";
 
 interface Props {
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING;

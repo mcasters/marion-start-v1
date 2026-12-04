@@ -11,7 +11,7 @@ import {
   SculptureDb,
   SculptureImageDb,
   Work,
-} from "~/lib/type";
+} from "~/utils/type";
 import { getNoCategory, transformValueToKey } from "~/utils/commonUtils";
 
 export const createCommonData = (

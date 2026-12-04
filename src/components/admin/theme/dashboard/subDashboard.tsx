@@ -12,7 +12,7 @@ import {
   ThemeGenTarget,
   ThemePage,
   ThemeTarget,
-} from "~/lib/type";
+} from "~/utils/type";
 
 interface Props {
   structuredTheme: StructTheme;

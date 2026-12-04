@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import s from "~/components/admin/theme/adminTheme.module.css";
-import { OnlyString, Theme } from "~/lib/type";
+import { OnlyString, Theme } from "~/utils/type";
 import ColorPicker from "~/components/admin/theme/dashboard/colorPicker";
 import Modal from "~/components/admin/common/modal";
 import { colorNameToHex } from "~/utils/themeUtils";

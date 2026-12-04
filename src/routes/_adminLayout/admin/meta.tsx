@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { TextForm } from "~/components/admin/text/textForm";
 import { KEY_META, SEO } from "~/constants/admin";
-import { KeyMeta } from "~/lib/type";
+import { KeyMeta } from "~/utils/type";
 import { Fragment } from "react";
 
 export const Route = createFileRoute("/_adminLayout/admin/meta")({

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import s from "~/components/admin/admin.module.css";
-import { AdminCategory, Work } from "~/lib/type";
+import { AdminCategory, Work } from "~/utils/type";
 import { filterWorks, getYearsFromWorks } from "~/utils/commonUtils";
 import { TYPE } from "~/db/schema";
 

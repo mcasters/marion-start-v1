@@ -1,7 +1,7 @@
 import PresetColorSwatch from "~/components/admin/theme/dashboard/presetColor/presetColorSwatch";
 import DragList from "~/components/admin/common/dragList/dragList";
 import s from "~/components/admin/theme/adminTheme.module.css";
-import { DragListElement, PresetColor } from "~/lib/type";
+import { DragListElement, PresetColor } from "~/utils/type";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import { updatePresetColorsOrderFn } from "~/server-functions/theme";

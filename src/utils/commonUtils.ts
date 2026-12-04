@@ -10,7 +10,7 @@ import {
   Message,
   Post,
   Work,
-} from "~/lib/type";
+} from "~/utils/type";
 import { KEY_META } from "~/constants/admin";
 import { TYPE } from "~/db/schema";
 

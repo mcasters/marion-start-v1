@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { AdminCategory, Work } from "~/lib/type";
+import { AdminCategory, Work } from "~/utils/type";
 import { getEmptyWork, getThumbnailSrc } from "~/utils/commonUtils";
 import SelectableList from "~/components/admin/common/selectableList/selectableList";
 import SelectableRow from "~/components/admin/common/selectableList/selectableRow";

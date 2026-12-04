@@ -1,4 +1,4 @@
-import { Category, ItemDarkBackground, Layout, Work } from "~/lib/type";
+import { Category, ItemDarkBackground, Layout, Work } from "~/utils/type";
 import s from "~/components/work/workPage.module.css";
 import { getWorkLayout } from "~/utils/commonUtils";
 import MonoDoubleLayout from "~/components/work/monoDoubleLayout";

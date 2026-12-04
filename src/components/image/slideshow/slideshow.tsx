@@ -1,4 +1,4 @@
-import { HomeLayout, Image } from "~/lib/type";
+import { HomeLayout, Image } from "~/utils/type";
 import { useEffect, useMemo, useState } from "react";
 import { getHomeLayout } from "~/utils/commonUtils";
 import useWindowRect from "~/components/hooks/useWindowRect";

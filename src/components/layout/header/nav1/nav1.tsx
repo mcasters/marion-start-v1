@@ -2,7 +2,7 @@ import { MENU_1_ITEMS } from "~/constants/specific/routes";
 import s from "~/components/layout/header/nav1/nav1.module.css";
 import { getDarkerColor } from "~/utils/themeUtils";
 import { getHomeLayout } from "~/utils/commonUtils";
-import { HomeLayout } from "~/lib/type";
+import { HomeLayout } from "~/utils/type";
 import {
   Link,
   rootRouteId,

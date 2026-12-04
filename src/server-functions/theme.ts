@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { OnlyString, PresetColor, Theme } from "~/lib/type";
+import { OnlyString, PresetColor, Theme } from "~/utils/type";
 import { db } from "~/db";
 import { eq } from "drizzle-orm";
 import { THEME } from "~/constants/admin";

@@ -1,5 +1,5 @@
 import { KEY_META } from "~/constants/admin";
-import { KeyMeta } from "~/lib/type";
+import { KeyMeta } from "~/utils/type";
 
 const generalSeo = (metas: Map<KeyMeta, string>) => {
   return [

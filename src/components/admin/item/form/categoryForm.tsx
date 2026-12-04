@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { AdminCategory } from "~/lib/type";
+import { AdminCategory } from "~/utils/type";
 import SelectImageList from "~/components/admin/common/image/selectImageList";
 import { MESSAGE } from "~/constants/admin";
 import { useAlert } from "~/components/admin/context/alertProvider";

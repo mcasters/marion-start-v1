@@ -1,7 +1,7 @@
 import { transformValueToKey } from "~/utils/commonUtils";
 import { IMAGE } from "~/constants/image";
 import { TYPE } from "~/db/schema";
-import { Image } from "~/lib/type";
+import { Image } from "~/utils/type";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { PublicError } from "~/server-functions/errors";

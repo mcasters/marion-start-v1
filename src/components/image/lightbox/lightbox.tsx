@@ -2,7 +2,7 @@ import { Lightbox as YetLightbox } from "yet-another-react-lightbox";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "yet-another-react-lightbox/plugins/captions.css";
 import "yet-another-react-lightbox/styles.css";
-import { Infos, Slide, Work } from "~/lib/type";
+import { Infos, Slide, Work } from "~/utils/type";
 import { getSizeText } from "~/utils/commonUtils";
 import { rootRouteId, useRouteContext } from "@tanstack/react-router";
 import s from "./lightbox.module.css";

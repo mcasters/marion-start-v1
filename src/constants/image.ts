@@ -1,4 +1,4 @@
-import { Layout } from "~/lib/type";
+import { Layout } from "~/utils/type";
 
 export const DEVICE = {
   SMALL: 768,

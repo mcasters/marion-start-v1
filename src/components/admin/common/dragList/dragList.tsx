@@ -1,7 +1,7 @@
 import { Fragment, useMemo, useState } from "react";
 import s from "./dragList.module.css";
 import useOnClickOutside from "~/components/hooks/useOnClickOutside";
-import { DragListElement } from "~/lib/type";
+import { DragListElement } from "~/utils/type";
 import { sortDragList } from "~/utils/commonUtils";
 import { sortList } from "~/utils/themeUtils";
 

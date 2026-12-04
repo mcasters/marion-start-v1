@@ -3,7 +3,7 @@ import { db } from "~/db";
 import { meta } from "~/db/schema";
 import { eq } from "drizzle-orm";
 import { KEY_META } from "~/constants/admin";
-import { KeyMeta } from "~/lib/type";
+import { KeyMeta } from "~/utils/type";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
 
 export const getMetasFn = createServerFn().handler(

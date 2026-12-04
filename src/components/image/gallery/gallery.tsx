@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { GalleryData, Layout } from "~/lib/type";
+import { GalleryData, Layout } from "~/utils/type";
 import s from "./gallery.module.css";
 import Lightbox from "~/components/image/lightbox/lightbox";
 import { IMAGE_SIZES } from "~/constants/image";

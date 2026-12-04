@@ -1,4 +1,4 @@
-import { Theme } from "~/lib/type";
+import { Theme } from "~/utils/type";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import { activateThemeFn } from "~/server-functions/theme";

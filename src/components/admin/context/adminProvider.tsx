@@ -1,5 +1,5 @@
 import { createContext, ReactNode, useContext, useState } from "react";
-import { PresetColor, Theme } from "~/lib/type";
+import { PresetColor, Theme } from "~/utils/type";
 
 export interface AdminContextType {
   workTheme: Theme;

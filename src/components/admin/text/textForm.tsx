@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { KeyMeta } from "~/lib/type";
+import { KeyMeta } from "~/utils/type";
 import s from "../admin.module.css";
 import { LABEL } from "~/db/schema";
 import { updateMetaFn } from "~/server-functions/meta";

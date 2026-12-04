@@ -1,5 +1,5 @@
 import s from "./chatMessage.module.css";
-import { Message } from "~/lib/type";
+import { Message } from "~/utils/type";
 import MoreIcon from "~/components/icons/moreIcon";
 import useOnClickOutside from "~/components/hooks/useOnClickOutside";
 import { deleteMessageFn } from "~/server-functions/message";

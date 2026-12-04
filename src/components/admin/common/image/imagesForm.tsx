@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Image } from "~/lib/type";
+import { Image } from "~/utils/type";
 import ImageInput from "~/components/admin/common/image/imageInput";
 import { LABEL } from "~/db/schema";
 import { updateImageContentFn } from "~/server-functions/content";

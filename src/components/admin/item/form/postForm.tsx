@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Image, Post } from "~/lib/type";
+import { Image, Post } from "~/utils/type";
 import ImageInput from "~/components/admin/common/image/imageInput";
 import { TYPE } from "~/db/schema";
 import { useRouter } from "@tanstack/react-router";

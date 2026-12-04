@@ -1,7 +1,7 @@
 import s from "~/components/admin/theme/adminTheme.module.css";
 import { useState } from "react";
 import { HexColorInput, HexColorPicker } from "react-colorful";
-import { PresetColor } from "~/lib/type";
+import { PresetColor } from "~/utils/type";
 
 interface Props {
   presetColor: PresetColor;

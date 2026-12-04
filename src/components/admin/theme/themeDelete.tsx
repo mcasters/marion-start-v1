@@ -1,5 +1,5 @@
 import { THEME } from "~/constants/admin";
-import { Theme } from "~/lib/type";
+import { Theme } from "~/utils/type";
 import { deleteThemeFn } from "~/server-functions/theme";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import { useAlert } from "~/components/admin/context/alertProvider";

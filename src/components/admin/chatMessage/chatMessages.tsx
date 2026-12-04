@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import s from "./chatMessage.module.css";
-import { Message } from "~/lib/type";
+import { Message } from "~/utils/type";
 import ChatMessage from "~/components/admin/chatMessage/chatMessage";
 import { getEmptyMessage } from "~/utils/commonUtils";
 import useMenuManagement from "~/components/hooks/useMenuManagement";

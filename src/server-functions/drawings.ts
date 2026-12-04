@@ -1,6 +1,6 @@
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { DrawingCategory, Image, Work } from "~/lib/type";
+import { DrawingCategory, Image, Work } from "~/utils/type";
 import { drawing, drawingCategory, TYPE } from "~/db/schema";
 import { db } from "~/db";
 import { getNoCategory } from "~/utils/commonUtils";

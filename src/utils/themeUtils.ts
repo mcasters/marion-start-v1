@@ -4,7 +4,7 @@ import {
   PresetColor,
   StructTheme,
   Theme,
-} from "~/lib/type";
+} from "~/utils/type";
 
 import { BASE_PRESET_COLOR, BASE_THEME } from "~/constants/specific";
 
