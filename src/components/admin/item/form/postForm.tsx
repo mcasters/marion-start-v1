@@ -32,39 +32,47 @@ export default function PostForm({ post, onClose }: Props) {
     <form action={action}>
       <input name="type" type="hidden" value={TYPE.POST} />
       <input name="id" type="hidden" value={post.id} />
-      <input
-        onChange={(e) => setWorkPost({ ...workPost, title: e.target.value })}
-        name="title"
-        type="text"
-        value={workPost.title}
-        placeholder="Titre"
-        required
-      />
+      <label>
+        Titre *
+        <input
+          onChange={(e) => setWorkPost({ ...workPost, title: e.target.value })}
+          name="title"
+          type="text"
+          value={workPost.title}
+          placeholder="Titre"
+          required
+        />
+      </label>
+      <label>
+        Date *
+        <input
+          name="date"
+          type="number"
+          min={1980}
+          max={2100}
+          value={new Date(workPost.date).getFullYear().toString()}
+          onChange={(e) => {
+            const parsedDate = new Date(e.target.value);
+            const isValid = !isNaN(parsedDate.getTime());
+            setWorkPost({
+              ...workPost,
+              date: isValid ? parsedDate : new Date(),
+            });
+          }}
+          required
+        />
+      </label>
+      <label>
+        Texte
+        <textarea
+          onChange={(e) => setWorkPost({ ...workPost, text: e.target.value })}
+          name="text"
+          rows={7}
+          value={workPost.text}
+          placeholder="(Facultatif)"
+        />
+      </label>
       <br />
-      <input
-        name="date"
-        type="number"
-        min={1980}
-        max={2100}
-        value={new Date(workPost.date).getFullYear().toString()}
-        onChange={(e) => {
-          const parsedDate = new Date(e.target.value);
-          const isValid = !isNaN(parsedDate.getTime());
-          setWorkPost({
-            ...workPost,
-            date: isValid ? parsedDate : new Date(),
-          });
-        }}
-        required
-      />
-      <br />
-      <textarea
-        onChange={(e) => setWorkPost({ ...workPost, text: e.target.value })}
-        name="text"
-        rows={7}
-        value={workPost.text}
-        placeholder="Texte (facultatif)"
-      />
       <ImageInput
         key="main"
         filesPath={workPost.images
@@ -80,6 +88,7 @@ export default function PostForm({ post, onClose }: Props) {
           setWorkPost({ ...workPost, images });
         }}
       />
+      <br />
       <ImageInput
         key="album"
         filesPath={workPost.images

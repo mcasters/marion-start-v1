@@ -61,7 +61,12 @@ export default function WorkManagement({ works, categories, type }: Props) {
       >
         Ajouter
       </button>
-      <dialog ref={dialogRef} className={s.dialog} style={{ width: 850 }}>
+      <dialog
+        ref={dialogRef}
+        onClose={() => setEditingWork(null)}
+        className={s.dialog}
+        style={{ width: 850 }}
+      >
         {editingWork && (
           <>
             <h2

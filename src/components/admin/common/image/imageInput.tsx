@@ -86,20 +86,16 @@ export default function ImageInput({
         />
       ))}
       {title && <p className="label">{title}</p>}
-      <div className={s.previewExistantImages}>
-        {filesPath.length === 0 && newFiles.length === 0 && (
-          <p className={s.emptyInfo}>Aucune image</p>
-        )}
-        {filesPath.map((filepath, i) => {
-          const filename = filepath.substring(filepath.lastIndexOf("/") + 1);
-          return (
-            <div key={i} className={s.imageWrapper}>
-              <Thumbnail src={filepath} />
-              <DeleteButton onDelete={() => handleDelete(filename)} />
-            </div>
-          );
-        })}
-      </div>
+      {filesPath.length === 0 && newFiles.length === 0 && <p>Aucune image</p>}
+      {filesPath.map((filepath, i) => {
+        const filename = filepath.substring(filepath.lastIndexOf("/") + 1);
+        return (
+          <div key={i} className={s.imageWrapper}>
+            <Thumbnail src={filepath} />
+            <DeleteButton onDelete={() => handleDelete(filename)} />
+          </div>
+        );
+      })}
       <div
         className={`${s.dropZone} ${newFiles.length ? s.highLighted : undefined}`}
         onClick={() => {

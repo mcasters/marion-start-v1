@@ -47,6 +47,7 @@
 .smallImageLabel {
   font-family: unset;
   letter-spacing: unset;
+  font-weight: unset;
   margin: unset;
   font-size: var(--font-size-min);
   text-align: left;
@@ -56,16 +57,6 @@
   height: unset;
   line-height: unset;
   margin-top: unset;
-}
-
-.previewExistantImages {
-  text-align: center;
-  padding-top: 0.5em;
-}
-
-.emptyInfo {
-  font-family: var(--font-family-serif-caps), serif;
-  font-weight: bold;
 }
 
 .imageWrapper {

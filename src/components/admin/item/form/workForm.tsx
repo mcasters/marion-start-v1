@@ -45,127 +45,112 @@ export default function WorkForm({ work, onClose, categories, fn }: Props) {
         />
       )}
       <div className={s.columnWrapper}>
-        <div>
+        <label>
+          Titre *
+          <input
+            name="title"
+            type="text"
+            value={workItem.title}
+            onChange={(e) =>
+              setWorkItem({ ...workItem, title: e.target.value })
+            }
+            required
+          />
+        </label>
+        <label>
+          Catégorie
+          <select
+            name="categoryId"
+            value={workItem.categoryId ?? 0}
+            onChange={(e) =>
+              setWorkItem({ ...workItem, categoryId: Number(e.target.value) })
+            }
+          >
+            <option value={0}>-- Aucune catégorie --</option>
+            {categories &&
+              categories.map((cat) => {
+                if (cat.value !== "Sans catégorie")
+                  return (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.value}
+                    </option>
+                  );
+              })}
+          </select>
+        </label>
+        <label>
+          Date *
+          <input
+            name="date"
+            type="date"
+            value={workItem.date.toISOString().substring(0, 10)}
+            onChange={(e) => {
+              const parsedDate = new Date(e.target.value);
+              const isValid = !isNaN(parsedDate.getTime());
+              setWorkItem({
+                ...workItem,
+                date: isValid ? parsedDate : new Date(),
+              });
+            }}
+            required
+          />
+        </label>
+        <label>
+          Technique *
+          <input
+            name="technique"
+            type="text"
+            value={workItem.technique}
+            onChange={(e) =>
+              setWorkItem({ ...workItem, technique: e.target.value })
+            }
+            required
+          />
+        </label>
+        <div className={s.flexPart}>
           <label>
-            Titre *
+            Hauteur*
             <input
-              name="title"
-              type="text"
-              value={workItem.title}
+              name="height"
+              type="number"
+              placeholder="cm"
+              value={workItem.height === 0 ? "" : workItem.height.toString()}
               onChange={(e) =>
-                setWorkItem({ ...workItem, title: e.target.value })
+                setWorkItem({ ...workItem, height: Number(e.target.value) })
               }
               required
             />
           </label>
           <label>
-            Date *
+            Largeur*
             <input
-              name="date"
-              type="date"
-              value={workItem.date.toISOString().substring(0, 10)}
-              onChange={(e) => {
-                const parsedDate = new Date(e.target.value);
-                const isValid = !isNaN(parsedDate.getTime());
-                setWorkItem({
-                  ...workItem,
-                  date: isValid ? parsedDate : new Date(),
-                });
-              }}
+              name="width"
+              type="number"
+              placeholder="cm"
+              value={workItem.width === 0 ? "" : workItem.width.toString()}
+              onChange={(e) =>
+                setWorkItem({ ...workItem, width: Number(e.target.value) })
+              }
               required
             />
           </label>
-          <div className={s.flexPart}>
+          {isSculpture && (
             <label>
-              Hauteur *
+              Profond.*
               <input
-                name="height"
+                name="length"
                 type="number"
                 placeholder="cm"
-                value={workItem.height === 0 ? "" : workItem.height.toString()}
+                value={workItem.length === 0 ? "" : workItem.length.toString()}
                 onChange={(e) =>
-                  setWorkItem({ ...workItem, height: Number(e.target.value) })
+                  setWorkItem({ ...workItem, length: Number(e.target.value) })
                 }
                 required
               />
             </label>
-            <label>
-              Largeur *
-              <input
-                name="width"
-                type="number"
-                placeholder="cm"
-                value={workItem.width === 0 ? "" : workItem.width.toString()}
-                onChange={(e) =>
-                  setWorkItem({ ...workItem, width: Number(e.target.value) })
-                }
-                required
-              />
-            </label>
-            {isSculpture && (
-              <label>
-                Profondeur *
-                <input
-                  name="length"
-                  type="number"
-                  placeholder="cm"
-                  value={
-                    workItem.length === 0 ? "" : workItem.length.toString()
-                  }
-                  onChange={(e) =>
-                    setWorkItem({ ...workItem, length: Number(e.target.value) })
-                  }
-                  required
-                />
-              </label>
-            )}
-          </div>
-          <label>
-            Description
-            <textarea
-              name="description"
-              value={workItem.description}
-              onChange={(e) =>
-                setWorkItem({ ...workItem, description: e.target.value })
-              }
-              rows={3}
-            />
-          </label>
+          )}
         </div>
-        <div>
-          <label>
-            Catégorie
-            <select
-              name="categoryId"
-              value={workItem.categoryId ?? 0}
-              onChange={(e) =>
-                setWorkItem({ ...workItem, categoryId: Number(e.target.value) })
-              }
-            >
-              <option value={0}>-- Aucune catégorie --</option>
-              {categories &&
-                categories.map((cat) => {
-                  if (cat.value !== "Sans catégorie")
-                    return (
-                      <option key={cat.id} value={cat.id}>
-                        {cat.value}
-                      </option>
-                    );
-                })}
-            </select>
-          </label>
-          <label>
-            Technique *
-            <input
-              name="technique"
-              type="text"
-              value={workItem.technique}
-              onChange={(e) =>
-                setWorkItem({ ...workItem, technique: e.target.value })
-              }
-              required
-            />
-          </label>
+        <div className={s.doubleHeight}>
           <div className={`${s.flexPart} ${s.withMarginTop}`}>
             <input
               id="isToSell"
@@ -255,7 +240,20 @@ export default function WorkForm({ work, onClose, categories, fn }: Props) {
             )}
           </div>
         </div>
+        <label>
+          Description
+          <textarea
+            name="description"
+            value={workItem.description}
+            onChange={(e) =>
+              setWorkItem({ ...workItem, description: e.target.value })
+            }
+            rows={3}
+            placeholder="(Facultative)"
+          />
+        </label>
       </div>
+      <br />
       <ImageInput
         filesPath={workItem.images.map(
           (image) => `/images/${work.type}/sm/${image.filename}`,

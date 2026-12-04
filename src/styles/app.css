@@ -122,6 +122,7 @@ body {
   box-shadow: none;
   display: inline-grid;
   place-items: center;
+  padding: 8px;
 }
 
 .buttonLink {
@@ -211,7 +212,8 @@ label, .label {
   text-align: left;
   -webkit-font-smoothing: antialiased;
   font-family: var(--font-family-serif-caps), serif;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: bold;
   letter-spacing: 3px;
   margin: 10px 0 0;
 }

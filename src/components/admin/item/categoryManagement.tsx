@@ -48,12 +48,17 @@ export default function CategoryManagement({ categories, type }: Props) {
       >
         Ajouter
       </button>
-      <dialog ref={dialogRef} className={s.dialog} style={{ width: 850 }}>
+      <dialog
+        ref={dialogRef}
+        onClose={() => setEditingCategory(null)}
+        className={s.dialog}
+        style={{ width: 850 }}
+      >
         {editingCategory && (
           <>
             <h2
               style={{ fontSize: "var(--font-size-title2)" }}
-            >{`${editingCategory.id === 0 ? "Ajout" : "Modification"}`}</h2>
+            >{`Catégorie : ${editingCategory.id === 0 ? "ajout" : "modification"}`}</h2>
             <CategoryForm
               key={editingCategory.id}
               adminCategory={editingCategory}

@@ -44,7 +44,12 @@ export default function PostManagement({ posts }: Props) {
       >
         Ajouter
       </button>
-      <dialog ref={dialogRef} className={s.dialog} style={{ width: 850 }}>
+      <dialog
+        ref={dialogRef}
+        onClose={() => setEditingPost(null)}
+        className={s.dialog}
+        style={{ width: 850 }}
+      >
         {editingPost && (
           <>
             <h2
