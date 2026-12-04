@@ -90,7 +90,7 @@ export const getEmptyPost = (): Post => {
   };
 };
 
-export const getEmptyAdminCategory = (
+export const getEmptyCategory = (
   workType: TYPE.PAINTING | TYPE.DRAWING | TYPE.SCULPTURE,
 ): AdminCategory => {
   return {

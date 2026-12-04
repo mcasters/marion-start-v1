@@ -31,6 +31,7 @@ html:has(dialog[open]) {
   background-color: var(--link-color-xdark);
   height: 100%;
   overflow-y: scroll;
+  z-index: 10;
 }
 
 .nav ul {

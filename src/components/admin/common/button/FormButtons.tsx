@@ -5,7 +5,7 @@ interface Props {
   disabled?: boolean;
 }
 
-export default function FormButtons({ onCancel, disabled }: Props) {
+export default function FormButtons({ onCancel, disabled = false }: Props) {
   const { pending } = useFormStatus();
 
   return (
@@ -22,20 +22,18 @@ export default function FormButtons({ onCancel, disabled }: Props) {
       <button
         className="adminButton"
         type="submit"
-        disabled={disabled}
+        disabled={pending || disabled}
         style={{
-          outline: !disabled ? "2px solid var(--color-main)" : undefined,
+          outline:
+            pending || disabled ? undefined : "2px solid var(--color-main)",
         }}
       >
-        Enregistrer
+        {pending ? "Envoi..." : "Enregistrer"}
       </button>
       <button
-        onClick={(e) => {
-          e.preventDefault();
-          onCancel();
-        }}
+        onClick={() => onCancel()}
         className="adminButton"
-        disabled={disabled}
+        disabled={pending || disabled}
       >
         Annuler
       </button>

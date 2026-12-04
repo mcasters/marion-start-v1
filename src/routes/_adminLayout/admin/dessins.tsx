@@ -4,6 +4,7 @@ import s from "~/components/admin/admin.module.css";
 import WorkLayoutForm from "~/components/admin/item/form/workLayoutForm";
 import WorkManagement from "~/components/admin/item/workManagement";
 import { getAdminDrawingCategoriesFn } from "~/server-functions/drawings";
+import CategoryManagement from "~/components/admin/item/categoryManagement";
 
 export const Route = createFileRoute("/_adminLayout/admin/dessins")({
   loader: async () => await getAdminDrawingCategoriesFn(),
@@ -26,6 +27,8 @@ function RouteComponent() {
         <span style={{ whiteSpace: "nowrap" }}>( total : {works.length} )</span>
       </h2>
       <WorkManagement works={works} categories={categories} type={type} />
+      <div className="separate" />
+      <CategoryManagement categories={categories} type={type} />
     </div>
   );
 }

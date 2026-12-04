@@ -1,22 +1,28 @@
-import s from "~/components/admin/admin.module.css";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Post } from "~/lib/type";
-import AddButton from "~/components/admin/common/button/addButton";
 import { getEmptyPost, getThumbnailSrc } from "~/utils/commonUtils";
 import SelectableList from "~/components/admin/common/selectableList/selectableList";
 import SelectableRow from "~/components/admin/common/selectableList/selectableRow";
 import PostForm from "~/components/admin/item/form/postForm";
 import { TYPE } from "~/db/schema";
 import { getDeleteItemFn } from "~/server-functions";
+import s from "~/components/admin/common/dialog.module.css";
 
 interface Props {
   posts: Post[];
 }
 export default function PostManagement({ posts }: Props) {
+  const [editingPost, setEditingPost] = useState<Post | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const deleteFn = getDeleteItemFn(TYPE.POST);
+
+  useEffect(() => {
+    if (editingPost) dialogRef.current?.showModal();
+    else dialogRef.current?.close();
+  }, [editingPost]);
+
   return (
     <>
-      <h2 className={s.title2}>Liste des posts</h2>
       <SelectableList
         key={"posts"}
         items={posts}
@@ -30,16 +36,28 @@ export default function PostManagement({ posts }: Props) {
             />
           );
         }}
-        renderUpdateForm={(post, handleClose) => (
-          <PostForm post={post} onClose={handleClose} />
-        )}
+        onDoubleClick={(post) => setEditingPost(post)}
       />
-      <AddButton
-        renderForm={(toggle) => (
-          <PostForm post={getEmptyPost()} onClose={toggle} />
+      <button
+        onClick={() => setEditingPost(getEmptyPost())}
+        className="adminButton"
+      >
+        Ajouter
+      </button>
+      <dialog ref={dialogRef} className={s.dialog} style={{ width: 850 }}>
+        {editingPost && (
+          <>
+            <h2
+              style={{ fontSize: "var(--font-size-title2)" }}
+            >{`${editingPost.id === 0 ? "Ajout" : "Modification"}`}</h2>
+            <PostForm
+              key={editingPost.id}
+              post={editingPost}
+              onClose={() => setEditingPost(null)}
+            />
+          </>
         )}
-        modalWidth={900}
-      />
+      </dialog>
     </>
   );
 }

@@ -23,9 +23,11 @@ export default function CategoryForm({ adminCategory, onClose }: Props) {
 
   const action = async (formData: FormData) => {
     const { message, isError } = await fn({ data: formData });
-    if (!isError) onClose();
     alert(message, isError);
-    await router.invalidate();
+    if (!isError) {
+      onClose();
+      await router.invalidate();
+    }
   };
 
   return (

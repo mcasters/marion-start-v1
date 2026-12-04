@@ -1,24 +1,17 @@
-import s from "~/components/admin/admin.module.css";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AdminCategory, Work } from "~/lib/type";
-import AddButton from "~/components/admin/common/button/addButton";
-import {
-  getEmptyAdminCategory,
-  getEmptyWork,
-  getThumbnailSrc,
-} from "~/utils/commonUtils";
+import { getEmptyWork, getThumbnailSrc } from "~/utils/commonUtils";
 import SelectableList from "~/components/admin/common/selectableList/selectableList";
 import SelectableRow from "~/components/admin/common/selectableList/selectableRow";
-import CategoryForm from "~/components/admin/item/form/categoryForm";
 import FilterComponent from "~/components/admin/common/selectableList/filterComponent";
 import WorkForm from "~/components/admin/item/form/workForm";
 import { TYPE } from "~/db/schema";
 import {
   getCreateItemFn,
-  getDeleteCategoryFn,
   getDeleteItemFn,
   getUpdateItemFn,
 } from "~/server-functions";
+import s from "~/components/admin/common/dialog.module.css";
 
 interface Props {
   works: Work[];
@@ -26,6 +19,14 @@ interface Props {
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING;
 }
 export default function WorkManagement({ works, categories, type }: Props) {
+  const [editingWork, setEditingWork] = useState<Work | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (editingWork) dialogRef.current?.showModal();
+    else dialogRef.current?.close();
+  }, [editingWork]);
+
   return (
     <>
       <SelectableList
@@ -44,6 +45,7 @@ export default function WorkManagement({ works, categories, type }: Props) {
             deleteFn={() => getDeleteItemFn(type)({ data: { id: work.id } })}
           />
         )}
+        onDoubleClick={(work) => setEditingWork(work)}
         renderFilter={(getFilteredItems) => (
           <FilterComponent
             works={works}
@@ -52,56 +54,33 @@ export default function WorkManagement({ works, categories, type }: Props) {
             type={type}
           />
         )}
-        renderUpdateForm={(work, handleClose) => (
-          <WorkForm
-            work={work}
-            categories={categories}
-            onClose={handleClose}
-            fn={getUpdateItemFn(type)}
-          />
-        )}
       />
-      <AddButton
-        renderForm={(toggle) => (
-          <WorkForm
-            work={getEmptyWork(type)}
-            categories={categories}
-            onClose={toggle}
-            fn={getCreateItemFn(type)}
-          />
+      <button
+        onClick={() => setEditingWork(getEmptyWork(type))}
+        className="adminButton"
+      >
+        Ajouter
+      </button>
+      <dialog ref={dialogRef} className={s.dialog} style={{ width: 850 }}>
+        {editingWork && (
+          <>
+            <h2
+              style={{ fontSize: "var(--font-size-title2)" }}
+            >{`${editingWork.id === 0 ? "Ajout" : "Modification"}`}</h2>
+            <WorkForm
+              key={editingWork.id}
+              work={editingWork}
+              categories={categories}
+              onClose={() => setEditingWork(null)}
+              fn={
+                editingWork.id === 0
+                  ? getCreateItemFn(type)
+                  : getUpdateItemFn(type)
+              }
+            />
+          </>
         )}
-        modalWidth={900}
-      />
-      <div className="separate" />
-      <h2 className={s.title2}>Gestion des catégories</h2>
-      <SelectableList
-        key="categories"
-        items={categories}
-        renderRow={(category) => (
-          <SelectableRow
-            part1={category.value}
-            part2={`${category.count} ${category.workType}(s)`}
-            imageSrc={getThumbnailSrc(category)}
-            deleteFn={
-              category.id === 0 || category.count > 0
-                ? undefined
-                : () => getDeleteCategoryFn(type)({ data: { id: category.id } })
-            }
-          />
-        )}
-        renderUpdateForm={(category, handleClose) => (
-          <CategoryForm adminCategory={category} onClose={handleClose} />
-        )}
-      />
-      <AddButton
-        renderForm={(toggle) => (
-          <CategoryForm
-            adminCategory={getEmptyAdminCategory(type)}
-            onClose={toggle}
-          />
-        )}
-        modalWidth={700}
-      />
+      </dialog>
     </>
   );
 }

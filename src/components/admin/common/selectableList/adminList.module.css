@@ -26,8 +26,7 @@
     font-weight: bold;
   }
 
-  .part1,
-  .part2 {
+  .part1 {
     flex: 2;
   }
 
@@ -35,10 +34,13 @@
     display: none;
   }
 
-  .part3,
+  .part2,
+  .part3 {
+    flex: 1;
+  }
   .itemImage,
   .itemIcon {
-    flex: 1;
+    flex: 0.5;
   }
 
   @media (min-width: 768px) {

@@ -4,24 +4,23 @@ import s from "~/components/admin/common/selectableList/adminList.module.css";
 import useOnClickOutside from "~/components/hooks/useOnClickOutside";
 import useListSelection from "~/components/hooks/useListSelection";
 import useKeyboard from "~/components/hooks/useKeyboard";
-import Modal from "~/components/admin/common/modal";
 import { MESSAGE } from "~/constants/admin";
 import { TYPE } from "~/db/schema";
 
 interface SelectableListProps<T extends Admin> {
   items: T[];
   renderRow: (item: T, index: number) => React.ReactNode;
+  onDoubleClick: (item: T) => void;
   renderFilter?: (
     getFilteredItems: (filteredItems: T[]) => void,
   ) => React.ReactNode;
-  renderUpdateForm: (item: T, handleClose: () => void) => React.ReactNode;
 }
 
 export default function SelectableList<T extends Admin>({
   items,
   renderRow,
   renderFilter,
-  renderUpdateForm,
+  onDoubleClick,
 }: SelectableListProps<T>): ReactElement {
   const { ref, isOutside } = useOnClickOutside();
   const { selectedIndex, decrease, increase, setSelectedIndex } =
@@ -29,7 +28,6 @@ export default function SelectableList<T extends Admin>({
   useKeyboard("ArrowUp", decrease, !isOutside);
   useKeyboard("ArrowDown", increase, !isOutside);
   const isCategory = items[0]?.type === TYPE.CATEGORY;
-  const [editedItem, setEditedItem] = useState<T | null>(null);
   const [filteredItems, setFilteredItems] = useState<T[]>(items);
   const itemsToRender = renderFilter ? filteredItems : items;
 
@@ -53,7 +51,7 @@ export default function SelectableList<T extends Admin>({
                 }}
                 onClick={() => setSelectedIndex(i)}
                 onDoubleClick={() =>
-                  isModifiable ? setEditedItem(item) : undefined
+                  isModifiable ? onDoubleClick(item) : undefined
                 }
                 title={
                   isModifiable
@@ -69,13 +67,6 @@ export default function SelectableList<T extends Admin>({
         </ul>
       </div>
       {isCategory && <h5>{MESSAGE.category}</h5>}
-      <Modal
-        isOpen={!!editedItem}
-        title="Modification"
-        width={isCategory ? 700 : 900}
-      >
-        {editedItem && renderUpdateForm(editedItem, () => setEditedItem(null))}
-      </Modal>
     </div>
   );
 }

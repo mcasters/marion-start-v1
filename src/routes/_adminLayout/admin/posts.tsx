@@ -15,6 +15,7 @@ function RouteComponent() {
   return (
     <div className={s.container}>
       <h1 className={s.title1}>Les posts</h1>
+      <h2 className={s.title2}>Liste des posts</h2>
       <PostManagement posts={posts} />
     </div>
   );

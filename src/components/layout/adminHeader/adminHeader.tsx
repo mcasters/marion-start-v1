@@ -40,7 +40,7 @@ export default function AdminHeader({ email }: Props) {
             dialogRef.current?.close();
           }
         }}
-        className={`${s.mobileDialog}`}
+        className={s.mobileDialog}
       >
         <nav className={s.nav}>
           <div className={s.title}>Administration</div>
