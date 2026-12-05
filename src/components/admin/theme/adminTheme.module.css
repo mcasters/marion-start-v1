@@ -101,8 +101,8 @@
 
 .swatch {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 1px;
   border: 1px solid #aaa;
   margin: 4px;
@@ -127,6 +127,10 @@
 ColorPicker
  */
 
+.dialog {
+  width: 500px;
+}
+
 .colorPicker {
   text-align: center;
   max-height: 90vh;
@@ -143,7 +147,7 @@ ColorPicker
 
 .pickerPresetColor {
   display: flex;
-  padding: 2px 2px 20px;
+  padding-bottom: 10px;
   flex-wrap: wrap;
 }
 

@@ -1,27 +1,26 @@
 import { Theme } from "~/utils/type";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import { useAlert } from "~/components/admin/context/alertProvider";
-import { activateThemeFn } from "~/server-functions/theme";
+import { activateThemeFn, deleteThemeFn } from "~/server-functions/theme";
 import { useRouter } from "@tanstack/react-router";
+import { THEME } from "~/constants/admin";
 
-export default function ThemeSelect() {
-  const { setThemes, workTheme, setWorkTheme, themes } = useAdminContext();
+export default function SelectTheme() {
+  const { workTheme, setWorkTheme, themes } = useAdminContext();
   const alert = useAlert();
   const router = useRouter();
 
   const handleActivate = async () => {
     const res = await activateThemeFn({ data: { id: workTheme.id } });
-    setWorkTheme({ ...workTheme, isActive: true } as Theme);
-    setThemes(
-      themes.map((t) => {
-        return t.id !== workTheme.id && t.isActive
-          ? ({ ...t, isActive: false } as Theme)
-          : t.id === workTheme.id
-            ? ({ ...t, isActive: true } as Theme)
-            : t;
-      }),
-    );
     alert(res.message, res.isError);
+    await router.invalidate();
+  };
+
+  const handleDelete = async () => {
+    const { message, isError } = await deleteThemeFn({
+      data: { id: workTheme.id },
+    });
+    alert(message, isError);
     await router.invalidate();
   };
 
@@ -31,10 +30,10 @@ export default function ThemeSelect() {
         name="name"
         value={workTheme.id}
         onChange={(e) => {
-          const selectedWorkTheme = themes.find(
+          const selectedTheme = themes.find(
             (t) => t.id === Number(e.target.value),
           ) as Theme;
-          setWorkTheme(selectedWorkTheme);
+          setWorkTheme(selectedTheme);
         }}
         autoComplete="true"
         className="inputContainer"
@@ -47,6 +46,13 @@ export default function ThemeSelect() {
       </select>
       <button onClick={handleActivate} className="adminButton">
         Activer
+      </button>
+      <button
+        disabled={workTheme.name === THEME.BASE_THEME_NAME}
+        onClick={handleDelete}
+        className="adminButton"
+      >
+        Supprimer
       </button>
     </>
   );
