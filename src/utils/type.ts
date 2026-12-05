@@ -184,6 +184,10 @@ export type StructTheme = {
   other: ThemePage;
 };
 
+export type NestedStringObject = {
+  [key: string]: string | NestedStringObject;
+};
+
 export type DragListElement = {
   id: number;
   element: JSX.Element;

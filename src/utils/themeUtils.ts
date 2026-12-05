@@ -122,3 +122,15 @@ export const sortList = (
   list.forEach((item, index) => map.set(item.id, index));
   return { map, newIndex };
 };
+
+export const isModified = (initial: Theme, current: Theme): boolean => {
+  if (initial === current) return false;
+  let res = false;
+  for (const key in initial) {
+    if (initial[key as keyof Theme] !== current[key as keyof Theme]) {
+      res = true;
+      break;
+    }
+  }
+  return res;
+};

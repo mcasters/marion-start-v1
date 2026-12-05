@@ -9,7 +9,7 @@ interface Props {
   color: string; // Hex or presetColor name
   onColorChange: (color: string) => void;
   onCreatePresetColor: (nameColor: string, hexColor: string) => void;
-  onClose: () => void;
+  onValidate: () => void;
   onCancel: () => void;
 }
 
@@ -17,14 +17,13 @@ export default function ColorPicker({
   color,
   onColorChange,
   onCreatePresetColor,
-  onClose,
+  onValidate,
   onCancel,
 }: Props) {
   const { workTheme, presetColors } = useAdminContext();
   const isPresetColor = !color.startsWith("#");
   const hexColor = colorNameToHex(color, presetColors);
   const [name, setName] = useState<string>("");
-  const [colorChanged, setColorChanged] = useState<boolean>(false);
 
   useEffect(() => {
     setName(isPresetColor ? color : "");
@@ -32,12 +31,10 @@ export default function ColorPicker({
 
   const handleNewColor = (color: string) => {
     setName("");
-    setColorChanged(true);
     onColorChange(color);
   };
 
   const handleSelectPresetColor = (name: string) => {
-    setColorChanged(false);
     onColorChange(name);
   };
 
@@ -65,9 +62,7 @@ export default function ColorPicker({
       <button
         onClick={() => onCreatePresetColor(name, hexColor)}
         className={`${s.halfWidth} adminButton`}
-        disabled={
-          name === "" || name === color || (!colorChanged && isPresetColor)
-        }
+        disabled={name === "" || name === color}
       >
         Mémoriser la couleur
       </button>
@@ -88,13 +83,13 @@ export default function ColorPicker({
         ))}
       </div>
       <button
-        onClick={onClose}
-        className={`${s.halfWidth} adminButton`}
+        onClick={onValidate}
+        className={`adminButton`}
         style={{ marginRight: "1.5em" }}
       >
         OK
       </button>
-      <button onClick={onCancel} className={`${s.halfWidth} adminButton`}>
+      <button onClick={onCancel} className={`adminButton`}>
         Annuler
       </button>
     </div>

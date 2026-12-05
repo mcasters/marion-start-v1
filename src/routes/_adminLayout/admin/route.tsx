@@ -30,11 +30,12 @@ export const Route = createFileRoute("/_adminLayout/admin")({
 
 function RouteComponent() {
   const { themes, activeTheme, presetColors } = Route.useLoaderData();
+
   return (
     <AdminProvider
-      defaultThemes={themes}
       defaultWorkTheme={activeTheme}
-      defaultPresetColors={presetColors}
+      themes={themes}
+      presetColors={presetColors}
     >
       <AlertProvider>
         <Outlet />
