@@ -1,28 +1,19 @@
-.alertOverlay {
-  position: fixed;
-  z-index: 10;
-  width: 100vw;
-  height: 100vh;
-  top: 0;
-  left: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  margin-top: 70px;
+.dialog {
+  margin: 50px auto;
+  border: none;
+  border-radius: 3px;
+  overflow-y: scroll;
 }
 
 .alertBox {
   display: grid;
   grid-template-columns: 35px auto;
   align-items: center;
-  max-width: 40vw;
-  max-height: 90vh;
+  max-width: 80vw;
+  max-height: 30vh;
   padding: 15px;
   text-align: left;
   box-shadow: 0 0 7px rgba(0, 0, 0, 0.5);
-  border-radius: 5px;
-  overflow: scroll;
-  user-select: none;
 }
 
 /* desktop */

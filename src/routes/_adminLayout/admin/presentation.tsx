@@ -23,7 +23,7 @@ function RouteComponent() {
         images={image ? [image] : []}
         isMultiple={false}
         acceptSmallImage={true}
-        title="Image de présentation (facultatif)"
+        title="Image de présentation (facultative)"
       />
       <div className="separate" />
       <TextForm
