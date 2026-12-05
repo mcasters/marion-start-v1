@@ -6,7 +6,6 @@ import SelectableRow from "~/components/admin/common/selectableList/selectableRo
 import CategoryForm from "~/components/admin/item/form/categoryForm";
 import { TYPE } from "~/db/schema";
 import { getDeleteCategoryFn } from "~/server-functions";
-import s from "~/components/admin/common/dialog.module.css";
 
 interface Props {
   categories: AdminCategory[];
@@ -51,7 +50,7 @@ export default function CategoryManagement({ categories, type }: Props) {
       <dialog
         ref={dialogRef}
         onClose={() => setEditingCategory(null)}
-        className={s.dialog}
+        className={"dialog"}
         style={{ width: 850 }}
       >
         {editingCategory && (

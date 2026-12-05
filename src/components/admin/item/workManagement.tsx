@@ -11,7 +11,6 @@ import {
   getDeleteItemFn,
   getUpdateItemFn,
 } from "~/server-functions";
-import s from "~/components/admin/common/dialog.module.css";
 
 interface Props {
   works: Work[];
@@ -64,7 +63,7 @@ export default function WorkManagement({ works, categories, type }: Props) {
       <dialog
         ref={dialogRef}
         onClose={() => setEditingWork(null)}
-        className={s.dialog}
+        className={"dialog"}
         style={{ width: 850 }}
       >
         {editingWork && (

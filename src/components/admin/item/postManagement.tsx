@@ -6,7 +6,6 @@ import SelectableRow from "~/components/admin/common/selectableList/selectableRo
 import PostForm from "~/components/admin/item/form/postForm";
 import { TYPE } from "~/db/schema";
 import { getDeleteItemFn } from "~/server-functions";
-import s from "~/components/admin/common/dialog.module.css";
 
 interface Props {
   posts: Post[];
@@ -47,7 +46,7 @@ export default function PostManagement({ posts }: Props) {
       <dialog
         ref={dialogRef}
         onClose={() => setEditingPost(null)}
-        className={s.dialog}
+        className={"dialog"}
         style={{ width: 850 }}
       >
         {editingPost && (
