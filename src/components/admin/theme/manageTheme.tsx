@@ -25,7 +25,7 @@ export default function ManageTheme() {
         },
       });
       alert(message, isError);
-      await router.invalidate({ sync: true });
+      await router.invalidate();
       if (theme) {
         setWorkTheme(theme);
         setThemeName("");
@@ -34,11 +34,9 @@ export default function ManageTheme() {
   };
 
   const handleUpdate = async () => {
-    const savedTheme = workTheme;
     const { message, isError } = await updateThemeFn({ data: workTheme });
     alert(message, isError);
-    await router.invalidate({ sync: true });
-    if (!isError) setWorkTheme(savedTheme);
+    await router.invalidate();
   };
 
   return (

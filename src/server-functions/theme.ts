@@ -3,7 +3,11 @@ import { OnlyString, PresetColor, Theme } from "~/utils/type";
 import { db } from "~/db";
 import { eq } from "drizzle-orm";
 import { THEME } from "~/constants/admin";
-import { getBasePresetColorData, getBaseThemeData } from "~/utils/themeUtils";
+import {
+  getBasePresetColorData,
+  getBaseThemeData,
+  getPresetColorRecord,
+} from "~/utils/themeUtils";
 import { presetColor, theme } from "~/db/schema";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
 
@@ -42,23 +46,37 @@ export const getActiveThemeFn = createServerFn().handler(
   },
 );
 
-export const getPresetColorsFn = createServerFn().handler(
-  async (): Promise<PresetColor[]> => {
-    const presetColors = await db.query.presetColor.findMany();
+const getPresetColors = async (): Promise<PresetColor[]> => {
+  const presetColors = await db.query.presetColor.findMany();
 
-    if (presetColors.length === 0) {
-      const newId = await db
-        .insert(presetColor)
-        .values({ ...getBasePresetColorData() })
-        .$returningId();
-      const defaultPresetColor = await db.query.presetColor.findFirst({
-        where: { id: newId[0].id },
-      });
-      presetColors.push(defaultPresetColor!);
-    }
-    return presetColors;
+  if (presetColors.length === 0) {
+    const newId = await db
+      .insert(presetColor)
+      .values({ ...getBasePresetColorData() })
+      .$returningId();
+    const defaultPresetColor = await db.query.presetColor.findFirst({
+      where: { id: newId[0].id },
+    });
+    presetColors.push(defaultPresetColor!);
+  }
+  return presetColors;
+};
+
+export const getPresetColorsRecordFn = createServerFn().handler(
+  async (): Promise<Record<string, string>> => {
+    return getPresetColorRecord(await getPresetColors());
   },
 );
+
+/*
+ADMIN
+ */
+
+export const getPresetColorsFn = createServerFn()
+  .middleware([authMiddleware])
+  .handler(async (): Promise<PresetColor[]> => {
+    return await getPresetColors();
+  });
 
 export const getThemes = createServerFn().handler(
   async (): Promise<Theme[]> => await db.query.theme.findMany(),
@@ -170,39 +188,50 @@ export const createPresetColorFn = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { name, color, displayOrder } = data;
     try {
-      const alreadyExist = (
-        await db.select().from(presetColor).where(eq(presetColor.name, name))
-      )[0];
+      const alreadyExist = await db.query.presetColor.findFirst({
+        where: { name },
+      });
+
       if (alreadyExist)
         return {
           message: "Nom de la couleur déjà utilisé",
           isError: true,
-          newPresetColor: null,
         };
 
-      const newId = await db
-        .insert(presetColor)
-        .values({
-          name,
-          color,
-          displayOrder,
-        })
-        .$returningId();
-
-      const newPresetColor = await db.query.presetColor.findFirst({
-        where: { id: newId[0].id },
+      await db.insert(presetColor).values({
+        name,
+        color,
+        displayOrder,
       });
+
+      const themes: Theme[] = await db.query.theme.findMany();
+
+      for await (const t of themes) {
+        const updatedTheme = t;
+        let isModified = false;
+        for await (const [key, value] of Object.entries(t)) {
+          if (value === color && key !== "name" && key !== "isActive") {
+            isModified = true;
+            updatedTheme[key as keyof OnlyString<Theme>] = name;
+          }
+        }
+
+        if (isModified) {
+          await db
+            .update(theme)
+            .set(updatedTheme)
+            .where(eq(theme.id, updatedTheme.id));
+        }
+      }
 
       return {
         message: "Couleur perso ajoutée",
         isError: false,
-        newPresetColor: newPresetColor,
       };
     } catch (e) {
       return {
         message: `Erreur à la création de la couleur perso`,
         isError: true,
-        newPresetColor: null,
       };
     }
   });
@@ -242,18 +271,15 @@ export const updatePresetColorsOrderFn = createServerFn({ method: "POST" })
           })
           .where(eq(presetColor.id, p.id));
       }
-      const updatedPresetColors = await db.query.presetColor.findMany();
 
       return {
         message: "Ré-ordonnancement enregistré",
         isError: false,
-        updatedPresetColors,
       };
     } catch (e) {
       return {
         message: `Erreur à l'ordonnancement de la couleur perso : ${e}`,
         isError: true,
-        updatedPresetColors: null,
       };
     }
   });
@@ -263,38 +289,33 @@ export const deletePresetColorFn = createServerFn({ method: "POST" })
   .validator((data: { id: number }) => data)
   .handler(async ({ data }) => {
     try {
-      const presetColorToDelete = await db.query.presetColor.findFirst({
+      const toDelete = await db.query.presetColor.findFirst({
         where: { id: data.id },
       });
 
-      if (!presetColorToDelete)
+      if (!toDelete)
         return {
           message: "Erreur à la suppression",
           isError: true,
-          updatedPresetColors: null,
-          updatedThemes: null,
         };
       else {
         const themes: Theme[] = await db.query.theme.findMany();
+
         for await (const t of themes) {
-          const updatedTheme = t;
           let isModified = false;
           for await (const [key, value] of Object.entries(t)) {
             if (
-              value === presetColorToDelete.name &&
+              value === toDelete.name &&
               key !== "name" &&
               key !== "isActive"
             ) {
               isModified = true;
-              updatedTheme[key as keyof OnlyString<Theme>] =
-                presetColorToDelete.color;
+              t[key as keyof OnlyString<Theme>] = toDelete.color;
             }
           }
+
           if (isModified) {
-            await db
-              .update(theme)
-              .set(updatedTheme)
-              .where(eq(theme.id, updatedTheme.id));
+            await db.update(theme).set(t).where(eq(theme.id, t.id));
           }
         }
 
@@ -302,28 +323,22 @@ export const deletePresetColorFn = createServerFn({ method: "POST" })
 
         const presetColors = await db.query.presetColor.findMany();
         for await (const p of presetColors) {
-          if (p.displayOrder > presetColorToDelete.displayOrder)
+          if (p.displayOrder > toDelete.displayOrder)
             await db
               .update(presetColor)
               .set({ displayOrder: p.displayOrder - 1 })
               .where(eq(presetColor.id, p.id));
         }
 
-        const updatedThemes = await db.query.theme.findMany();
-        const updatedPresetColors = await db.query.presetColor.findMany();
         return {
           message: "Couleur perso supprimée",
           isError: false,
-          updatedPresetColors,
-          updatedThemes,
         };
       }
     } catch (e) {
       return {
         message: "Erreur à la suppression",
         isError: true,
-        updatedPresetColors: null,
-        updatedThemes: null,
       };
     }
   });

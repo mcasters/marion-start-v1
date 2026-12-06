@@ -12,9 +12,12 @@ import appCss from "~/styles/app.css?url";
 import { HomeLayout } from "~/utils/type";
 import { getHomeLayout } from "~/utils/commonUtils";
 import { ROUTES } from "~/constants/specific/routes";
-import { getStructHexaTheme, hexToRgb } from "~/utils/themeUtils";
+import { getHexaStructTheme, hexToRgb } from "~/utils/themeUtils";
 import s from "~/styles/layout.module.css";
-import { getActiveThemeFn, getPresetColorsFn } from "~/server-functions/theme";
+import {
+  getActiveThemeFn,
+  getPresetColorsRecordFn,
+} from "~/server-functions/theme";
 import { getMetasFn } from "~/server-functions/meta";
 import { getCurrentSessionFn } from "~/server-functions/auth";
 import ebGaramondWoff2 from "@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url";
@@ -27,11 +30,11 @@ export const Route = createRootRoute({
   // context
   beforeLoad: async () => {
     const theme = await getActiveThemeFn();
-    const presetColors = await getPresetColorsFn();
+    const presetColors = await getPresetColorsRecordFn();
     return {
       metas: await getMetasFn(),
       session: await getCurrentSessionFn(),
-      structTheme: getStructHexaTheme(theme, presetColors),
+      structTheme: getHexaStructTheme(theme, presetColors),
     };
   },
   head: () => ({

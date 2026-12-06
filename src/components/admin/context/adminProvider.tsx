@@ -8,7 +8,7 @@ import React, {
   useState,
 } from "react";
 import { PresetColor, Theme } from "~/utils/type";
-import { isModified } from "~/utils/themeUtils";
+import { isModifiedTheme } from "~/utils/themeUtils";
 
 export interface AdminContextType {
   workTheme: Theme;
@@ -35,32 +35,31 @@ export function AdminProvider({
   children,
 }: Props) {
   const [workTheme, setWorkTheme] = useState<Theme>(defaultWorkTheme);
-  const savedWorkThemeRef = useRef<Theme>(structuredClone(workTheme));
+  const workThemeRef = useRef<Theme>(structuredClone(workTheme));
 
-  console.log("//// worktheme ", workTheme.id);
-  console.log("//// savedworktheme ", savedWorkThemeRef.current.id);
   useEffect(() => {
+    if (defaultWorkTheme.id !== workThemeRef.current?.id) {
+      const updatedTheme = themes.find((t) => t.id === workThemeRef.current.id);
+      if (updatedTheme) {
+        workThemeRef.current = structuredClone(updatedTheme);
+        setWorkTheme(updatedTheme);
+        return;
+      }
+    }
+    workThemeRef.current = structuredClone(defaultWorkTheme);
     setWorkTheme(defaultWorkTheme);
-    savedWorkThemeRef.current = structuredClone(defaultWorkTheme);
   }, [defaultWorkTheme]);
 
   const hasUnsavedChanges = useMemo(() => {
-    console.log("//// useMemo ");
-    if (savedWorkThemeRef.current.id !== workTheme.id) {
-      savedWorkThemeRef.current = structuredClone(workTheme);
+    if (workThemeRef.current.id !== workTheme.id) {
+      workThemeRef.current = structuredClone(workTheme);
       return false;
     }
-    return isModified(savedWorkThemeRef.current, workTheme);
+    return isModifiedTheme(workThemeRef.current, workTheme);
   }, [workTheme]);
 
-  /* const markAsSaved = () => {
-    savedWorkThemeRef.current = structuredClone(workTheme);
-    // Mise à jour de référence pour recalculer hasUnsavedChanges à false
-    setWorkTheme((prev) => ({ ...prev }));
-  };
-*/
   const cancelChanges = () => {
-    setWorkTheme(savedWorkThemeRef.current);
+    setWorkTheme(workThemeRef.current);
   };
 
   return (

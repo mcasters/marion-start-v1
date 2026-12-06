@@ -15,23 +15,33 @@ export const getBasePresetColorData = () => {
   return BASE_PRESET_COLOR;
 };
 
-const themeToHexa = (theme: Theme, presetColors: PresetColor[]): Theme => {
-  const updatedTheme = theme;
-  Object.entries(theme).forEach(([key, value]) => {
-    if (typeof value === "string" && value.charAt(0) !== "#") {
-      presetColors.find((p) => {
-        if (p.name === value) {
-          updatedTheme[key as keyof OnlyString<Theme>] = p.color;
-        }
-      });
+const themeToHexa = (
+  theme: Theme,
+  presetColors: Record<string, string>,
+): Theme => {
+  for (const key in theme) {
+    const value = theme[key as keyof Theme];
+    if (typeof value === "string" && value.charCodeAt(0) !== 35) {
+      const matched = presetColors[value];
+      if (matched) theme[key as keyof OnlyString<Theme>] = matched;
     }
-  });
-  return updatedTheme;
+  }
+  return theme;
+};
+
+// @ts-expect-error: any return function
+const createNestedObject = (obj, key, ...keys) => {
+  return key != undefined
+    ? // @ts-expect-error: A spread argument must either have a tuple type or be passed to a rest parameter.
+      createNestedObject(obj[key] || (obj[key] = {}), ...keys)
+    : obj;
 };
 
 export const getStructuredTheme = (theme: Theme): StructTheme => {
   const structuredTheme = {};
-  Object.entries(theme).forEach(([key, value]) => {
+
+  for (const key in theme) {
+    const value = theme[key as keyof Theme];
     const stringSplit = key.split("_");
 
     if (stringSplit.length === 3) {
@@ -41,28 +51,24 @@ export const getStructuredTheme = (theme: Theme): StructTheme => {
       const [page, target] = stringSplit;
       createNestedObject(structuredTheme, page)[target] = value;
     }
-  });
+  }
   return structuredTheme as StructTheme;
 };
 
-export const getStructHexaTheme = (
+export const getHexaStructTheme = (
   theme: Theme,
-  presetColors: PresetColor[],
+  presetColors: Record<string, string>,
 ): StructTheme => getStructuredTheme(themeToHexa(theme, presetColors));
 
 export const colorNameToHex = (
-  colorName: string,
-  presetColors: PresetColor[],
+  color: string,
+  presetColors: Record<string, string>,
 ): string => {
-  let colorHex = colorName;
-  if (colorName.charAt(0) !== "#") {
-    presetColors.find((p) => {
-      if (p.name === colorName) {
-        colorHex = p.color;
-      }
-    });
+  if (color.charAt(0) !== "#") {
+    const matchedColor = presetColors[color];
+    if (matchedColor) return matchedColor;
   }
-  return colorHex;
+  return color;
 };
 
 export function hexToRgb(
@@ -82,7 +88,7 @@ function componentToHex(c: number): string {
   return hex.length === 1 ? "0" + hex : hex;
 }
 
-export function rgbToHex(r: number, g: number, b: number): string {
+function rgbToHex(r: number, g: number, b: number): string {
   return "#" + componentToHex(r) + componentToHex(g) + componentToHex(b);
 } // rgbToHex(0, 51, 255); // #0033ff
 
@@ -93,14 +99,6 @@ export function getDarkerColor(
   const rgb = hexToRgb(colorHex, transform);
   return rgb ? rgbToHex(rgb.r, rgb.g, rgb.b) : undefined;
 }
-
-// @ts-expect-error: any return function
-const createNestedObject = (obj, key, ...keys) => {
-  return key != undefined
-    ? // @ts-expect-error: A spread argument must either have a tuple type or be passed to a rest parameter.
-      createNestedObject(obj[key] || (obj[key] = {}), ...keys)
-    : obj;
-};
 
 export const sortList = (
   list: DragListElement[],
@@ -123,7 +121,7 @@ export const sortList = (
   return { map, newIndex };
 };
 
-export const isModified = (initial: Theme, current: Theme): boolean => {
+export const isModifiedTheme = (initial: Theme, current: Theme): boolean => {
   if (initial === current) return false;
   let res = false;
   for (const key in initial) {
@@ -133,4 +131,14 @@ export const isModified = (initial: Theme, current: Theme): boolean => {
     }
   }
   return res;
+};
+
+export const getPresetColorRecord = (
+  presetColors: PresetColor[],
+): Record<string, string> => {
+  const presetColorsMap: Record<string, string> = {};
+  for (let i = 0; i < presetColors.length; i++) {
+    presetColorsMap[presetColors[i].name] = presetColors[i].color;
+  }
+  return presetColorsMap;
 };
