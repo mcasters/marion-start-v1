@@ -7,6 +7,7 @@ import { useAdminContext } from "~/components/admin/context/adminProvider";
 
 interface Props {
   color: string; // Hex or presetColor name
+  presetColorsRecord: Record<string, string>;
   onColorChange: (color: string) => void;
   onCreatePresetColor: (nameColor: string, hexColor: string) => void;
   onValidate: () => void;
@@ -15,19 +16,19 @@ interface Props {
 
 export default function ColorPicker({
   color,
+  presetColorsRecord,
   onColorChange,
   onCreatePresetColor,
   onValidate,
   onCancel,
 }: Props) {
-  const { workTheme, presetColors } = useAdminContext();
-  const isPresetColor = !color.startsWith("#");
-  const hexColor = colorNameToHex(color, presetColors);
+  const { presetColors } = useAdminContext();
+  const hexColor = colorNameToHex(color, presetColorsRecord);
   const [name, setName] = useState<string>("");
 
   useEffect(() => {
-    setName(isPresetColor ? color : "");
-  }, [workTheme]);
+    if (!color.startsWith("#")) setName(color);
+  }, [color]);
 
   const handleNewColor = (color: string) => {
     setName("");
@@ -67,7 +68,7 @@ export default function ColorPicker({
         Mémoriser la couleur
       </button>
       <div className={s.pickerPresetColor}>
-        {presetColors?.map((p) => (
+        {presetColors.map((p) => (
           <div key={p.id} className={s.presetColorContainer}>
             <button
               className={

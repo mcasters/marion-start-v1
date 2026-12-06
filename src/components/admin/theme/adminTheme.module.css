@@ -114,7 +114,7 @@
 }
 
 .isPresetColor {
-  outline: solid #29acdc 2px;
+  outline: solid #29acdc 3px;
   outline-offset: 1px;
 }
 
@@ -129,6 +129,10 @@ ColorPicker
 
 .dialog {
   width: 500px;
+}
+
+.presetColorPicker {
+  width: 350px;
 }
 
 .colorPicker {
