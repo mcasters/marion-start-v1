@@ -104,8 +104,9 @@
 }
 
 .chatButton {
-  padding: 13px;
+  padding: 10px;
+  min-width: 100px;
   margin: 5px;
   border: unset;
-  border-radius: 6px;
+  border-radius: 5px;
 }

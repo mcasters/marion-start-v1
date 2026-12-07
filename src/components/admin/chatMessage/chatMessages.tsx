@@ -81,7 +81,6 @@ export default function ChatMessages({ dbMessages }: Props) {
           className={s.editArea}
           rows={5}
         />
-        <br />
         <button
           type="submit"
           className={s.chatButton}
