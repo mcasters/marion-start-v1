@@ -6,9 +6,10 @@ import { logoutFn } from "~/server-functions/auth";
 
 type Props = {
   email: string;
+  isAdminPath: boolean;
 };
 
-export default function AdminHeader({ email }: Props) {
+export default function AdminHeader({ email, isAdminPath }: Props) {
   const location = useLocation();
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -24,10 +25,12 @@ export default function AdminHeader({ email }: Props) {
   };
 
   return (
-    <header>
+    <header
+      className={`${s.adminHeader} ${isAdminPath ? s.isAdminPath : undefined}`}
+    >
       <button
         type="button"
-        className={`${s.mobileMenuButton} ${s.onlyMobile}`}
+        className={`${s.mobileMenuButton}`}
         onClick={() => dialogRef.current?.showModal()}
       >
         ☰
@@ -60,18 +63,22 @@ export default function AdminHeader({ email }: Props) {
                 </li>
               );
             })}
-            <div className={`${s.onlyMobile}`}>
-              <span>*</span>
-              <Link to={ROUTES.HOME} className={s.homeLink}>
-                Aller sur le site
+            <div className={s.authStatus}>
+              <span className={`${s.onlyMobile}`}>*</span>
+              <Link
+                to={ROUTES.HOME}
+                className={!isAdminPath ? `${s.link} ${s.active}` : `${s.link}`}
+                onClick={() => dialogRef.current?.close()}
+              >
+                Site
               </Link>
-              <span>*</span>
+              <span className={`${s.onlyMobile}`}>*</span>
               <form onSubmit={handleSubmit} className={s.deconnexion}>
-                <button type="submit" className={`buttonLink`}>
+                <button type="submit" className={`buttonLink ${s.link}`}>
                   Déconnexion
                 </button>
               </form>
-              <p className={`${s.email} ${s.onlyMobile}`}>
+              <p className={s.email}>
                 <small>Signed in as :</small>
                 <br />
                 <strong>{email}</strong>

@@ -23,7 +23,7 @@ export default function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className={s.loginForm}>
-      {error !== "" && <p>{error}</p>}
+      {error !== "" && <p className={s.errorMessage}>{error}</p>}
       <input
         type="email"
         name="email"

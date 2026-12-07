@@ -1,3 +1,7 @@
+.adminHeader {
+  z-index: 10;
+}
+
 .mobileMenuButton {
   position: fixed;
   top: 15px;
@@ -17,7 +21,6 @@
   height: 100dvh;
   max-height: 100dvh;
   width: 65vw;
-  color: var(--color-xdark);
 }
 
 .mobileDialog::backdrop {
@@ -48,73 +51,102 @@
 }
 
 .link,
-.homeLink,
-.deconnexion,
-.nav span {
+.authStatus .link {
   color: var(--link-color-light);
   display: block;
-  padding: 6px 0;
+  padding: 7px 0;
 }
 
 .link.active {
   color: var(--link-color-xlight);
+  background: rgba(0, 0, 0, 0.1);
 }
 
-.deconnexion {
+.authStatus form {
+  width: 100%;
   background-color: var(--color-xdark);
 }
 
+.authStatus span {
+  color: var(--link-color-light);
+}
+
 .email {
+  color: #2d2d2d;
   font-size: var(--font-size-micro);
   line-height: 1.1;
-  padding-top: 0.5rem;
+  padding-bottom: 10px;
 }
 
 @media (min-width: 768px) {
-  .onlyMobile {
-    display: none;
-  }
-
   .mobileDialog {
-    display: contents;
+    width: 300px;
   }
 
-  .mobileDialog::backdrop {
-    display: none;
+  .isAdminPath {
+    span {
+      display: none;
+    }
+
+    .mobileDialog {
+      display: contents;
+    }
+
+    .mobileDialog::backdrop {
+      display: none;
+    }
+
+    .nav {
+      position: fixed;
+      top: var(--line-height);
+      left: 0;
+      width: 100%;
+      height: unset;
+      border-bottom: solid var(--color-xdark) 1px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .nav ul {
+      flex-direction: row;
+      max-width: 1200px;
+      padding: 0 150px;
+      margin: auto;
+    }
+
+    .nav li {
+      flex: 1;
+      text-align: center;
+    }
+
+    .title {
+      display: block;
+      letter-spacing: 7px;
+      color: var(--link-color-dark);
+      font-size: var(--font-size-title1);
+    }
+
+    .authStatus {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.1);
+      top: 0;
+      left: 0;
+      width: 150px;
+    }
   }
 
-  .nav {
-    position: fixed;
-    top: var(--line-height);
-    left: 0;
-    width: 100%;
-    height: unset;
-    border-bottom: solid var(--color-xdark) 1px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
-    text-align: center;
-    line-height: 1.4;
-    padding-bottom: 10px;
+  .link {
+    padding: 10px 0;
   }
 
-  .nav ul {
-    flex-direction: row;
-    max-width: 900px;
-    margin: 0 auto;
+  .authStatus .link {
+    padding: 5px 0;
   }
 
-  .nav li {
-    flex: 1;
-    text-align: center;
-  }
-
-  .title {
-    display: block;
-    letter-spacing: 7px;
-    color: var(--link-color-dark);
-    font-size: var(--font-size-title1);
-  }
-
-  .link:hover {
+  .link:hover,
+  .authStatus .link:hover {
     color: var(--link-color-xlight);
+    background: rgba(0, 0, 0, 0.1);
   }
 }

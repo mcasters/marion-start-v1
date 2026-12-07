@@ -85,7 +85,7 @@ export default function Dashboard() {
                     const label = `${THEME_LABEL[key as keyof StructTheme]} | ${THEME_GEN_TARGET_LABEL[targetKey as keyof ThemeGenTarget]}`;
                     const color = workTheme[dbKey];
                     return value !== "" ? (
-                      <div className={s.colorWrapper}>
+                      <div key={targetKey} className={s.colorWrapper}>
                         <button
                           className={
                             dbKey === editingDbKey

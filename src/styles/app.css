@@ -139,11 +139,11 @@ a,
 .buttonLink {
   font-size: var(--font-size);
   text-decoration: none;
-  transition: color 0.6s ease;
+  transition: all 0.5s ease;
 }
 
 .icon, .homeIcon {
-  transition: fill 0.6s ease;
+  transition: fill 0.5s ease;
 }
 
 .iconButton:disabled,

@@ -24,7 +24,9 @@ import ebGaramondWoff2 from "@fontsource-variable/eb-garamond/files/eb-garamond-
 import cormorantScWoff2 from "@fontsource/cormorant-sc/files/cormorant-sc-latin-400-normal.woff2?url";
 import { lazy, Suspense } from "react";
 
-const AuthStatus = lazy(() => import("~/components/auth/authStatus"));
+const AdminHeader = lazy(
+  () => import("~/components/layout/adminHeader/adminHeader"),
+);
 
 export const Route = createRootRoute({
   // context
@@ -126,11 +128,6 @@ function RootComponent() {
             className={s.line}
             style={{ backgroundColor: structTheme.general.lineColor }}
           ></div>
-          {session && session.email && !isAdminPath && (
-            <Suspense fallback={null}>
-              <AuthStatus email={session.email} />
-            </Suspense>
-          )}
           {isHome && !isPlainHomeLayout && (
             <div
               className={s.gradient}
@@ -157,6 +154,11 @@ function RootComponent() {
           )`,
               }}
             ></div>
+          )}
+          {session && session.email && (
+            <Suspense fallback={null}>
+              <AdminHeader email={session.email} isAdminPath={isAdminPath} />
+            </Suspense>
           )}
           <Outlet />
           <style>{`
