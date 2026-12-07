@@ -52,16 +52,14 @@ export const resizeAndSaveImages = async (
   const rawBuffer = Buffer.from(await file.arrayBuffer());
 
   try {
-    // 1. Redimensionnement haute précision (Lanczos3 par défaut) vers pixels bruts (.raw)
-    // Zéro compression intermédiaire = qualité maximale préservée
     const { data: rawPixels, info: outputInfo } = await sharp(rawBuffer, {
       failOn: "none",
     })
       .rotate()
       .toColorspace("srgb")
       .resize({
-        width: 2000,
-        height: 2000,
+        width: IMAGE.MAX_PX,
+        height: IMAGE.MAX_PX,
         fit: sharp.fit.inside,
         withoutEnlargement: true,
       })
@@ -76,14 +74,12 @@ export const resizeAndSaveImages = async (
       },
     };
 
-    // 2. Génération des 3 formats en parallèle depuis les pixels bruts
     await Promise.all([
       saveConstrainedWebp(sharp, rawPixels, rawOptions, filePath, copyright),
 
       sharp(rawPixels, rawOptions)
         .resize({
           width: IMAGE.MD_PX,
-          fit: sharp.fit.inside,
           withoutEnlargement: true,
         })
         .withExif({ IFD0: { Copyright: copyright } })
@@ -93,7 +89,6 @@ export const resizeAndSaveImages = async (
       sharp(rawPixels, rawOptions)
         .resize({
           width: IMAGE.SM_PX,
-          fit: sharp.fit.inside,
           withoutEnlargement: true,
         })
         .withExif({ IFD0: { Copyright: copyright } })

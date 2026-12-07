@@ -2,8 +2,10 @@ import { HTMLProps, JSX, useEffect, useRef, useState } from "react";
 import s from "./image.module.css";
 import ArrowDown from "~/components/icons/arrowDown";
 import DeleteButton from "~/components/admin/common/button/deleteButton";
-import { validateFile } from "~/utils/imageUtils";
 import { useAlert } from "~/components/admin/context/alertProvider";
+import { checkImageDimensions } from "~/utils/imageUtils";
+import { MESSAGE } from "~/constants/admin";
+import { IMAGE } from "~/constants/image";
 
 interface Props extends HTMLProps<HTMLInputElement> {
   filesPath: string[];
@@ -47,21 +49,31 @@ export default function ImageInput({
 
   const handleAdd = async (fileList: FileList) => {
     const files = Array.from(fileList);
-    let validatedFiles: File[] = [];
-    let weight = 0;
-    const increaseWeight = (size: number) => (weight += size);
-    for await (const file of files) {
-      const result = await validateFile(file, increaseWeight, acceptSmallImage);
-      if (result.isError) {
+    if (files.length === 0) return;
+
+    const existingWeight = isMultiple
+      ? newFiles.reduce((total, f) => total + f.size, 0)
+      : 0;
+    const addedWeight = files.reduce((total, f) => total + f.size, 0);
+
+    if (existingWeight + addedWeight > IMAGE.MAX_SIZE_Mo_UPLOAD * 1024 * 1024) {
+      if (inputRef.current) inputRef.current.value = "";
+      alert(MESSAGE.error_sizeUpload, true, 5000);
+      return;
+    }
+
+    if (!acceptSmallImage) {
+      const results = await Promise.all(files.map(checkImageDimensions));
+
+      if (results.includes(false)) {
         if (inputRef.current) inputRef.current.value = "";
-        alert(result.message, result.isError, 5000);
+        alert(MESSAGE.error_imageSize, true, 5000);
         return;
       }
-      validatedFiles.push(file);
     }
 
     if (!isMultiple) {
-      setNewFiles(validatedFiles);
+      setNewFiles(files);
       if (filesPath.length) {
         const filenameToDelete = filesPath[0].substring(
           filesPath[0].lastIndexOf("/") + 1,
@@ -70,8 +82,9 @@ export default function ImageInput({
         onDelete(filenameToDelete);
       }
     } else {
-      setNewFiles((prev) => [...prev, ...validatedFiles]);
+      setNewFiles((prev) => [...prev, ...files]);
     }
+    if (inputRef.current) inputRef.current.value = "";
     if (onAdd) onAdd();
   };
 

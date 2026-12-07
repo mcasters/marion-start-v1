@@ -9,6 +9,8 @@ export const IMAGE = {
   SM_PX: 384,
   MD_PX: 640,
   MAX_PX: 2000,
+  MAX_SIZE_Mo_UPLOAD: 30,
+  MIN_RATIO_LANDSCAPE: 1.03,
 };
 
 export const MIME_TYPES: Record<string, string> = {

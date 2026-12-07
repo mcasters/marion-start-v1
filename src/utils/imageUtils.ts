@@ -7,14 +7,13 @@ import {
   Work,
 } from "~/utils/type";
 import { IMAGE } from "~/constants/image";
-import { MESSAGE } from "~/constants/admin";
 import { TYPE } from "~/db/schema";
 
 export const splitImages = (
   tab: Image[],
 ): { mainImages: Image[]; images: Image[] } => {
-  const mainImages: Image[] = [];
-  const images: Image[] = [];
+  const mainImages: Image[] = new Array(1);
+  const images: Image[] = new Array(tab.length);
   for (const image of tab) {
     if (image.isMain) mainImages.push(image);
     else images.push(image);
@@ -60,23 +59,40 @@ export const getGalleryDataForWork = (
   items: Work[],
   owner: string | undefined,
 ): GalleryData => {
-  const slides: Slide[] = [];
-  const galleryImages: GalleryImage[] = [];
-  items.forEach((item) => {
+  let totalImages = 0;
+  for (let i = 0; i < items.length; i++) {
+    totalImages += items[i].images.length;
+  }
+
+  const slides: Slide[] = new Array(totalImages);
+  const galleryImages: GalleryImage[] = new Array(totalImages);
+
+  let cursor = 0;
+
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    const images = item.images;
+    const length = images.length;
+
+    if (length === 0) continue;
+
     const infos = { work: item };
     const type = item.type;
     const alt = `${item.title} - ${type} de ${owner}`;
-    item.images.forEach((image) => {
-      slides.push(getSlide(type, image, alt, infos));
-      galleryImages.push({
+
+    for (let j = 0; j < length; j++) {
+      const image = images[j];
+      slides[cursor] = getSlide(type, image, alt, infos);
+      galleryImages[cursor] = {
         filename: image.filename,
         width: image.width,
         height: image.height,
         alt,
         type,
-      });
-    });
-  });
+      };
+      cursor++;
+    }
+  }
   return { galleryImages, slides };
 };
 
@@ -85,11 +101,13 @@ export const getGalleryDataForPost = (
   alt: string,
   infos: Infos,
 ): GalleryData => {
-  const slides: Slide[] = [];
-  const galleryImages: GalleryImage[] = [];
+  const length = images.length;
+  const slides: Slide[] = new Array(length);
+  const galleryImages: GalleryImage[] = new Array(length);
   const type = TYPE.POST;
 
-  images.forEach((image) => {
+  for (let i = 0; i < length; i++) {
+    const image = images[i];
     slides.push(getSlide(type, image, alt, infos));
     galleryImages.push({
       filename: image.filename,
@@ -98,7 +116,7 @@ export const getGalleryDataForPost = (
       alt,
       type,
     });
-  });
+  }
   return { galleryImages, slides };
 };
 
@@ -108,29 +126,16 @@ export const getSlidesWithShortInfo = (
   infos: Infos,
   type: TYPE.POST | TYPE.PAINTING | TYPE.DRAWING | TYPE.SCULPTURE,
 ): Slide[] => {
-  const slides: Slide[] = [];
+  const slides: Slide[] = new Array(images.length);
   images.forEach((image) => slides.push(getSlide(type, image, alt, infos)));
   return slides;
 };
 
-export const validateFile = async (
-  file: File,
-  increaseWeight: (arg0: number) => number,
-  acceptSmallImage: boolean,
-): Promise<{ message: string; isError: boolean }> => {
-  const maxSizeMo = 30;
-  const weight = increaseWeight(file.size);
-  if (weight > maxSizeMo * 1024 * 1024) {
-    return { message: MESSAGE.error_sizeUpload, isError: true };
-  }
+export const checkImageDimensions = async (file: File): Promise<boolean> => {
+  const bmp = await createImageBitmap(file);
+  const { width, height } = bmp;
+  bmp.close();
 
-  if (!acceptSmallImage) {
-    const bmp = await createImageBitmap(file);
-    if (bmp.width < 2000) {
-      bmp.close();
-      return { message: MESSAGE.error_imageSize, isError: true };
-    }
-    bmp.close();
-  }
-  return { message: "OK", isError: false };
+  const isLandscape = width / height >= IMAGE.MIN_RATIO_LANDSCAPE;
+  return isLandscape ? width >= IMAGE.MAX_PX : height >= IMAGE.MAX_PX;
 };

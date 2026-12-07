@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import React from "react";
 import s from "./responsiveImage.module.css";
+import { IMAGE } from "~/constants/image";
 
 interface FormattedImageProps extends ComponentProps<"img"> {
   folder: string;
@@ -28,8 +29,8 @@ export default function FormattedImage({
   priority = false,
   ...props
 }: FormattedImageProps) {
-  const isLandscape = width / height >= 1.03;
   const ratio = width / height;
+  const isLandscape = ratio >= IMAGE.MIN_RATIO_LANDSCAPE;
 
   const smallSize = isLandscape
     ? `${displayW.small}vw`
