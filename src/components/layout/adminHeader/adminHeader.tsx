@@ -1,4 +1,10 @@
-import { Link, useLocation, useRouter } from "@tanstack/react-router";
+import {
+  Link,
+  rootRouteId,
+  useLocation,
+  useRouteContext,
+  useRouter,
+} from "@tanstack/react-router";
 import { useRef } from "react";
 import { ADMIN_MENU, ROUTES } from "~/constants/specific/routes";
 import s from "./adminHeader.module.css";
@@ -10,6 +16,9 @@ type Props = {
 };
 
 export default function AdminHeader({ email, isAdminPath }: Props) {
+  const { structTheme } = useRouteContext({
+    from: rootRouteId,
+  });
   const location = useLocation();
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -78,7 +87,10 @@ export default function AdminHeader({ email, isAdminPath }: Props) {
                   Déconnexion
                 </button>
               </form>
-              <p className={s.email}>
+              <p
+                className={s.email}
+                style={{ color: structTheme.general.lineColor }}
+              >
                 <small>Signed in as :</small>
                 <br />
                 <strong>{email}</strong>
