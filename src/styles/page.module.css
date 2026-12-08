@@ -14,7 +14,8 @@
 /* desktop */
 @media (min-width: 768px) {
   .limitedWidth {
-    padding: 0 12em;
+    max-width: 800px;
+    margin: auto;
   }
   .section {
     padding: 2em 0;

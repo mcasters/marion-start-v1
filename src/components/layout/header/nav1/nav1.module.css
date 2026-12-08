@@ -30,6 +30,7 @@
 
 .ul a {
   font-family: var(--font-family-serif-caps), serif;
+  font-weight: 400;
   font-size: var(--font-size-title3);
   display: inline-block;
 }
@@ -44,7 +45,6 @@
 
   .ul {
     width: 100%;
-    padding: 0 4em;
     display: inline-flex;
   }
 

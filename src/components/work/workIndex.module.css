@@ -2,8 +2,8 @@
   text-align: left;
   padding: 1em;
   font-family: var(--font-family-serif-caps), serif;
-  font-weight: 700;
-  font-size: unset;
+  font-weight: 400;
+  font-size: var(--font-size-title4);
   letter-spacing: 2px;
 }
 

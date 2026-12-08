@@ -18,8 +18,9 @@
 .sectionTitle {
   grid-column: 1/-1;
   font-family: var(--font-family-serif-caps), serif;
+  font-weight: 400;
+  font-size: var(--font-size-title4);
   letter-spacing: 3px;
-  font-size: 1.1em;
   text-align: center;
   margin: 0.8em 0;
   border-bottom: 1px solid;
