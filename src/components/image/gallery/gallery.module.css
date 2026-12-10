@@ -9,6 +9,8 @@
   width: auto;
   height: var(--gallery-h-sm);
   cursor: pointer;
+  content-visibility: auto;
+  content-intrinsic-size: auto 30vh auto var(--gallery-h-sm);
 }
 
 /* desktop */
@@ -19,6 +21,7 @@
 
   .image{
     height: var(--gallery-h-md);
+    content-intrinsic-size: auto 35vh auto var(--gallery-h-md);
     transition: transform 250ms ease-out;
   }
 }

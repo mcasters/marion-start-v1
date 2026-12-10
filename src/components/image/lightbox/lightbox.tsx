@@ -19,7 +19,7 @@ export default function Lightbox({ slides, index, onClose }: Props) {
     <YetLightbox
       className={s.lightbox}
       index={index}
-      open={index >= 0}
+      open={index > -1}
       close={onClose}
       slides={slides}
       render={{

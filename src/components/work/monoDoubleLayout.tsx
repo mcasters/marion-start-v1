@@ -1,39 +1,30 @@
 import s from "./monoDoubleLayout.module.css";
 import { Layout, Work } from "~/utils/type";
-import React, { useMemo, useState } from "react";
-import Lightbox from "~/components/image/lightbox/lightbox";
+import React, { lazy, useMemo, useState } from "react";
 import { IMAGE_SIZES } from "~/constants/image";
 import { getSizeText } from "~/utils/commonUtils";
-import { getSlidesWithShortInfo } from "~/utils/imageUtils";
+import { getSlide } from "~/utils/imageUtils";
 import FormattedImage from "~/components/image/formattedImage";
+
+const Lightbox = lazy(() => import("~/components/image/lightbox/lightbox"));
 
 interface Props {
   work: Work;
   layout: Layout.MONO | Layout.DOUBLE | Layout.SCULPTURE;
   owner: string | undefined;
-  priority?: boolean;
 }
-export default function MonoDoubleLayout({
-  work,
-  layout,
-  owner,
-  priority = false,
-}: Props) {
+export default function MonoDoubleLayout({ work, layout, owner }: Props) {
   const [index, setIndex] = useState(-1);
   const alt = `${work.title} - ${work.type} de ${owner}`;
-  const slides = useMemo(
-    () =>
-      getSlidesWithShortInfo(
-        work.images,
-        alt,
-        {
-          title: work.title,
-          year: work.date.getFullYear(),
-        },
-        work.type,
-      ),
-    [work],
-  );
+
+  const slides = useMemo(() => {
+    return work.images.map((image) =>
+      getSlide(work.type, image, alt, {
+        title: work.title,
+        year: work.date.getFullYear(),
+      }),
+    );
+  }, [work]);
 
   return (
     <article
@@ -63,9 +54,8 @@ export default function MonoDoubleLayout({
               displayW={IMAGE_SIZES[layout].WIDTH}
               displayH={IMAGE_SIZES[layout].HEIGHT}
               alt={alt}
-              setIndex={() => setIndex(i)}
+              onClick={() => setIndex(i)}
               location={location}
-              priority={priority}
             />
           );
         })}

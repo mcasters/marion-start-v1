@@ -45,8 +45,8 @@ function RouteComponent() {
           height={image.height}
           displayW={{ small: 80, large: 35 }}
           displayH={{ small: 40, large: 40 }}
-          withLightbox={false}
           alt={`Photo de ${owner}`}
+          withLightbox={false}
         />
       )}
       <section className={s.section}>

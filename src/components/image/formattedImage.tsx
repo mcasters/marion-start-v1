@@ -10,10 +10,9 @@ interface FormattedImageProps extends ComponentProps<"img"> {
   height: number;
   displayW: { small: number; large: number };
   displayH: { small: number; large: number };
-  setIndex?: () => void;
+  onClick?: () => void;
   withLightbox?: boolean;
   location?: "left" | "right";
-  priority?: boolean;
 }
 
 export default function FormattedImage({
@@ -23,10 +22,9 @@ export default function FormattedImage({
   height,
   displayW,
   displayH,
-  setIndex,
+  onClick,
   withLightbox = true,
   location,
-  priority = false,
   ...props
 }: FormattedImageProps) {
   const ratio = width / height;
@@ -34,11 +32,11 @@ export default function FormattedImage({
 
   const smallSize = isLandscape
     ? `${displayW.small}vw`
-    : `${(displayH.small * ratio).toFixed(0)}vw`;
+    : `${Math.round(displayH.small * ratio)}vh`;
 
   const largeSize = isLandscape
     ? `${displayW.large}vw`
-    : `${(displayH.large * ratio).toFixed(0)}vw`;
+    : `${Math.round(displayH.large * ratio)}vh`;
 
   const cssVars = {
     "--w-sm": isLandscape ? `${displayW.small}vw` : "auto",
@@ -51,18 +49,18 @@ export default function FormattedImage({
   return (
     <img
       key={props.key}
-      className={`${s.responsiveImg} ${location ? s[location] : ""}`}
-      sizes={`${priority ? "" : "auto, "}(max-width: 768px) ${smallSize}, ${largeSize}`}
-      srcSet={`/images/${folder}/sm/${filename} 384w, /images/${folder}/md/${filename} 640w`}
       src={`/images/${folder}/sm/${filename}`}
+      srcSet={`/images/${folder}/sm/${filename} 384w, /images/${folder}/md/${filename} 640w`}
+      sizes={`(max-width: 768px) ${smallSize}, ${largeSize}`}
+      className={`${s.responsiveImg} ${location ? s[location] : ""}`}
       width={width}
       height={height}
       style={cssVars}
       alt={props.alt}
-      onClick={setIndex}
+      onClick={onClick}
       title={withLightbox ? "Agrandir" : ""}
-      fetchPriority={priority ? "high" : "auto"}
-      loading={priority ? "eager" : "lazy"}
+      loading={"lazy"}
+      decoding={"async"}
     />
   );
 }

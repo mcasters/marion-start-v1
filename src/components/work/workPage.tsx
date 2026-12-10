@@ -5,7 +5,6 @@ import MonoDoubleLayout from "~/components/work/monoDoubleLayout";
 import Gallery from "~/components/image/gallery/gallery";
 import { TYPE } from "~/db/schema";
 import { rootRouteId, useRouteContext } from "@tanstack/react-router";
-import { getGalleryDataForWork } from "~/utils/imageUtils";
 import { KEY_META } from "~/constants/admin";
 
 interface Props {
@@ -19,38 +18,25 @@ export default function WorkPage({ works, year, category, type }: Props) {
   const owner = metas.get(KEY_META.OWNER);
   const [itemLayout, itemDarkBackground] = getWorkLayout(metas, type);
 
-  if (itemLayout === Layout.GALLERY) {
-    const galleryData = getGalleryDataForWork(works, owner);
-    return (
-      <>
-        <Intro type={type} category={category} year={year} />
-        <div
-          className={`${s.content} ${itemDarkBackground === ItemDarkBackground.TRUE ? s.darkBackground : ""}`}
-        >
-          <Gallery galleryData={galleryData} />
-        </div>
-      </>
-    );
-  } else {
-    return (
-      <>
-        <Intro type={type} category={category} year={year} />
-        <div
-          className={`${s.content} ${itemLayout === Layout.DOUBLE ? s.doubleContent : undefined} ${itemDarkBackground === ItemDarkBackground.TRUE ? s.darkBackground : ""}`}
-        >
-          {works.map((work, i) => (
+  return (
+    <>
+      <Intro type={type} category={category} year={year} />
+      <div
+        className={`${s.content} ${itemLayout === Layout.DOUBLE ? s.doubleContent : undefined} ${itemDarkBackground === ItemDarkBackground.TRUE ? s.darkBackground : ""}`}
+      >
+        {itemLayout === Layout.GALLERY && <Gallery items={works} />}
+        {itemLayout !== Layout.GALLERY &&
+          works.map((work, i) => (
             <MonoDoubleLayout
               key={i}
               layout={itemLayout}
               work={work}
               owner={owner}
-              priority={type === TYPE.SCULPTURE ? i < 2 : i < 4}
             />
           ))}
-        </div>
-      </>
-    );
-  }
+      </div>
+    </>
+  );
 }
 
 interface IntroProps {

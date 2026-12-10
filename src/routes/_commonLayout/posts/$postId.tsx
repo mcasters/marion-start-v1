@@ -12,13 +12,9 @@ import { TYPE } from "~/db/schema";
 import { KEY_META } from "~/constants/admin";
 import { seo } from "~/utils/seo";
 import FormattedImage from "~/components/image/formattedImage";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import Lightbox from "~/components/image/lightbox/lightbox";
-import {
-  getGalleryDataForPost,
-  getSlide,
-  splitImages,
-} from "~/utils/imageUtils";
+import { getSlide, splitImages } from "~/utils/imageUtils";
 import { getExcerpt } from "~/utils/commonUtils";
 
 export const Route = createFileRoute("/_commonLayout/posts/$postId")({
@@ -51,30 +47,9 @@ function RouteComponent() {
 
   const { mainImages, images } = splitImages(post.images);
 
-  const mainSlide = useMemo(
-    () =>
-      mainImages.length
-        ? getSlide(post.type, mainImages[0], alt, {
-            title: post.title,
-            year: post.date.getFullYear(),
-          })
-        : null,
-    [post],
-  );
-  const galleryData = useMemo(
-    () =>
-      images.length
-        ? getGalleryDataForPost(images, alt, {
-            title: post.title,
-            year: post.date.getFullYear(),
-          })
-        : null,
-    [post],
-  );
-
   return (
     <article className={s.postContainer}>
-      {mainSlide && (
+      {mainImages.length && (
         <>
           <FormattedImage
             folder={TYPE.POST}
@@ -83,11 +58,16 @@ function RouteComponent() {
             height={mainImages[0].height}
             displayW={{ small: 65, large: 30 }}
             displayH={{ small: 35, large: 50 }}
-            setIndex={() => setIndex(1)}
+            onClick={() => setIndex(1)}
             alt={alt}
           />
           <Lightbox
-            slides={[mainSlide]}
+            slides={[
+              getSlide(post.type, mainImages[0], alt, {
+                title: post.title,
+                year: post.date.getFullYear(),
+              }),
+            ]}
             index={index}
             onClose={() => setIndex(-1)}
           />
@@ -95,13 +75,13 @@ function RouteComponent() {
       )}
       <div className={s.postInfo}>
         <h2>{post.title}</h2>
-        <time>{new Date(post.date).getFullYear()}</time>
+        <time>{post.date.getFullYear()}</time>
         <p>
           <br />
           {post.text}
         </p>
       </div>
-      {galleryData && <Gallery galleryData={galleryData} />}
+      {images.length && <Gallery items={[post]} />}
     </article>
   );
 }
