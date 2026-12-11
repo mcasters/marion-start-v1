@@ -18,31 +18,31 @@
     "audit:mobile": "mkdir -p .reports && lighthouse https://marioncasters.fr/dessins/categorie/transe --chrome-flags=\"--headless\" --output=html --output-path=./.reports/audit-mobile.html --view"
   },
   "dependencies": {
-    "@tanstack/react-router": "^1.170.46",
-    "@tanstack/react-router-devtools": "^1.167.4",
-    "@tanstack/react-start": "^1.170.0",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-router-devtools": "^1.167.5",
+    "@tanstack/react-start": "^1.170.1",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.9",
     "drizzle-orm": "^1.0.0-rc.5",
     "iron-session": "^9.0.1",
-    "mysql2": "^3.24.6",
+    "mysql2": "3.25.0",
     "react": "^19.3.1",
-    "react-colorful": "^5.8.1",
+    "react-colorful": "^5.9.0",
     "react-dom": "^19.3.1",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "yet-another-react-lightbox": "^3.32.2"
   },
   "devDependencies": {
-    "@fontsource-variable/eb-garamond": "^5.3.0",
-    "@fontsource/cormorant-sc": "^5.3.0",
-    "@types/node": "^26.6.5",
+    "@fontsource-variable/eb-garamond": "^5.3.1",
+    "@fontsource/cormorant-sc": "^5.3.1",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
+    "@vitejs/plugin-react": "^6.3.1",
     "drizzle-kit": "^1.0.0-rc.5",
-    "nitro": "^3.0.260903-beta",
-    "prettier": "^3.10.1",
-    "typescript": "^6.0.3",
-    "vite": "^8.3.5"
+    "nitro": "^3.0.261103-rc",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
   }
 }
