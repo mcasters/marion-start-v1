@@ -29,29 +29,6 @@
 /*
 POST
  */
-.postWrapper {
-  display: flex;
-}
-
-.postList {
-  text-align: left;
-  flex: 20%;
-}
-
-h1 {
-  font-size: var(--font-size-title2);
-  padding-bottom: 1em;
-}
-
-.postWrapper li {
-  list-style: none;
-}
-
-.postContainer {
-  flex: 80%;
-  padding: 2em 0 2em;
-}
-
 .postInfo {
   padding-bottom: 3em;
 }
@@ -61,20 +38,13 @@ h1 {
 }
 
 .postInfo p {
+  text-align: left;
   font-size: var(--font-size);
   white-space: pre-line;
 }
 
 /* desktop */
 @media (min-width: 768px) {
-  .postContainer {
-    padding: 7em 2em 7em;
-  }
-
-  .postContainer:first-of-type {
-    padding: 0 2em 7em;
-  }
-
   .postInfo {
     padding: 2em 13em 3em;
   }

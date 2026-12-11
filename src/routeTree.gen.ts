@@ -30,7 +30,6 @@ import { Route as AdminLayoutAdminPeinturesRouteImport } from './routes/_adminLa
 import { Route as AdminLayoutAdminPostsRouteImport } from './routes/_adminLayout/admin/posts'
 import { Route as AdminLayoutAdminPresentationRouteImport } from './routes/_adminLayout/admin/presentation'
 import { Route as AdminLayoutAdminSculpturesRouteImport } from './routes/_adminLayout/admin/sculptures'
-import { Route as CommonLayoutPostsPostIdRouteImport } from './routes/_commonLayout/posts/$postId'
 import { Route as WorkLayoutDessinsIndexRouteImport } from './routes/_workLayout/dessins/index'
 import { Route as WorkLayoutPeinturesIndexRouteImport } from './routes/_workLayout/peintures/index'
 import { Route as WorkLayoutSculpturesIndexRouteImport } from './routes/_workLayout/sculptures/index'
@@ -147,11 +146,6 @@ const AdminLayoutAdminSculpturesRoute =
     path: '/sculptures',
     getParentRoute: () => AdminLayoutAdminRouteRoute,
   } as any)
-const CommonLayoutPostsPostIdRoute = CommonLayoutPostsPostIdRouteImport.update({
-  id: '/$postId',
-  path: '/$postId',
-  getParentRoute: () => CommonLayoutPostsRouteRoute,
-} as any)
 const WorkLayoutDessinsIndexRoute = WorkLayoutDessinsIndexRouteImport.update({
   id: '/dessins/',
   path: '/dessins/',
@@ -211,7 +205,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminLayoutAdminRouteRouteWithChildren
   '/contact': typeof CommonLayoutContactRouteRoute
   '/login': typeof CommonLayoutLoginRouteRoute
-  '/posts': typeof CommonLayoutPostsRouteRouteWithChildren
+  '/posts': typeof CommonLayoutPostsRouteRoute
   '/presentation': typeof CommonLayoutPresentationRouteRoute
   '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
@@ -223,7 +217,6 @@ export interface FileRoutesByFullPath {
   '/admin/posts': typeof AdminLayoutAdminPostsRoute
   '/admin/presentation': typeof AdminLayoutAdminPresentationRoute
   '/admin/sculptures': typeof AdminLayoutAdminSculpturesRoute
-  '/posts/$postId': typeof CommonLayoutPostsPostIdRoute
   '/admin/': typeof AdminLayoutAdminIndexRoute
   '/dessins/': typeof WorkLayoutDessinsIndexRoute
   '/peintures/': typeof WorkLayoutPeinturesIndexRoute
@@ -239,7 +232,7 @@ export interface FileRoutesByTo {
   '/': typeof HomeLayoutIndexRoute
   '/contact': typeof CommonLayoutContactRouteRoute
   '/login': typeof CommonLayoutLoginRouteRoute
-  '/posts': typeof CommonLayoutPostsRouteRouteWithChildren
+  '/posts': typeof CommonLayoutPostsRouteRoute
   '/presentation': typeof CommonLayoutPresentationRouteRoute
   '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
@@ -251,7 +244,6 @@ export interface FileRoutesByTo {
   '/admin/posts': typeof AdminLayoutAdminPostsRoute
   '/admin/presentation': typeof AdminLayoutAdminPresentationRoute
   '/admin/sculptures': typeof AdminLayoutAdminSculpturesRoute
-  '/posts/$postId': typeof CommonLayoutPostsPostIdRoute
   '/admin': typeof AdminLayoutAdminIndexRoute
   '/dessins': typeof WorkLayoutDessinsIndexRoute
   '/peintures': typeof WorkLayoutPeinturesIndexRoute
@@ -272,7 +264,7 @@ export interface FileRoutesById {
   '/_adminLayout/admin': typeof AdminLayoutAdminRouteRouteWithChildren
   '/_commonLayout/contact': typeof CommonLayoutContactRouteRoute
   '/_commonLayout/login': typeof CommonLayoutLoginRouteRoute
-  '/_commonLayout/posts': typeof CommonLayoutPostsRouteRouteWithChildren
+  '/_commonLayout/posts': typeof CommonLayoutPostsRouteRoute
   '/_commonLayout/presentation': typeof CommonLayoutPresentationRouteRoute
   '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
@@ -285,7 +277,6 @@ export interface FileRoutesById {
   '/_adminLayout/admin/posts': typeof AdminLayoutAdminPostsRoute
   '/_adminLayout/admin/presentation': typeof AdminLayoutAdminPresentationRoute
   '/_adminLayout/admin/sculptures': typeof AdminLayoutAdminSculpturesRoute
-  '/_commonLayout/posts/$postId': typeof CommonLayoutPostsPostIdRoute
   '/_adminLayout/admin/': typeof AdminLayoutAdminIndexRoute
   '/_workLayout/dessins/': typeof WorkLayoutDessinsIndexRoute
   '/_workLayout/peintures/': typeof WorkLayoutPeinturesIndexRoute
@@ -316,7 +307,6 @@ export interface FileRouteTypes {
     | '/admin/posts'
     | '/admin/presentation'
     | '/admin/sculptures'
-    | '/posts/$postId'
     | '/admin/'
     | '/dessins/'
     | '/peintures/'
@@ -344,7 +334,6 @@ export interface FileRouteTypes {
     | '/admin/posts'
     | '/admin/presentation'
     | '/admin/sculptures'
-    | '/posts/$postId'
     | '/admin'
     | '/dessins'
     | '/peintures'
@@ -377,7 +366,6 @@ export interface FileRouteTypes {
     | '/_adminLayout/admin/posts'
     | '/_adminLayout/admin/presentation'
     | '/_adminLayout/admin/sculptures'
-    | '/_commonLayout/posts/$postId'
     | '/_adminLayout/admin/'
     | '/_workLayout/dessins/'
     | '/_workLayout/peintures/'
@@ -548,13 +536,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLayoutAdminSculpturesRouteImport
       parentRoute: typeof AdminLayoutAdminRouteRoute
     }
-    '/_commonLayout/posts/$postId': {
-      id: '/_commonLayout/posts/$postId'
-      path: '/$postId'
-      fullPath: '/posts/$postId'
-      preLoaderRoute: typeof CommonLayoutPostsPostIdRouteImport
-      parentRoute: typeof CommonLayoutPostsRouteRoute
-    }
     '/_workLayout/dessins/': {
       id: '/_workLayout/dessins/'
       path: '/dessins'
@@ -662,31 +643,17 @@ const AdminLayoutRouteWithChildren = AdminLayoutRoute._addFileChildren(
   AdminLayoutRouteChildren,
 )
 
-interface CommonLayoutPostsRouteRouteChildren {
-  CommonLayoutPostsPostIdRoute: typeof CommonLayoutPostsPostIdRoute
-}
-
-const CommonLayoutPostsRouteRouteChildren: CommonLayoutPostsRouteRouteChildren =
-  {
-    CommonLayoutPostsPostIdRoute: CommonLayoutPostsPostIdRoute,
-  }
-
-const CommonLayoutPostsRouteRouteWithChildren =
-  CommonLayoutPostsRouteRoute._addFileChildren(
-    CommonLayoutPostsRouteRouteChildren,
-  )
-
 interface CommonLayoutRouteChildren {
   CommonLayoutContactRouteRoute: typeof CommonLayoutContactRouteRoute
   CommonLayoutLoginRouteRoute: typeof CommonLayoutLoginRouteRoute
-  CommonLayoutPostsRouteRoute: typeof CommonLayoutPostsRouteRouteWithChildren
+  CommonLayoutPostsRouteRoute: typeof CommonLayoutPostsRouteRoute
   CommonLayoutPresentationRouteRoute: typeof CommonLayoutPresentationRouteRoute
 }
 
 const CommonLayoutRouteChildren: CommonLayoutRouteChildren = {
   CommonLayoutContactRouteRoute: CommonLayoutContactRouteRoute,
   CommonLayoutLoginRouteRoute: CommonLayoutLoginRouteRoute,
-  CommonLayoutPostsRouteRoute: CommonLayoutPostsRouteRouteWithChildren,
+  CommonLayoutPostsRouteRoute: CommonLayoutPostsRouteRoute,
   CommonLayoutPresentationRouteRoute: CommonLayoutPresentationRouteRoute,
 }
 
