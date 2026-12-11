@@ -22,13 +22,13 @@ export default function Nav1({ fixed, themePage }: Props) {
 
   return (
     <nav
-      className={fixed ? `${s.fixed} ${s.nav} nav1` : `${s.nav} nav1`}
+      className={fixed ? `${s.nav} nav1 ${s.fixed}` : `${s.nav} nav1`}
       style={{
         backgroundColor: fixed
           ? structTheme[themePage].menu1.background
           : undefined,
         borderBottomColor: fixed
-          ? getDarkerColor(structTheme[themePage].menu1.background, -40)
+          ? getDarkerColor(structTheme[themePage].menu1.background, -10)
           : undefined,
       }}
     >
@@ -69,6 +69,7 @@ export default function Nav1({ fixed, themePage }: Props) {
         }
         .nav1 a.active {
           border-bottom: solid 2px ${structTheme[themePage].menu1.linkHover};
+          margin-bottom: -2px;
         }
       `}</style>
     </nav>

@@ -1,14 +1,15 @@
 .nav {
-  height: var(--nav-1-height);
+  min-height: var(--nav-1-height);
   width: 100%;
   z-index: 3;
   border-bottom: 1px solid transparent;
   transition: all ease-in-out 0.2s;
   padding: 0;
   user-select: none;
+  line-height: var(--nav-1-height);
 }
 
-.fixed {
+.nav.fixed {
   position: fixed;
   top: var(--line-height);
   transition: all ease-in-out 0.2s;
@@ -17,7 +18,7 @@
 
 .ul {
   display: flex;
-  height: var(--nav-1-height);
+  min-height: var(--nav-1-height);
   justify-content: center;
   align-items: center;
   list-style: none;
@@ -45,7 +46,6 @@
 
   .ul {
     width: 100%;
-    display: inline-flex;
   }
 
   .shadow {
