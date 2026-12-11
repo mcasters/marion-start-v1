@@ -37,12 +37,14 @@ export default function AdminHeader({ email, isAdminPath }: Props) {
     <header
       className={`${s.adminHeader} ${isAdminPath ? s.isAdminPath : undefined}`}
     >
-      <div className={s.adminButton}>
-        <span>Connecté</span>
-        <button type="button" onClick={() => dialogRef.current?.showModal()}>
-          ☰
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => dialogRef.current?.showModal()}
+        className={s.adminButton}
+        style={{ color: structTheme.general.lineColor }}
+      >
+        ☰
+      </button>
       <dialog
         ref={dialogRef}
         onClick={(e) => {
@@ -72,7 +74,7 @@ export default function AdminHeader({ email, isAdminPath }: Props) {
               );
             })}
             <div className={s.authStatus}>
-              <span className={`${s.onlyMobile}`}>*</span>
+              <span>*</span>
               <Link
                 to={ROUTES.HOME}
                 className={!isAdminPath ? `${s.link} ${s.active}` : `${s.link}`}
@@ -80,7 +82,7 @@ export default function AdminHeader({ email, isAdminPath }: Props) {
               >
                 Site
               </Link>
-              <span className={`${s.onlyMobile}`}>*</span>
+              <span>*</span>
               <form onSubmit={handleSubmit} className={s.deconnexion}>
                 <button type="submit" className={`buttonLink ${s.link}`}>
                   Déconnexion

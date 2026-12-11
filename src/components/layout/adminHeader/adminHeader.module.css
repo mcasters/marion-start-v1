@@ -5,30 +5,13 @@
 
 .adminButton {
   position: fixed;
-  top: 15px;
-  left: 15px;
-  width: 70px;
-  color: var(--link-color-xdark);
-
-  span {
-    display: block;
-    line-height: 0.7;
-    background: #eee;
-    border: #888888 1px solid;
-    border-radius: 3px;
-    font-size: var(--font-size-micro);
-    padding: 4px;
-    margin-bottom: 4px;
-  }
-
-  button {
-    width: 50px;
-    background: rgba(0, 0, 0, 0.2);
-    border: none;
-    border-radius: 4px;
-    font-size: 40px;
-    color: var(--link-color-xdark);
-  }
+  top: 80px;
+  left: 0;
+  width: 38px;
+  background: rgba(0, 0, 0, 0.2);
+  border: none;
+  border-radius: 0 4px 4px 0;
+  font-size: 40px;
 }
 
 .mobileDialog {
@@ -99,7 +82,7 @@
   }
 
   .isAdminPath {
-    span {
+    .adminButton {
       display: none;
     }
 
@@ -140,6 +123,10 @@
       letter-spacing: 7px;
       color: var(--link-color-dark);
       font-size: var(--font-size-title1);
+    }
+
+    span {
+      display: none;
     }
 
     .authStatus {
