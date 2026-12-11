@@ -1,17 +1,34 @@
 .adminHeader {
+  user-select: none;
   z-index: 10;
 }
 
-.mobileMenuButton {
+.adminButton {
   position: fixed;
   top: 15px;
   left: 15px;
-  width: 50px;
-  background: rgba(0, 0, 0, 0.2);
-  border: none;
-  border-radius: 4px;
+  width: 70px;
   color: var(--link-color-xdark);
-  font-size: 40px;
+
+  span {
+    display: block;
+    line-height: 0.7;
+    background: #eee;
+    border: #888888 1px solid;
+    border-radius: 3px;
+    font-size: var(--font-size-micro);
+    padding: 4px;
+    margin-bottom: 4px;
+  }
+
+  button {
+    width: 50px;
+    background: rgba(0, 0, 0, 0.2);
+    border: none;
+    border-radius: 4px;
+    font-size: 40px;
+    color: var(--link-color-xdark);
+  }
 }
 
 .mobileDialog {
@@ -28,7 +45,6 @@
 }
 
 .nav {
-  user-select: none;
   background-color: var(--link-color-xdark);
   height: 100%;
   overflow-y: scroll;

@@ -37,13 +37,12 @@ export default function AdminHeader({ email, isAdminPath }: Props) {
     <header
       className={`${s.adminHeader} ${isAdminPath ? s.isAdminPath : undefined}`}
     >
-      <button
-        type="button"
-        className={`${s.mobileMenuButton}`}
-        onClick={() => dialogRef.current?.showModal()}
-      >
-        ☰
-      </button>
+      <div className={s.adminButton}>
+        <span>Connecté</span>
+        <button type="button" onClick={() => dialogRef.current?.showModal()}>
+          ☰
+        </button>
+      </div>
       <dialog
         ref={dialogRef}
         onClick={(e) => {

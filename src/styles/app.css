@@ -23,7 +23,7 @@
   --font-size-micro: 15px;
 
   /*
-  * Image size
+  * Image size : variables dont les valeurs sont données dans les composants image
   * ======================================================================== */
   --w-sm: auto;
   --h-sm: auto;
