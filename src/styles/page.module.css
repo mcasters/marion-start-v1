@@ -43,6 +43,10 @@ POST
   white-space: pre-line;
 }
 
+.separate {
+  margin: 5em 0;
+}
+
 /* desktop */
 @media (min-width: 768px) {
   .postInfo {

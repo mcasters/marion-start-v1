@@ -74,7 +74,7 @@ export default function ImageInput({
 
     if (!isMultiple) {
       setNewFiles(files);
-      if (filesPath.length) {
+      if (filesPath.length > 0) {
         const filenameToDelete = filesPath[0].substring(
           filesPath[0].lastIndexOf("/") + 1,
         );
@@ -110,7 +110,7 @@ export default function ImageInput({
         );
       })}
       <div
-        className={`${s.dropZone} ${newFiles.length ? s.highLighted : undefined}`}
+        className={`${s.dropZone} ${newFiles.length > 0 ? s.highLighted : undefined}`}
         onClick={() => {
           if (inputRef.current) inputRef.current.click();
         }}
@@ -153,7 +153,7 @@ export default function ImageInput({
           multiple={isMultiple}
           accept="image/jpeg,image/png,image/webp,image/tiff"
           className={s.input}
-          required={required && !newFiles.length && !filesPath.length}
+          required={required && newFiles.length === 0 && filesPath.length === 0}
         />
       </div>
       {smallImageOption && (
