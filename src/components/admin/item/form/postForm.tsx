@@ -39,7 +39,6 @@ export default function PostForm({ post, onClose }: Props) {
           name="title"
           type="text"
           value={workPost.title}
-          placeholder="Titre"
           required
         />
       </label>

@@ -151,19 +151,24 @@ export default function ImageInput({
             if (files) await handleAdd(files);
           }}
           multiple={isMultiple}
-          accept="image/jpeg,image/png,image/webp,image/tiff,.tiff,.tif"
+          accept="image/jpeg,image/png,image/webp,image/tiff"
           className={s.input}
           required={required && !newFiles.length && !filesPath.length}
         />
       </div>
       {smallImageOption && (
-        <label className={s.smallImageLabel}>
+        <label
+          className={s.smallImageLabel}
+          title={
+            "Accepter les images en dessous de 2000 px de large pour les formats paysage, ou en dessous de 2000px de hauteur pour les format portrait"
+          }
+        >
           <input
             type="checkbox"
             checked={acceptSmallImage}
             onChange={() => setAcceptSmallImage(!acceptSmallImage)}
           />
-          Accepter les images en dessous de 2000 px de large
+          Accepter les images en dessous de 2000 px
         </label>
       )}
     </div>
