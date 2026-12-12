@@ -102,21 +102,6 @@ export type Slide = YetSlide & {
   infos?: Infos;
 };
 
-export type GalleryImage = {
-  filename: string;
-  width: number;
-  height: number;
-  alt: string;
-  type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING | TYPE.POST;
-};
-
-export type GalleryData = {
-  galleryImages: GalleryImage[];
-  slides: Slide[];
-};
-
-export type Content = Map<LABEL, { text: string; image?: Image }>;
-
 export interface User {
   id: number;
   email: string;
@@ -156,10 +141,7 @@ export enum HomeLayout {
 
 export type KeyMeta = (typeof KEY_META)[keyof typeof KEY_META];
 
-export type Contact = Record<
-  LABEL.EMAIL | LABEL.ADDRESS | LABEL.PHONE | LABEL.TEXT_CONTACT,
-  string
->;
+export type Content = Record<LABEL, string>;
 
 export type ThemeTarget = {
   background: string;

@@ -7,31 +7,34 @@ import {
   resizeAndSaveImages,
 } from "~/server-functions/serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
-import { Contact } from "~/utils/type";
+import { Content, Image } from "~/utils/type";
 
-export const getHomeTextFn = createServerFn().handler(async () => {
-  const content = await db.query.content.findFirst({
-    columns: { text: true },
-    where: { label: LABEL.INTRO },
-  });
-  return content?.text;
-});
+export const getHomeTextFn = createServerFn().handler(
+  async (): Promise<string> => {
+    const content = await db.query.content.findFirst({
+      columns: { text: true },
+      where: { label: LABEL.INTRO },
+    });
+    return content?.text ?? "";
+  },
+);
 
-export const getHomeImagesFn = createServerFn().handler(async () =>
-  db
-    .select({
-      filename: contentImage.filename,
-      width: contentImage.width,
-      height: contentImage.height,
-      isMain: contentImage.isMain,
-    })
-    .from(content)
-    .where(eq(content.label, LABEL.SLIDER))
-    .innerJoin(contentImage, eq(contentImage.contentId, content.id)),
+export const getHomeImagesFn = createServerFn().handler(
+  async (): Promise<Image[]> =>
+    db
+      .select({
+        filename: contentImage.filename,
+        width: contentImage.width,
+        height: contentImage.height,
+        isMain: contentImage.isMain,
+      })
+      .from(content)
+      .where(eq(content.label, LABEL.SLIDER))
+      .innerJoin(contentImage, eq(contentImage.contentId, content.id)),
 );
 
 export const getContactContentFn = createServerFn().handler(
-  async (): Promise<Contact> => {
+  async (): Promise<Content> => {
     const contents = await db.query.content.findMany({
       columns: { label: true, text: true },
       where: {
@@ -40,49 +43,41 @@ export const getContactContentFn = createServerFn().handler(
         },
       },
     });
-    const record = Object.values(LABEL).reduce(
-      (acc, key) => {
-        acc[key] = "";
-        return acc;
-      },
-      {} as Record<LABEL, string>,
-    );
+
+    const content = {} as Content;
     for (let i = 0; i < contents.length; i++) {
-      record[contents[i].label as LABEL] = contents[i].text;
+      content[contents[i].label as LABEL] = contents[i].text;
     }
-    return record;
+    return content;
   },
 );
 
-export const getPresentationContentFn = createServerFn().handler(async () => {
-  const contents = await db.query.content.findMany({
-    columns: { id: true, label: true, text: true },
-    where: {
-      label: {
-        OR: [LABEL.DEMARCHE, LABEL.INSPIRATION, LABEL.PRESENTATION],
+export const getPresentationContentFn = createServerFn().handler(
+  async (): Promise<{ content: Content; image: Image | undefined }> => {
+    const contents = await db.query.content.findMany({
+      columns: { id: true, label: true, text: true },
+      where: {
+        label: {
+          OR: [LABEL.DEMARCHE, LABEL.INSPIRATION, LABEL.PRESENTATION],
+        },
       },
-    },
-  });
+    });
 
-  const map = new Map();
-  for await (const content of contents) {
-    if (content.label === LABEL.PRESENTATION) {
-      const image = await db.query.contentImage.findFirst({
-        where: { contentId: content.id },
-      });
-
-      map.set(LABEL.PRESENTATION, {
-        text: content.text,
-        image,
-      });
-    } else {
-      map.set(content.label, {
-        text: content.text,
-      });
+    let imageId = null;
+    const content = {} as Content;
+    for (let i = 0; i < contents.length; i++) {
+      content[contents[i].label as LABEL] = contents[i].text;
+      if (contents[i].label === LABEL.PRESENTATION) imageId = contents[i].id;
     }
-  }
-  return map;
-});
+
+    let image;
+    if (imageId)
+      image = await db.query.contentImage.findFirst({
+        where: { contentId: imageId },
+      });
+    return { content, image };
+  },
+);
 
 export const updateContentFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])

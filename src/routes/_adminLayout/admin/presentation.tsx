@@ -12,8 +12,7 @@ export const Route = createFileRoute("/_adminLayout/admin/presentation")({
 });
 
 function RouteComponent() {
-  const contents = Route.useLoaderData();
-  const image = contents.get(LABEL.PRESENTATION)?.image;
+  const { content, image } = Route.useLoaderData();
 
   return (
     <div className={s.container}>
@@ -29,7 +28,7 @@ function RouteComponent() {
       <TextForm
         dbKey={LABEL.PRESENTATION}
         isMeta={false}
-        text={contents.get(LABEL.PRESENTATION)?.text ?? ""}
+        text={content[LABEL.PRESENTATION]}
         title="Présentation (facultatif)"
         isTextArea
       />
@@ -37,7 +36,7 @@ function RouteComponent() {
       <TextForm
         dbKey={LABEL.DEMARCHE}
         isMeta={false}
-        text={contents.get(LABEL.DEMARCHE)?.text ?? ""}
+        text={content[LABEL.DEMARCHE]}
         title="Démarche artistique (facultatif)"
         isTextArea
       />
@@ -45,7 +44,7 @@ function RouteComponent() {
       <TextForm
         dbKey={LABEL.INSPIRATION}
         isMeta={false}
-        text={contents.get(LABEL.INSPIRATION)?.text ?? ""}
+        text={content[LABEL.INSPIRATION]}
         title="Inspiration (facultatif)"
         isTextArea
       />

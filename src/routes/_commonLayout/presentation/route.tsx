@@ -9,9 +9,9 @@ import React from "react";
 
 export const Route = createFileRoute("/_commonLayout/presentation")({
   loader: async ({ context }) => {
-    const content = await getPresentationContentFn();
+    const { content, image } = await getPresentationContentFn();
     const owner = context.metas[KEY_META.OWNER];
-    return { content, owner };
+    return { content, image, owner };
   },
   head: ({ match }) => {
     const { metas } = match.context;
@@ -29,10 +29,9 @@ export const Route = createFileRoute("/_commonLayout/presentation")({
 });
 
 function RouteComponent() {
-  const { content, owner } = Route.useLoaderData();
-  const image = content.get(LABEL.PRESENTATION)?.image;
-  const demarche = content.get(LABEL.DEMARCHE)?.text;
-  const inspiration = content.get(LABEL.INSPIRATION)?.text;
+  const { content, image, owner } = Route.useLoaderData();
+  const demarche = content[LABEL.DEMARCHE];
+  const inspiration = content[LABEL.INSPIRATION];
 
   return (
     <div className={s.limitedWidth}>
@@ -50,7 +49,7 @@ function RouteComponent() {
         />
       )}
       <section className={s.section}>
-        <p>{content.get(LABEL.PRESENTATION)?.text}</p>
+        <p>{content[LABEL.PRESENTATION]}</p>
       </section>
       {demarche && (
         <section className={s.section}>
