@@ -7,6 +7,7 @@ import {
   resizeAndSaveImages,
 } from "~/server-functions/serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
+import { Contact } from "~/utils/type";
 
 export const getHomeTextFn = createServerFn().handler(async () => {
   const content = await db.query.content.findFirst({
@@ -29,19 +30,29 @@ export const getHomeImagesFn = createServerFn().handler(async () =>
     .innerJoin(contentImage, eq(contentImage.contentId, content.id)),
 );
 
-export const getContactContentFn = createServerFn().handler(async () => {
-  const contents = await db.query.content.findMany({
-    columns: { label: true, text: true },
-    where: {
-      label: {
-        OR: [LABEL.ADDRESS, LABEL.PHONE, LABEL.EMAIL, LABEL.TEXT_CONTACT],
+export const getContactContentFn = createServerFn().handler(
+  async (): Promise<Contact> => {
+    const contents = await db.query.content.findMany({
+      columns: { label: true, text: true },
+      where: {
+        label: {
+          OR: [LABEL.ADDRESS, LABEL.PHONE, LABEL.EMAIL, LABEL.TEXT_CONTACT],
+        },
       },
-    },
-  });
-  const map = new Map();
-  contents.forEach((content) => map.set(content.label, { text: content.text }));
-  return map;
-});
+    });
+    const record = Object.values(LABEL).reduce(
+      (acc, key) => {
+        acc[key] = "";
+        return acc;
+      },
+      {} as Record<LABEL, string>,
+    );
+    for (let i = 0; i < contents.length; i++) {
+      record[contents[i].label as LABEL] = contents[i].text;
+    }
+    return record;
+  },
+);
 
 export const getPresentationContentFn = createServerFn().handler(async () => {
   const contents = await db.query.content.findMany({

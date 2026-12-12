@@ -156,6 +156,11 @@ export enum HomeLayout {
 
 export type KeyMeta = (typeof KEY_META)[keyof typeof KEY_META];
 
+export type Contact = Record<
+  LABEL.EMAIL | LABEL.ADDRESS | LABEL.PHONE | LABEL.TEXT_CONTACT,
+  string
+>;
+
 export type ThemeTarget = {
   background: string;
   text: string;

@@ -28,16 +28,16 @@ function RouteComponent() {
   const { metas } = Route.useRouteContext();
   const owner = metas[KEY_META.OWNER];
   const instagram = metas[KEY_META.INSTAGRAM];
-  const phone = content.get(LABEL.PHONE)?.text;
-  const email = content.get(LABEL.EMAIL)?.text;
-  const text = content.get(LABEL.TEXT_CONTACT)?.text;
+  const phone = content[LABEL.PHONE];
+  const email = content[LABEL.EMAIL];
+  const text = content[LABEL.TEXT_CONTACT];
 
   return (
     <>
       <h1 className="hidden">{`Contacter ${owner}`}</h1>
       <address className={s.section}>
         <p>{owner}</p>
-        <p>{content.get(LABEL.ADDRESS)?.text}</p>
+        <p>{content[LABEL.ADDRESS]}</p>
         <br />
         <p>
           <a href={`tel:+33${phone}`}>{phone}</a>

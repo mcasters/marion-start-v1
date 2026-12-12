@@ -19,14 +19,14 @@ function RouteComponent() {
       <TextForm
         dbKey={LABEL.ADDRESS}
         isMeta={false}
-        text={contents.get(LABEL.ADDRESS)?.text ?? ""}
+        text={contents[LABEL.ADDRESS]}
         title="Adresse"
       />
       <div className="separate" />
       <TextForm
         dbKey={LABEL.PHONE}
         isMeta={false}
-        text={contents.get(LABEL.PHONE)?.text ?? ""}
+        text={contents[LABEL.PHONE]}
         title="Téléphone"
         isPhone
       />
@@ -34,7 +34,7 @@ function RouteComponent() {
       <TextForm
         dbKey={LABEL.EMAIL}
         isMeta={false}
-        text={contents.get(LABEL.EMAIL)?.text ?? ""}
+        text={contents[LABEL.EMAIL]}
         title="E-mail"
         isEmail
       />
@@ -42,7 +42,7 @@ function RouteComponent() {
       <TextForm
         dbKey={LABEL.TEXT_CONTACT}
         isMeta={false}
-        text={contents.get(LABEL.TEXT_CONTACT)?.text ?? ""}
+        text={contents[LABEL.TEXT_CONTACT]}
         title="Texte d'accompagnement (facultatif)"
       />
     </div>
