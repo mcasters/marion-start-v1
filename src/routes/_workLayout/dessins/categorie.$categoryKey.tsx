@@ -22,8 +22,8 @@ export const Route = createFileRoute(
     return {
       meta: [
         ...seo(
-          `${metas.get(KEY_META.TITLE_DRAWING)} - ${text}`,
-          `${metas.get(KEY_META.DESCRIPTION_DRAWING)} - ${text}`,
+          `${metas[KEY_META.TITLE_DRAWING]} - ${text}`,
+          `${metas[KEY_META.DESCRIPTION_DRAWING]} - ${text}`,
           metas,
         ),
       ],

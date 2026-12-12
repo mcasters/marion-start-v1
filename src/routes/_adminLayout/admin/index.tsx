@@ -22,11 +22,7 @@ function RouteComponent() {
       <AdminTheme />
       <div className="separate" />
       <h2 className={s.title2}>Pied de page du site</h2>
-      <TextForm
-        dbKey={KEY_META.FOOTER}
-        text={metas.get(KEY_META.FOOTER) || ""}
-        isMeta
-      />
+      <TextForm dbKey={KEY_META.FOOTER} text={metas[KEY_META.FOOTER]} isMeta />
       <div className="separate" />
       <h2 className={s.title2}>
         Tchat (si t'as des questions ou des remarques)

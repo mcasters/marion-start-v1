@@ -15,7 +15,7 @@ interface Props {
 
 export default function Gallery({ items }: Props) {
   const { metas } = useRouteContext({ from: rootRouteId });
-  const owner = metas.get(KEY_META.OWNER);
+  const owner = metas[KEY_META.OWNER];
   const [index, setIndex] = useState<number>(-1);
   const rowHeight_sm = IMAGE_SIZES[Layout.GALLERY].HEIGHT.small;
   const rowHeight_md = IMAGE_SIZES[Layout.GALLERY].HEIGHT.large;

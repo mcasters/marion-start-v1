@@ -15,7 +15,7 @@ interface Props {
 }
 export default function WorkPage({ works, year, category, type }: Props) {
   const { metas } = useRouteContext({ from: rootRouteId });
-  const owner = metas.get(KEY_META.OWNER);
+  const owner = metas[KEY_META.OWNER];
   const [itemLayout, itemDarkBackground] = getWorkLayout(metas, type);
 
   return (

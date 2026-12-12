@@ -13,8 +13,8 @@ export const Route = createFileRoute("/_commonLayout/contact")({
     return {
       meta: [
         ...seo(
-          metas.get(KEY_META.TITLE_CONTACT),
-          metas.get(KEY_META.DESCRIPTION_CONTACT),
+          metas[KEY_META.TITLE_CONTACT],
+          metas[KEY_META.DESCRIPTION_CONTACT],
           metas,
         ),
       ],
@@ -26,8 +26,8 @@ export const Route = createFileRoute("/_commonLayout/contact")({
 function RouteComponent() {
   const content = Route.useLoaderData();
   const { metas } = Route.useRouteContext();
-  const owner = metas.get(KEY_META.OWNER);
-  const instagram = metas.get(KEY_META.INSTAGRAM);
+  const owner = metas[KEY_META.OWNER];
+  const instagram = metas[KEY_META.INSTAGRAM];
   const phone = content.get(LABEL.PHONE)?.text;
   const email = content.get(LABEL.EMAIL)?.text;
   const text = content.get(LABEL.TEXT_CONTACT)?.text;

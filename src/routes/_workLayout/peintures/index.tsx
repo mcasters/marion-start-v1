@@ -12,8 +12,8 @@ export const Route = createFileRoute("/_workLayout/peintures/")({
     return {
       meta: [
         ...seo(
-          metas.get(KEY_META.TITLE_PAINTING_HOME),
-          metas.get(KEY_META.DESCRIPTION_PAINTING_HOME),
+          metas[KEY_META.TITLE_PAINTING_HOME],
+          metas[KEY_META.DESCRIPTION_PAINTING_HOME],
           metas,
         ),
       ],

@@ -12,7 +12,7 @@ interface Props {
 
 export default function Nav2({ fixed, themePage }: Props) {
   const { metas, structTheme } = useRouteContext({ from: rootRouteId });
-  const owner = metas.get(KEY_META.OWNER);
+  const owner = metas[KEY_META.OWNER];
 
   return (
     <nav

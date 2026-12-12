@@ -6,6 +6,7 @@ import {
   HomeLayout,
   Image,
   ItemDarkBackground,
+  KeyMeta,
   Layout,
   Message,
   Post,
@@ -135,22 +136,22 @@ export const getEmptyMessage = (): Message => {
 };
 
 export const getWorkLayout = (
-  metas: Map<string, string>,
+  metas: Record<KeyMeta, string>,
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING,
 ): [Layout, ItemDarkBackground] => {
   const metaLayout =
     type === TYPE.PAINTING
-      ? metas.get(KEY_META.PAINTING_LAYOUT) || "1,1"
+      ? metas[KEY_META.PAINTING_LAYOUT] || "1,1"
       : type === TYPE.SCULPTURE
-        ? metas.get(KEY_META.SCULPTURE_LAYOUT) || "3,1"
-        : metas.get(KEY_META.DRAWING_LAYOUT) || "1,1";
+        ? metas[KEY_META.SCULPTURE_LAYOUT] || "3,1"
+        : metas[KEY_META.DRAWING_LAYOUT] || "1,1";
 
   const strings = metaLayout.split(",");
   return [parseInt(strings[0]), parseInt(strings[1])];
 };
 
-export const getHomeLayout = (metas: Map<string, string>): HomeLayout => {
-  return parseInt(metas.get(KEY_META.HOME_LAYOUT) || "0");
+export const getHomeLayout = (metas: Record<KeyMeta, string>): HomeLayout => {
+  return parseInt(metas[KEY_META.HOME_LAYOUT] || "0");
 };
 
 export const getYearsFromWorks = (items: Work[]): number[] => {

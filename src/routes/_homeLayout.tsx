@@ -20,7 +20,7 @@ function Home_Layout() {
     <>
       <HomeHeader
         isPlainHomeLayout={isPlainHomeLayout}
-        title={metas.get(KEY_META.OWNER) || ""}
+        title={metas[KEY_META.OWNER]}
         introduction={homeText || ""}
       />
       <main>

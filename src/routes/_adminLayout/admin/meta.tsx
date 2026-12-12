@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_adminLayout/admin/meta")({
 
 function RouteComponent() {
   const { metas } = Route.useRouteContext();
-  const isM = metas.get(KEY_META.OWNER)?.startsWith("M");
+  const isM = metas[KEY_META.OWNER]?.startsWith("M");
 
   return (
     <>
@@ -33,7 +33,7 @@ function RouteComponent() {
               <TextForm
                 dbKey={key}
                 isMeta
-                text={metas.get(key) || ""}
+                text={metas[key]}
                 title={value}
                 metaLayout={true}
               />
@@ -43,7 +43,7 @@ function RouteComponent() {
                 <TextForm
                   dbKey={key}
                   isMeta
-                  text={metas.get(key) || ""}
+                  text={metas[key]}
                   title={value}
                   metaLayout={true}
                   isTextArea

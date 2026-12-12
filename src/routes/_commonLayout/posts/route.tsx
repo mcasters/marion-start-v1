@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_commonLayout/posts")({
 function RouteComponent() {
   const posts = Route.useLoaderData();
   const { metas } = useRouteContext({ from: rootRouteId });
-  const owner = metas.get(KEY_META.OWNER);
+  const owner = metas[KEY_META.OWNER];
 
   return (
     <>

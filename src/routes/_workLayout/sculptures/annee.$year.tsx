@@ -16,8 +16,8 @@ export const Route = createFileRoute("/_workLayout/sculptures/annee/$year")({
     return {
       meta: [
         ...seo(
-          `${metas.get(KEY_META.TITLE_SCULPTURE)} - Année ${year}`,
-          `${metas.get(KEY_META.DESCRIPTION_SCULPTURE)} de l'année ${year}`,
+          `${metas[KEY_META.TITLE_SCULPTURE]} - Année ${year}`,
+          `${metas[KEY_META.DESCRIPTION_SCULPTURE]} de l'année ${year}`,
           metas,
         ),
       ],

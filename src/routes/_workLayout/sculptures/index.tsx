@@ -12,8 +12,8 @@ export const Route = createFileRoute("/_workLayout/sculptures/")({
     return {
       meta: [
         ...seo(
-          metas.get(KEY_META.TITLE_SCULPTURE_HOME),
-          metas.get(KEY_META.DESCRIPTION_SCULPTURE_HOME),
+          metas[KEY_META.TITLE_SCULPTURE_HOME],
+          metas[KEY_META.DESCRIPTION_SCULPTURE_HOME],
           metas,
         ),
       ],

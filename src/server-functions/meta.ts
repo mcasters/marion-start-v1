@@ -7,13 +7,22 @@ import { KeyMeta } from "~/utils/type";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
 
 export const getMetasFn = createServerFn().handler(
-  async (): Promise<Map<KeyMeta, string>> => {
+  async (): Promise<Record<KeyMeta, string>> => {
     const metas = await db.query.meta.findMany({
       columns: { id: false },
     });
-    const map: Map<KeyMeta, string> = new Map();
-    metas.forEach((meta) => map.set(meta.key as KeyMeta, meta.text));
-    return map;
+
+    const record = Object.values(KEY_META).reduce(
+      (acc, key) => {
+        acc[key] = "";
+        return acc;
+      },
+      {} as Record<KeyMeta, string>,
+    );
+    for (let i = 0; i < metas.length; i++) {
+      record[metas[i].key as KeyMeta] = metas[i].text;
+    }
+    return record;
   },
 );
 

@@ -11,8 +11,8 @@ export const Route = createFileRoute("/_homeLayout/")({
     return {
       meta: [
         ...seo(
-          metas.get(KEY_META.TITLE_HOME),
-          metas.get(KEY_META.DESCRIPTION_HOME),
+          metas[KEY_META.TITLE_HOME],
+          metas[KEY_META.DESCRIPTION_HOME],
           metas,
         ),
       ],

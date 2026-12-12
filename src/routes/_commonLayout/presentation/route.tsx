@@ -10,7 +10,7 @@ import React from "react";
 export const Route = createFileRoute("/_commonLayout/presentation")({
   loader: async ({ context }) => {
     const content = await getPresentationContentFn();
-    const owner = context.metas.get(KEY_META.OWNER);
+    const owner = context.metas[KEY_META.OWNER];
     return { content, owner };
   },
   head: ({ match }) => {
@@ -18,8 +18,8 @@ export const Route = createFileRoute("/_commonLayout/presentation")({
     return {
       meta: [
         ...seo(
-          metas.get(KEY_META.TITLE_PRESENTATION),
-          metas.get(KEY_META.DESCRIPTION_PRESENTATION),
+          metas[KEY_META.TITLE_PRESENTATION],
+          metas[KEY_META.DESCRIPTION_PRESENTATION],
           metas,
         ),
       ],

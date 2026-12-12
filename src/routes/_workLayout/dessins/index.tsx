@@ -12,8 +12,8 @@ export const Route = createFileRoute("/_workLayout/dessins/")({
     return {
       meta: [
         ...seo(
-          metas.get(KEY_META.TITLE_DRAWING_HOME),
-          metas.get(KEY_META.DESCRIPTION_DRAWING_HOME),
+          metas[KEY_META.TITLE_DRAWING_HOME],
+          metas[KEY_META.DESCRIPTION_DRAWING_HOME],
           metas,
         ),
       ],

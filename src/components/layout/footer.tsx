@@ -19,7 +19,7 @@ export default function Footer({ themePage }: Props) {
         backgroundColor: structTheme[themePage].footer.background,
       }}
     >
-      <p>{metas.get(KEY_META.FOOTER)}</p>
+      <p>{metas[KEY_META.FOOTER]}</p>
       {!session?.email && (
         <Link
           to={ROUTES.LOGIN}
