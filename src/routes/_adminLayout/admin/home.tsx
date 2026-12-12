@@ -26,12 +26,7 @@ function RouteComponent() {
       <HomeLayoutForm />
       <div className="separate" />
       <h2 className={s.title2}>{`Texte d'accueil (facultatif)`}</h2>
-      <TextForm
-        dbKey={LABEL.INTRO}
-        text={text ?? ""}
-        isMeta={false}
-        isTextArea
-      />
+      <TextForm dbKey={LABEL.INTRO} text={text} isMeta={false} isTextArea />
       <div className="separate" />
       <h2
         className={s.title2WithInfo}

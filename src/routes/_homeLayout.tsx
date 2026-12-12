@@ -21,7 +21,7 @@ function Home_Layout() {
       <HomeHeader
         isPlainHomeLayout={isPlainHomeLayout}
         title={metas[KEY_META.OWNER]}
-        introduction={homeText || ""}
+        introduction={homeText}
       />
       <main>
         <Outlet />
