@@ -28,7 +28,7 @@ export default function FormButtons({ onCancel, disabled = false }: Props) {
             pending || disabled ? undefined : "2px solid var(--color-main)",
         }}
       >
-        {pending ? "Envoi..." : "Enregistrer"}
+        {pending ? "Traitement..." : "Enregistrer"}
       </button>
       <button
         onClick={() => onCancel()}

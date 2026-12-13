@@ -157,10 +157,8 @@ export const getHomeLayout = (metas: Record<KeyMeta, string>): HomeLayout => {
 export const getYearsFromWorks = (items: Work[]): number[] => {
   const years: number[] = [];
   items.forEach((item) => {
-    const date = new Date(item.date);
-    years.push(date.getFullYear());
+    years.push(item.date.getFullYear());
   });
-
   return [...new Set(years)];
 };
 
