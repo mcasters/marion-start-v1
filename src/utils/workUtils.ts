@@ -99,11 +99,11 @@ export const createWorkObject = (data: PaintingDb | DrawingDb): Work => {
 
 export const createSculptureWorkObject = (
   sculptures: SculptureDb[],
-  sculptureImage: SculptureImageDb[],
+  sculptureImages: SculptureImageDb[],
 ): Work[] => {
   const imagesBySculpture = new Map<number, Image[]>();
 
-  for (const image of sculptureImage) {
+  for (const image of sculptureImages) {
     const list = imagesBySculpture.get(image.sculptureId) ?? [];
     list.push(image);
     imagesBySculpture.set(image.sculptureId, list);
