@@ -10,7 +10,7 @@ import {
   getCreateItemFn,
   getDeleteItemFn,
   getUpdateItemFn,
-} from "~/server-functions";
+} from "~/server/server-functions";
 
 interface Props {
   works: Work[];

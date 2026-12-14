@@ -4,7 +4,7 @@ import {
   useRouteContext,
 } from "@tanstack/react-router";
 import s from "~/styles/page.module.css";
-import { getPostsFn } from "~/server-functions/posts";
+import { getPostsFn } from "~/server/server-functions/posts";
 import React from "react";
 import { KEY_META } from "~/constants/admin";
 import PostArticle from "~/components/postArticle";

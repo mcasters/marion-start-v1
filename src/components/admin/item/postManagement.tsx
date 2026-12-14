@@ -5,7 +5,7 @@ import SelectableList from "~/components/admin/common/selectableList/selectableL
 import SelectableRow from "~/components/admin/common/selectableList/selectableRow";
 import PostForm from "~/components/admin/item/form/postForm";
 import { TYPE } from "~/db/schema";
-import { getDeleteItemFn } from "~/server-functions";
+import { getDeleteItemFn } from "~/server/server-functions";
 
 interface Props {
   posts: Post[];

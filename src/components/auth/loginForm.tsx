@@ -1,5 +1,5 @@
 import s from "./authentication.module.css";
-import { loginFn } from "~/server-functions/auth";
+import { loginFn } from "~/server/server-functions/auth";
 import React, { useState } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";

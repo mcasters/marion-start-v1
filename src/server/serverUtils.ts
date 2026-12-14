@@ -4,7 +4,7 @@ import { TYPE } from "~/db/schema";
 import { Image } from "~/utils/type";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { PublicError } from "~/server-functions/errors";
+import { PublicError } from "~/server/server-functions/errors";
 import type { SharpConstructor, SharpOptions } from "sharp";
 
 export const resizeAndSaveImages = async (

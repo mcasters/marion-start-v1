@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import s from "~/components/admin/admin.module.css";
 import { getHomeLayout } from "~/utils/commonUtils";
 import { KEY_META } from "~/constants/admin";
-import { updateMetaFn } from "~/server-functions/meta";
+import { updateMetaFn } from "~/server/server-functions/meta";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import {
   rootRouteId,

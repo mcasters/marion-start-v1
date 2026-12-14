@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getContactContentFn } from "~/server-functions/content";
+import { getContactContentFn } from "~/server/server-functions/content";
 import { KEY_META } from "~/constants/admin";
 import { LABEL } from "~/db/schema";
 import s from "~/styles/page.module.css";

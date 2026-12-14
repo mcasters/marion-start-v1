@@ -1,7 +1,10 @@
 import { Theme } from "~/utils/type";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import { useAlert } from "~/components/admin/context/alertProvider";
-import { activateThemeFn, deleteThemeFn } from "~/server-functions/theme";
+import {
+  activateThemeFn,
+  deleteThemeFn,
+} from "~/server/server-functions/theme";
 import { useRouter } from "@tanstack/react-router";
 import { THEME } from "~/constants/admin";
 import { useQueryClient } from "@tanstack/react-query";

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import s from "~/components/admin/admin.module.css";
-import { getMessagesFn } from "~/server-functions/message";
+import { getMessagesFn } from "~/server/server-functions/message";
 import { KEY_META } from "~/constants/admin";
 import { TextForm } from "~/components/admin/text/textForm";
 import ChatMessages from "~/components/admin/chatMessage/chatMessages";

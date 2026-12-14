@@ -1,16 +1,13 @@
 import { createPostData, createPostObject } from "~/utils/workUtils";
 import { post, postImage, TYPE } from "~/db/schema";
 import { db } from "~/db";
-import {
-  deleteFile,
-  resizeAndSaveImages,
-} from "~/server-functions/serverUtils";
+import { deleteFile, resizeAndSaveImages } from "~/server/serverUtils";
 import { eq, inArray } from "drizzle-orm";
 import { createServerFn } from "@tanstack/react-start";
 import { notFound } from "@tanstack/react-router";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
 import { Image } from "~/utils/type";
-import { PublicError } from "~/server-functions/errors";
+import { PublicError } from "~/server/server-functions/errors";
 
 export const getPostsFn = createServerFn().handler(async () => {
   const posts = await db.query.post.findMany({

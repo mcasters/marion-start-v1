@@ -5,7 +5,7 @@ import SelectableList from "~/components/admin/common/selectableList/selectableL
 import SelectableRow from "~/components/admin/common/selectableList/selectableRow";
 import CategoryForm from "~/components/admin/item/form/categoryForm";
 import { TYPE } from "~/db/schema";
-import { getDeleteCategoryFn } from "~/server-functions";
+import { getDeleteCategoryFn } from "~/server/server-functions";
 
 interface Props {
   categories: AdminCategory[];

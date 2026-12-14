@@ -3,7 +3,7 @@ import { Image, Post } from "~/utils/type";
 import ImageInput from "~/components/admin/common/image/imageInput";
 import { TYPE } from "~/db/schema";
 import { useRouter } from "@tanstack/react-router";
-import { getCreateItemFn, getUpdateItemFn } from "~/server-functions";
+import { getCreateItemFn, getUpdateItemFn } from "~/server/server-functions";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import FormButtons from "~/components/admin/common/button/FormButtons";
 

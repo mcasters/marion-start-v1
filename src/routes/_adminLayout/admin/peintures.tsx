@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { TYPE } from "~/db/schema";
 import s from "~/components/admin/admin.module.css";
-import { getAdminPaintingCategoriesFn } from "~/server-functions/paintings";
+import { getAdminPaintingCategoriesFn } from "~/server/server-functions/paintings";
 import WorkLayoutForm from "~/components/admin/item/form/workLayoutForm";
 import WorkManagement from "~/components/admin/item/workManagement";
 import CategoryManagement from "~/components/admin/item/categoryManagement";

@@ -3,7 +3,7 @@ import { TYPE } from "~/db/schema";
 import s from "~/components/admin/admin.module.css";
 import WorkLayoutForm from "~/components/admin/item/form/workLayoutForm";
 import WorkManagement from "~/components/admin/item/workManagement";
-import { getAdminSculptureCategoriesFn } from "~/server-functions/sculptures";
+import { getAdminSculptureCategoriesFn } from "~/server/server-functions/sculptures";
 import CategoryManagement from "~/components/admin/item/categoryManagement";
 
 export const Route = createFileRoute("/_adminLayout/admin/sculptures")({

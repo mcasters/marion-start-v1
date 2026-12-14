@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Image } from "~/utils/type";
 import ImageInput from "~/components/admin/common/image/imageInput";
 import { LABEL } from "~/db/schema";
-import { updateImageContentFn } from "~/server-functions/content";
+import { updateImageContentFn } from "~/server/server-functions/content";
 import { useRouter } from "@tanstack/react-router";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import FormButtons from "~/components/admin/common/button/FormButtons";

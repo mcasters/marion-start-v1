@@ -3,7 +3,7 @@ import { NotFound } from "~/components/NotFound";
 import { WorkErrorComponent } from "~/components/WorkError";
 import { TYPE } from "~/db/schema";
 import WorkPage from "~/components/work/workPage";
-import { getSculptureByCategoryFn } from "~/server-functions/sculptures";
+import { getSculptureByCategoryFn } from "~/server/server-functions/sculptures";
 import { seo } from "~/utils/seo";
 import { KEY_META } from "~/constants/admin";
 

@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getHomeImagesFn, getHomeTextFn } from "~/server-functions/content";
+import {
+  getHomeImagesFn,
+  getHomeTextFn,
+} from "~/server/server-functions/content";
 import s from "~/components/admin/admin.module.css";
 import { HomeLayoutForm } from "~/components/admin/home/homeLayoutForm";
 import { LABEL } from "~/db/schema";

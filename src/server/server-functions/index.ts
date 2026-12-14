@@ -6,7 +6,7 @@ import {
   deletePaintingFn,
   updatePaintingCategoryFn,
   updatePaintingFn,
-} from "~/server-functions/paintings";
+} from "~/server/server-functions/paintings";
 import {
   createSculptureCategoryFn,
   createSculptureFn,
@@ -14,7 +14,7 @@ import {
   deleteSculptureFn,
   updateSculptureCategoryFn,
   updateSculptureFn,
-} from "~/server-functions/sculptures";
+} from "~/server/server-functions/sculptures";
 import {
   createDrawingCategoryFn,
   createDrawingFn,
@@ -22,12 +22,12 @@ import {
   deleteDrawingFn,
   updateDrawingCategoryFn,
   updateDrawingFn,
-} from "~/server-functions/drawings";
+} from "~/server/server-functions/drawings";
 import {
   createPostFn,
   deletePostFn,
   updatePostFn,
-} from "~/server-functions/posts";
+} from "~/server/server-functions/posts";
 
 export const getCreateItemFn = (
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING | TYPE.POST,

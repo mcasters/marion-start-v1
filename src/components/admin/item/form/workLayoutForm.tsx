@@ -7,7 +7,7 @@ import {
   useRouteContext,
   useRouter,
 } from "@tanstack/react-router";
-import { updateMetaFn } from "~/server-functions/meta";
+import { updateMetaFn } from "~/server/server-functions/meta";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import { MESSAGE } from "~/constants/admin";
 import { useQueryClient } from "@tanstack/react-query";

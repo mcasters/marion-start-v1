@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import s from "~/components/admin/admin.module.css";
-import { getPostsFn } from "~/server-functions/posts";
+import { getPostsFn } from "~/server/server-functions/posts";
 import PostManagement from "~/components/admin/item/postManagement";
 
 export const Route = createFileRoute("/_adminLayout/admin/posts")({

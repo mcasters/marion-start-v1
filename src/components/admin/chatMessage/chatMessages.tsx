@@ -4,7 +4,10 @@ import { Message } from "~/utils/type";
 import ChatMessage from "~/components/admin/chatMessage/chatMessage";
 import { getEmptyMessage } from "~/utils/commonUtils";
 import useMenuManagement from "~/components/hooks/useMenuManagement";
-import { addMessageFn, updateMessageFn } from "~/server-functions/message";
+import {
+  addMessageFn,
+  updateMessageFn,
+} from "~/server/server-functions/message";
 import {
   rootRouteId,
   useRouteContext,

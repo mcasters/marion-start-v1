@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LABEL } from "~/db/schema";
 import s from "~/components/admin/admin.module.css";
-import { getPresentationContentFn } from "~/server-functions/content";
+import { getPresentationContentFn } from "~/server/server-functions/content";
 import ImagesForm from "~/components/admin/common/image/imagesForm";
 import { TextForm } from "~/components/admin/text/textForm";
 

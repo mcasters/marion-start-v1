@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NotFound } from "~/components/NotFound";
 import { WorkErrorComponent } from "~/components/WorkError";
-import { getPaintingByYearFn } from "~/server-functions/paintings";
+import { getPaintingByYearFn } from "~/server/server-functions/paintings";
 import WorkPage from "~/components/work/workPage";
 import { TYPE } from "~/db/schema";
 import { seo } from "~/utils/seo";

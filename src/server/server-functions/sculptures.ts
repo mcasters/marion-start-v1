@@ -16,12 +16,9 @@ import {
 } from "~/utils/workUtils";
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import {
-  deleteFile,
-  resizeAndSaveImages,
-} from "~/server-functions/serverUtils";
+import { deleteFile, resizeAndSaveImages } from "~/server/serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
-import { PublicError } from "~/server-functions/errors";
+import { PublicError } from "~/server/server-functions/errors";
 
 export const getSculptureCategoriesFn = createServerFn().handler(
   async (): Promise<{

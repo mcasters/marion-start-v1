@@ -21,7 +21,7 @@ import {
   ThemeTarget,
 } from "~/utils/type";
 import ColorPicker from "~/components/admin/theme/dashboard/colorPicker";
-import { createPresetColorFn } from "~/server-functions/theme";
+import { createPresetColorFn } from "~/server/server-functions/theme";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import s from "../adminTheme.module.css";
 import { useQueryClient } from "@tanstack/react-query";

@@ -1,5 +1,5 @@
 import { createMiddleware } from "@tanstack/react-start";
-import { getCurrentSessionFn } from "~/server-functions/auth";
+import { getCurrentSessionFn } from "~/server/server-functions/auth";
 
 export const authMiddleware = createMiddleware({ type: "function" }).server(
   async ({ next }) => {

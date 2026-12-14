@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getSculptureCategoriesFn } from "~/server-functions/sculptures";
+import { getSculptureCategoriesFn } from "~/server/server-functions/sculptures";
 import WorkIndex from "~/components/work/workIndex";
 import { TYPE } from "~/db/schema";
 import { seo } from "~/utils/seo";

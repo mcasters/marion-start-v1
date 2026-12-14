@@ -8,7 +8,7 @@ import {
 import { useRef } from "react";
 import { ADMIN_MENU, ROUTES } from "~/constants/specific/routes";
 import s from "./adminHeader.module.css";
-import { logoutFn } from "~/server-functions/auth";
+import { logoutFn } from "~/server/server-functions/auth";
 import { useQueryClient } from "@tanstack/react-query";
 
 type Props = {

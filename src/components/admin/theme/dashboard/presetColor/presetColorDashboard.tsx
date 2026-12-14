@@ -7,7 +7,7 @@ import {
   deletePresetColorFn,
   updatePresetColorFn,
   updatePresetColorsOrderFn,
-} from "~/server-functions/theme";
+} from "~/server/server-functions/theme";
 import s from "~/components/admin/theme/adminTheme.module.css";
 import React, { useEffect, useRef, useState } from "react";
 import PresetColorPicker from "~/components/admin/theme/dashboard/presetColor/presetColorPicker";

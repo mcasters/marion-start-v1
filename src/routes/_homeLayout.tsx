@@ -4,7 +4,7 @@ import HomeHeader from "~/components/layout/header/homeHeader";
 import { KEY_META } from "~/constants/admin";
 import { getHomeLayout } from "~/utils/commonUtils";
 import { HomeLayout } from "~/utils/type";
-import { getHomeTextFn } from "~/server-functions/content";
+import { getHomeTextFn } from "~/server/server-functions/content";
 
 export const Route = createFileRoute("/_homeLayout")({
   loader: async () => await getHomeTextFn(),

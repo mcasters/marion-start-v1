@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createThemeFn, updateThemeFn } from "~/server-functions/theme";
+import { createThemeFn, updateThemeFn } from "~/server/server-functions/theme";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import { useRouter } from "@tanstack/react-router";

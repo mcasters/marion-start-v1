@@ -1,7 +1,7 @@
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { DrawingCategory, Image, Work } from "~/utils/type";
-import { drawing, drawingCategory, TYPE } from "~/db/schema";
+import { Image, PaintingCategory, PaintingDb, Work } from "~/utils/type";
+import { painting, paintingCategory, TYPE } from "~/db/schema";
 import { db } from "~/db";
 import { getNoCategory } from "~/utils/commonUtils";
 import {
@@ -11,33 +11,30 @@ import {
   createWorkObject,
 } from "~/utils/workUtils";
 import { asc, eq } from "drizzle-orm";
-import {
-  deleteFile,
-  resizeAndSaveImages,
-} from "~/server-functions/serverUtils";
+import { deleteFile, resizeAndSaveImages } from "../serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
-import { PublicError } from "~/server-functions/errors";
+import { PublicError } from "~/server/server-functions/errors";
 
-export const getDrawingCategoriesFn = createServerFn().handler(
-  async (): Promise<{ categories: DrawingCategory[]; years: number[] }> => {
-    const categories = await db.query.drawingCategory.findMany({
-      where: { drawings: true },
+export const getPaintingCategoriesFn = createServerFn().handler(
+  async (): Promise<{ categories: PaintingCategory[]; years: number[] }> => {
+    const categories = await db.query.paintingCategory.findMany({
+      where: { paintings: true },
       orderBy: { value: "asc" },
     });
 
-    const drawingWithNoCategory = await db.query.drawing.findFirst({
+    const paintingWithNoCategory = await db.query.painting.findFirst({
       where: { categoryId: { isNull: true } },
     });
 
-    if (drawingWithNoCategory)
-      categories.push(getNoCategory(TYPE.DRAWING) as DrawingCategory);
+    if (paintingWithNoCategory)
+      categories.push(getNoCategory(TYPE.PAINTING) as PaintingCategory);
 
     const yearsData = await db
       .selectDistinct({
-        date: drawing.date,
+        date: painting.date,
       })
-      .from(drawing)
-      .orderBy(asc(drawing.date));
+      .from(painting)
+      .orderBy(asc(painting.date));
 
     const years: number[] = [];
     yearsData.forEach((item) => years.push(new Date(item.date).getFullYear()));
@@ -46,10 +43,10 @@ export const getDrawingCategoriesFn = createServerFn().handler(
   },
 );
 
-export const getDrawingByYearFn = createServerFn()
+export const getPaintingByYearFn = createServerFn()
   .validator((d: string) => d)
   .handler(async ({ data }) => {
-    const drawings = await db.query.drawing.findMany({
+    const paintings = await db.query.painting.findMany({
       columns: {
         createdAt: false,
       },
@@ -61,34 +58,36 @@ export const getDrawingByYearFn = createServerFn()
       },
       orderBy: { date: "desc" },
     });
-    if (drawings.length === 0) throw notFound();
-    const works = drawings.map((data) => createWorkObject(data));
+    if (paintings.length === 0) throw notFound();
+
+    const works = paintings.map((data) => createWorkObject(data));
     return { works, year: data };
   });
 
-export const getDrawingsByCategoryFn = createServerFn()
+export const getPaintingsByCategoryFn = createServerFn()
   .validator((d: string) => d)
   .handler(async ({ data }) => {
-    let category: DrawingCategory | undefined;
+    let category: PaintingCategory | undefined;
     let works: Work[] = [];
-    let drawings = [];
+    let paintings: PaintingDb[] = [];
 
     if (data === "no-category") {
-      category = getNoCategory(TYPE.DRAWING) as DrawingCategory;
-      drawings = await db.query.drawing.findMany({
+      category = getNoCategory(TYPE.PAINTING) as PaintingCategory;
+      paintings = await db.query.painting.findMany({
         columns: {
           createdAt: false,
         },
         where: { categoryId: { isNull: true } },
         orderBy: { date: "desc" },
       });
+      works = paintings.map((d) => createWorkObject(d));
     } else {
-      category = await db.query.drawingCategory.findFirst({
+      category = await db.query.paintingCategory.findFirst({
         where: { key: data },
       });
       if (!category) throw notFound();
 
-      drawings = await db.query.drawing.findMany({
+      paintings = await db.query.painting.findMany({
         columns: {
           createdAt: false,
         },
@@ -96,9 +95,9 @@ export const getDrawingsByCategoryFn = createServerFn()
         orderBy: { date: "desc" },
       });
     }
-    if (drawings.length === 0) throw notFound();
+    if (paintings.length === 0) throw notFound();
 
-    works = drawings.map((d) => createWorkObject(d));
+    works = paintings.map((d) => createWorkObject(d));
     return { works, category };
   });
 
@@ -108,26 +107,26 @@ ADMIN
 *
  */
 
-export const getAdminDrawingCategoriesFn = createServerFn().handler(
+export const getAdminPaintingCategoriesFn = createServerFn().handler(
   async () => {
-    const drawings = await db.query.drawing.findMany({
+    const paintings = await db.query.painting.findMany({
       columns: {
         createdAt: false,
       },
       orderBy: { date: "desc" },
     });
-    const works = drawings.map((p) => {
+    const works = paintings.map((p) => {
       return { ...createWorkObject(p) } as Work;
     });
 
-    const categories = await db.query.drawingCategory.findMany({
+    const categories = await db.query.paintingCategory.findMany({
       orderBy: { value: "asc" },
     });
-    return createAdminCategoryObjects(categories, works, TYPE.DRAWING);
+    return createAdminCategoryObjects(categories, works, TYPE.PAINTING);
   },
 );
 
-export const createDrawingFn = createServerFn({ method: "POST" })
+export const createPaintingFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator((data: FormData) => {
     if (!(data instanceof FormData)) throw new Error("Expected FormData");
@@ -135,12 +134,13 @@ export const createDrawingFn = createServerFn({ method: "POST" })
   })
   .handler(async ({ data: formData }) => {
     const rawFormData = Object.fromEntries(formData);
+    const type = TYPE.PAINTING;
     const title = String(rawFormData.title ?? "").trim();
     const fileToAdd = formData.get("filesToAdd") as File | null;
     let image: Image | null = null;
 
     try {
-      if (await db.query.drawing.findFirst({ where: { title } })) {
+      if (await db.query.painting.findFirst({ where: { title } })) {
         return {
           message: `Erreur : le titre "${title}" existe déjà`,
           isError: true,
@@ -153,17 +153,17 @@ export const createDrawingFn = createServerFn({ method: "POST" })
           isError: true,
         };
 
-      image = await resizeAndSaveImages(fileToAdd, title, TYPE.DRAWING, false);
+      image = await resizeAndSaveImages(fileToAdd, title, type, false);
 
       const data = createCommonData(rawFormData, image);
-      await db.insert(drawing).values(data);
+      await db.insert(painting).values(data);
 
-      return { message: `Dessin ajouté`, isError: false };
+      return { message: `Peinture ajoutée`, isError: false };
     } catch (err) {
       if (image) {
-        await deleteFile(TYPE.DRAWING, image.filename);
+        await deleteFile(type, image.filename);
       }
-      console.error("[createDrawingFn]", err);
+      console.error("[createPaintingFn]", err);
 
       return {
         message:
@@ -175,7 +175,7 @@ export const createDrawingFn = createServerFn({ method: "POST" })
     }
   });
 
-export const updateDrawingFn = createServerFn({ method: "POST" })
+export const updatePaintingFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator((data: FormData) => {
     if (!(data instanceof FormData)) throw new Error("Expected FormData");
@@ -183,7 +183,7 @@ export const updateDrawingFn = createServerFn({ method: "POST" })
   })
   .handler(async ({ data: formData }) => {
     const rawFormData = Object.fromEntries(formData);
-    const type = TYPE.DRAWING;
+    const type = TYPE.PAINTING;
     const id = Number(rawFormData.id);
     const title = String(rawFormData.title ?? "").trim();
     const fileToAdd = formData.get("filesToAdd") as File | null;
@@ -191,15 +191,12 @@ export const updateDrawingFn = createServerFn({ method: "POST" })
     let image: Image | null = null;
 
     try {
-      const toUpdate = await db.query.drawing.findFirst({ where: { id } });
+      const toUpdate = await db.query.painting.findFirst({ where: { id } });
       if (!toUpdate)
-        return {
-          message: `Erreur : dessin introuvable`,
-          isError: true,
-        };
+        return { message: `Erreur : peinture introuvable`, isError: true };
 
       if (toUpdate.title !== title) {
-        const titleAlreadyExists = await db.query.drawing.findFirst({
+        const titleAlreadyExists = await db.query.painting.findFirst({
           where: { title },
         });
         if (titleAlreadyExists)
@@ -213,30 +210,29 @@ export const updateDrawingFn = createServerFn({ method: "POST" })
         image = await resizeAndSaveImages(fileToAdd, title, type);
 
       const data = createCommonData(rawFormData, image);
-      await db.update(drawing).set(data).where(eq(drawing.id, id));
+      await db.update(painting).set(data).where(eq(painting.id, id));
 
       if (image) {
         await deleteFile(type, toUpdate.imageFilename);
-
         await db
-          .update(drawingCategory)
+          .update(paintingCategory)
           .set({ imageFilename: "" })
-          .where(eq(drawingCategory.imageFilename, toUpdate.imageFilename));
+          .where(eq(paintingCategory.imageFilename, toUpdate.imageFilename));
       }
 
       if (oldCategoryId)
         await db
-          .update(drawingCategory)
+          .update(paintingCategory)
           .set({ imageFilename: "" })
-          .where(eq(drawingCategory.imageFilename, toUpdate.imageFilename));
+          .where(eq(paintingCategory.imageFilename, toUpdate.imageFilename));
 
-      return { message: "Dessin modifié", isError: false };
+      return { message: "Peinture modifiée", isError: false };
     } catch (err) {
       // Erreur d'analyse Webstorm, à garder !
       if (image) {
         await deleteFile(type, image.filename);
       }
-      console.error("[updateDrawingFn]", err);
+      console.error("[updatePaintingFn]", err);
 
       return {
         message:
@@ -248,32 +244,32 @@ export const updateDrawingFn = createServerFn({ method: "POST" })
     }
   });
 
-export const deleteDrawingFn = createServerFn({ method: "POST" })
+export const deletePaintingFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator((data: { id: number }) => data)
   .handler(async ({ data: { id } }) => {
     try {
-      const toDelete = await db.query.drawing.findFirst({
+      const toDelete = await db.query.painting.findFirst({
         where: { id },
       });
 
       if (!toDelete)
-        return { message: `Erreur : dessin introuvable`, isError: true };
+        return { message: `Erreur : peinture introuvable`, isError: true };
 
-      await deleteFile(TYPE.DRAWING, toDelete.imageFilename);
-      await db.delete(drawing).where(eq(drawing.id, id));
+      await deleteFile(TYPE.PAINTING, toDelete.imageFilename);
+      await db.delete(painting).where(eq(painting.id, id));
       await db
-        .update(drawingCategory)
+        .update(paintingCategory)
         .set({ imageFilename: "" })
-        .where(eq(drawingCategory.imageFilename, toDelete.imageFilename));
+        .where(eq(paintingCategory.imageFilename, toDelete.imageFilename));
 
-      return { message: `Dessin supprimé`, isError: false };
+      return { message: `Peinture supprimée`, isError: false };
     } catch (e) {
       return { message: `Erreur à la suppression`, isError: true };
     }
   });
 
-export const createDrawingCategoryFn = createServerFn({ method: "POST" })
+export const createPaintingCategoryFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator((data: FormData) => {
     if (!(data instanceof FormData)) throw new Error("Expected FormData");
@@ -285,7 +281,7 @@ export const createDrawingCategoryFn = createServerFn({ method: "POST" })
     const data = createCategoryData(rawFormData);
 
     try {
-      const alreadyExists = await db.query.drawingCategory.findFirst({
+      const alreadyExists = await db.query.paintingCategory.findFirst({
         where: { value },
       });
       if (alreadyExists)
@@ -294,7 +290,7 @@ export const createDrawingCategoryFn = createServerFn({ method: "POST" })
           isError: true,
         };
 
-      await db.insert(drawingCategory).values(data);
+      await db.insert(paintingCategory).values(data);
 
       return { message: "Catégorie ajoutée", isError: false };
     } catch (e) {
@@ -302,7 +298,7 @@ export const createDrawingCategoryFn = createServerFn({ method: "POST" })
     }
   });
 
-export const updateDrawingCategoryFn = createServerFn({ method: "POST" })
+export const updatePaintingCategoryFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator((data: FormData) => {
     if (!(data instanceof FormData)) throw new Error("Expected FormData");
@@ -315,18 +311,18 @@ export const updateDrawingCategoryFn = createServerFn({ method: "POST" })
     const data = createCategoryData(rawFormData);
 
     try {
-      const catToUpdate = await db.query.drawingCategory.findFirst({
+      const toUpdate = await db.query.paintingCategory.findFirst({
         where: { id },
       });
 
-      if (!catToUpdate) {
+      if (!toUpdate) {
         return {
           message: "Erreur : catégorie à modifier inexistante",
           isError: true,
         };
       }
 
-      const valueAlreadyExist = await db.query.drawingCategory.findFirst({
+      const valueAlreadyExist = await db.query.paintingCategory.findFirst({
         where: { NOT: { id }, value },
       });
       if (valueAlreadyExist) {
@@ -337,9 +333,9 @@ export const updateDrawingCategoryFn = createServerFn({ method: "POST" })
       }
 
       await db
-        .update(drawingCategory)
+        .update(paintingCategory)
         .set(data)
-        .where(eq(drawingCategory.id, id));
+        .where(eq(paintingCategory.id, id));
 
       return { message: "Catégorie modifiée", isError: false };
     } catch (e) {
@@ -347,21 +343,22 @@ export const updateDrawingCategoryFn = createServerFn({ method: "POST" })
     }
   });
 
-export const deleteDrawingCategoryFn = createServerFn({ method: "POST" })
+export const deletePaintingCategoryFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator((data: { id: number }) => data)
   .handler(async ({ data: { id } }) => {
     try {
-      const catToDelete = await db.query.drawingCategory.findFirst({
+      const toDelete = await db.query.paintingCategory.findFirst({
         where: { id },
       });
 
-      if (!catToDelete) {
+      if (!toDelete) {
         return { message: "Erreur : catégorie inexistante", isError: true };
       }
 
-      await db.delete(drawingCategory).where(eq(drawingCategory.id, id));
-      return { message: "Catégorie supprimé", isError: false };
+      await db.delete(paintingCategory).where(eq(paintingCategory.id, id));
+
+      return { message: "Catégorie supprimée", isError: false };
     } catch (e) {
       return { message: `Erreur à la suppression : ${e}`, isError: true };
     }

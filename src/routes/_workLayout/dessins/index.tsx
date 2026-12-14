@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import WorkIndex from "~/components/work/workIndex";
 import { TYPE } from "~/db/schema";
-import { getDrawingCategoriesFn } from "~/server-functions/drawings";
+import { getDrawingCategoriesFn } from "~/server/server-functions/drawings";
 import { seo } from "~/utils/seo";
 import { KEY_META } from "~/constants/admin";
 

@@ -4,10 +4,10 @@ import {
   getActiveThemeFn,
   getPresetColorsFn,
   getThemes,
-} from "~/server-functions/theme";
+} from "~/server/server-functions/theme";
 import * as React from "react";
 import { AlertProvider } from "~/components/admin/context/alertProvider";
-import { getCurrentSessionFn } from "~/server-functions/auth";
+import { getCurrentSessionFn } from "~/server/server-functions/auth";
 
 export const Route = createFileRoute("/_adminLayout/admin")({
   beforeLoad: async () => {
