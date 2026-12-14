@@ -18,7 +18,6 @@
     "audit:mobile": "mkdir -p .reports && lighthouse https://marioncasters.fr/dessins/categorie/transe --chrome-flags=\"--headless\" --output=html --output-path=./.reports/audit-mobile.html --view"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-router-devtools": "^1.167.5",
     "@tanstack/react-router-ssr-query": "^1.167.3",
