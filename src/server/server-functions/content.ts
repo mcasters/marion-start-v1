@@ -6,7 +6,7 @@ import { deleteFile, resizeAndSaveImages } from "~/server/serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
 import { Content, Image } from "~/utils/type";
 import {
-  CACHE_KEY,
+  CACHE_KEYS,
   clearServerCache,
   TIME_CACHE,
   withServerCache,
@@ -19,7 +19,7 @@ export const getHomeTextFn = createServerFn().handler(
       where: { label: LABEL.INTRO },
     });
     return withServerCache(
-      CACHE_KEY.CONTENT,
+      CACHE_KEYS.CONTENT.HOME_TEXT,
       TIME_CACHE,
       async () => content?.text ?? "",
     );
@@ -28,17 +28,20 @@ export const getHomeTextFn = createServerFn().handler(
 
 export const getHomeImagesFn = createServerFn().handler(
   async (): Promise<Image[]> => {
-    return withServerCache(CACHE_KEY.CONTENT, TIME_CACHE, async () =>
-      db
-        .select({
-          filename: contentImage.filename,
-          width: contentImage.width,
-          height: contentImage.height,
-          isMain: contentImage.isMain,
-        })
-        .from(content)
-        .where(eq(content.label, LABEL.SLIDER))
-        .innerJoin(contentImage, eq(contentImage.contentId, content.id)),
+    return withServerCache(
+      CACHE_KEYS.CONTENT.HOME_IMAGE,
+      TIME_CACHE,
+      async () =>
+        db
+          .select({
+            filename: contentImage.filename,
+            width: contentImage.width,
+            height: contentImage.height,
+            isMain: contentImage.isMain,
+          })
+          .from(content)
+          .where(eq(content.label, LABEL.SLIDER))
+          .innerJoin(contentImage, eq(contentImage.contentId, content.id)),
     );
   },
 );
@@ -58,7 +61,11 @@ export const getContactContentFn = createServerFn().handler(
     for (let i = 0; i < contents.length; i++) {
       content[contents[i].label as LABEL] = contents[i].text;
     }
-    return withServerCache(CACHE_KEY.CONTENT, TIME_CACHE, async () => content);
+    return withServerCache(
+      CACHE_KEYS.CONTENT.CONTACT,
+      TIME_CACHE,
+      async () => content,
+    );
   },
 );
 
@@ -86,9 +93,13 @@ export const getPresentationContentFn = createServerFn().handler(
         where: { contentId: imageId },
       });
 
-    return withServerCache(CACHE_KEY.CONTENT, TIME_CACHE, async () => {
-      return { content, image };
-    });
+    return withServerCache(
+      CACHE_KEYS.CONTENT.PRESENTATION,
+      TIME_CACHE,
+      async () => {
+        return { content, image };
+      },
+    );
   },
 );
 
@@ -108,7 +119,7 @@ export const updateContentFn = createServerFn({ method: "POST" })
           text: data.text,
         });
 
-      clearServerCache(CACHE_KEY.CONTENT);
+      clearServerCache(CACHE_KEYS.CONTENT.PREFIX);
 
       return { message: "Enregistré", isError: false };
     } catch (e) {
@@ -126,7 +137,7 @@ export const updateImageContentFn = createServerFn({ method: "POST" })
       if (label === LABEL.SLIDER) await updateImageSlider(data);
       else await updateImagePresentation(data);
 
-      clearServerCache(CACHE_KEY.CONTENT);
+      clearServerCache(CACHE_KEYS.CONTENT.PREFIX);
 
       return { message: "Enregistré", isError: false };
     } catch (e) {

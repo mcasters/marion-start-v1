@@ -1,9 +1,24 @@
 const serverCache = new Map<string, { data: unknown; expiresAt: number }>();
 
-export const CACHE_KEY = {
-  CONTENT: "content",
-};
+export const CACHE_KEYS = {
+  CONTENT: {
+    PREFIX: "content:",
+    ALL: "content:all",
+    HOME_TEXT: "content:homeText",
+    HOME_IMAGE: "content:homeImage",
+    PRESENTATION: "content:presentation",
+    CONTACT: "content:contact",
+  },
+  DRAWING: {
+    PREFIX: "drawing:",
+    CATEGORIES: "drawing:categories",
+    BY_CATEGORY: (cat: string) => `drawing:category:${cat}`,
+    BY_YEAR: (year: string) => `drawing:year:${year}`,
+  },
+} as const;
+
 export const TIME_CACHE = 60 * 60 * 24;
+
 export async function withServerCache<T>(
   key: string,
   ttlSeconds: number,

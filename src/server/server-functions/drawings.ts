@@ -14,6 +14,12 @@ import { asc, eq } from "drizzle-orm";
 import { deleteFile, resizeAndSaveImages } from "~/server/serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
 import { PublicError } from "~/server/server-functions/errors";
+import {
+  CACHE_KEYS,
+  clearServerCache,
+  TIME_CACHE,
+  withServerCache,
+} from "~/server/cache";
 
 export const getDrawingCategoriesFn = createServerFn().handler(
   async (): Promise<{ categories: DrawingCategory[]; years: number[] }> => {
@@ -39,7 +45,13 @@ export const getDrawingCategoriesFn = createServerFn().handler(
     const years: number[] = [];
     yearsData.forEach((item) => years.push(new Date(item.date).getFullYear()));
 
-    return { categories, years: [...new Set(years)] };
+    return withServerCache(
+      CACHE_KEYS.DRAWING.CATEGORIES,
+      TIME_CACHE,
+      async () => {
+        return { categories, years: [...new Set(years)] };
+      },
+    );
   },
 );
 
@@ -59,8 +71,16 @@ export const getDrawingByYearFn = createServerFn()
       orderBy: { date: "desc" },
     });
     if (drawings.length === 0) throw notFound();
+
     const works = drawings.map((data) => createWorkObject(data));
-    return { works, year: data };
+
+    return withServerCache(
+      CACHE_KEYS.DRAWING.BY_YEAR(data),
+      TIME_CACHE,
+      async () => {
+        return { works, year: data };
+      },
+    );
   });
 
 export const getDrawingsByCategoryFn = createServerFn()
@@ -96,7 +116,14 @@ export const getDrawingsByCategoryFn = createServerFn()
     if (drawings.length === 0) throw notFound();
 
     works = drawings.map((d) => createWorkObject(d));
-    return { works, category };
+
+    return withServerCache(
+      CACHE_KEYS.DRAWING.BY_CATEGORY(data),
+      TIME_CACHE,
+      async () => {
+        return { works, category };
+      },
+    );
   });
 
 /*
@@ -154,6 +181,8 @@ export const createDrawingFn = createServerFn({ method: "POST" })
 
       const data = createCommonData(rawFormData, image);
       await db.insert(drawing).values(data);
+
+      clearServerCache(CACHE_KEYS.DRAWING.PREFIX);
 
       return { message: `Dessin ajouté`, isError: false };
     } catch (err) {
@@ -227,6 +256,8 @@ export const updateDrawingFn = createServerFn({ method: "POST" })
           .set({ imageFilename: "" })
           .where(eq(drawingCategory.imageFilename, toUpdate.imageFilename));
 
+      clearServerCache(CACHE_KEYS.DRAWING.PREFIX);
+
       return { message: "Dessin modifié", isError: false };
     } catch (err) {
       // Erreur d'analyse Webstorm, à garder !
@@ -264,6 +295,8 @@ export const deleteDrawingFn = createServerFn({ method: "POST" })
         .set({ imageFilename: "" })
         .where(eq(drawingCategory.imageFilename, toDelete.imageFilename));
 
+      clearServerCache(CACHE_KEYS.DRAWING.PREFIX);
+
       return { message: `Dessin supprimé`, isError: false };
     } catch (e) {
       return { message: `Erreur à la suppression`, isError: true };
@@ -292,6 +325,8 @@ export const createDrawingCategoryFn = createServerFn({ method: "POST" })
         };
 
       await db.insert(drawingCategory).values(data);
+
+      clearServerCache(CACHE_KEYS.DRAWING.PREFIX);
 
       return { message: "Catégorie ajoutée", isError: false };
     } catch (e) {
@@ -338,6 +373,8 @@ export const updateDrawingCategoryFn = createServerFn({ method: "POST" })
         .set(data)
         .where(eq(drawingCategory.id, id));
 
+      clearServerCache(CACHE_KEYS.DRAWING.PREFIX);
+
       return { message: "Catégorie modifiée", isError: false };
     } catch (e) {
       return { message: "Erreur à la modification", isError: true };
@@ -358,6 +395,9 @@ export const deleteDrawingCategoryFn = createServerFn({ method: "POST" })
       }
 
       await db.delete(drawingCategory).where(eq(drawingCategory.id, id));
+
+      clearServerCache(CACHE_KEYS.DRAWING.PREFIX);
+
       return { message: "Catégorie supprimé", isError: false };
     } catch (e) {
       return { message: `Erreur à la suppression : ${e}`, isError: true };
