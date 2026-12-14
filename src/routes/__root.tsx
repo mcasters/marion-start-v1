@@ -1,5 +1,5 @@
 import {
-  createRootRoute,
+  createRootRouteWithContext,
   HeadContent,
   Outlet,
   Scripts,
@@ -12,31 +12,39 @@ import appCss from "~/styles/app.css?url";
 import { HomeLayout } from "~/utils/type";
 import { getHomeLayout } from "~/utils/commonUtils";
 import { ROUTES } from "~/constants/specific/routes";
-import { getHexaStructTheme, hexToRgb } from "~/utils/themeUtils";
+import { hexToRgb } from "~/utils/themeUtils";
 import s from "~/styles/layout.module.css";
-import {
-  getActiveThemeFn,
-  getPresetColorsRecordFn,
-} from "~/server-functions/theme";
-import { getMetasFn } from "~/server-functions/meta";
-import { getCurrentSessionFn } from "~/server-functions/auth";
 import ebGaramondWoff2 from "@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url";
 import cormorantScWoff2 from "@fontsource/cormorant-sc/files/cormorant-sc-latin-400-normal.woff2?url";
 import { lazy, Suspense } from "react";
+import { QueryClient } from "@tanstack/react-query";
+import {
+  metasQueryOptions,
+  sessionQueryOptions,
+  themeQueryOptions,
+} from "~/utils/rootQueries";
 
 const AdminHeader = lazy(
   () => import("~/components/layout/adminHeader/adminHeader"),
 );
 
-export const Route = createRootRoute({
+interface Context {
+  queryClient: QueryClient;
+}
+
+export const Route = createRootRouteWithContext<Context>()({
   // context
-  beforeLoad: async () => {
-    const theme = await getActiveThemeFn();
-    const presetColors = await getPresetColorsRecordFn();
+  beforeLoad: async ({ context }) => {
+    const [metas, session, structTheme] = await Promise.all([
+      context.queryClient.query(metasQueryOptions),
+      context.queryClient.query(sessionQueryOptions),
+      context.queryClient.query(themeQueryOptions),
+    ]);
+
     return {
-      metas: await getMetasFn(),
-      session: await getCurrentSessionFn(),
-      structTheme: getHexaStructTheme(theme, presetColors),
+      metas,
+      session,
+      structTheme,
     };
   },
   head: () => ({

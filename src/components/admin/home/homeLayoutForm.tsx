@@ -9,11 +9,13 @@ import {
   useRouteContext,
   useRouter,
 } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 
 export function HomeLayoutForm() {
   const { metas } = useRouteContext({ from: rootRouteId });
   const alert = useAlert();
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [value, setValue] = useState<string>(getHomeLayout(metas).toString());
 
   const handleChange = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -25,6 +27,7 @@ export function HomeLayoutForm() {
     });
     alert(res.message, res.isError);
     await router.invalidate();
+    await queryClient.invalidateQueries({ queryKey: ["metas"] });
   };
 
   return (

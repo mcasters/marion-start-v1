@@ -9,6 +9,7 @@ import { useRef } from "react";
 import { ADMIN_MENU, ROUTES } from "~/constants/specific/routes";
 import s from "./adminHeader.module.css";
 import { logoutFn } from "~/server-functions/auth";
+import { useQueryClient } from "@tanstack/react-query";
 
 type Props = {
   email: string;
@@ -19,18 +20,17 @@ export default function AdminHeader({ email, isAdminPath }: Props) {
   const { structTheme } = useRouteContext({
     from: rootRouteId,
   });
+  const queryClient = useQueryClient();
   const location = useLocation();
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pathname = location.pathname;
 
-  const handleSubmit = async (e: React.SubmitEvent) => {
-    e.preventDefault();
-    const res = await logoutFn();
-    if (res.success) {
-      await router.navigate({ to: "/" });
-      await router.invalidate();
-    }
+  const handleSubmit = async () => {
+    await logoutFn();
+    await queryClient.invalidateQueries({ queryKey: ["session"] });
+    await router.invalidate();
+    await router.navigate({ to: "/" });
   };
 
   return (
@@ -83,11 +83,14 @@ export default function AdminHeader({ email, isAdminPath }: Props) {
                 Site
               </Link>
               <span>*</span>
-              <form onSubmit={handleSubmit} className={s.deconnexion}>
-                <button type="submit" className={`buttonLink ${s.link}`}>
+              <div className={s.deconnexion}>
+                <button
+                  onClick={handleSubmit}
+                  className={`buttonLink ${s.link}`}
+                >
                   Déconnexion
                 </button>
-              </form>
+              </div>
               <p
                 className={s.email}
                 style={{ color: structTheme.general.lineColor }}

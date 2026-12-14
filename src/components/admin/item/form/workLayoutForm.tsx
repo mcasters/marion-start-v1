@@ -10,6 +10,7 @@ import {
 import { updateMetaFn } from "~/server-functions/meta";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import { MESSAGE } from "~/constants/admin";
+import { useQueryClient } from "@tanstack/react-query";
 
 type Props = {
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING;
@@ -19,6 +20,7 @@ export default function WorkLayoutForm({ type }: Props) {
   const { metas } = useRouteContext({ from: rootRouteId });
   const alert = useAlert();
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [itemLayout, itemDarkBackground] = getWorkLayout(metas, type);
   const [layout, setLayout] = useState<string>(itemLayout.toString());
   const [darkBackground, setDarkBackground] = useState<boolean>(
@@ -41,6 +43,7 @@ export default function WorkLayoutForm({ type }: Props) {
     });
     alert(res.message, res.isError);
     await router.invalidate();
+    await queryClient.invalidateQueries({ queryKey: ["metas"] });
   };
 
   return (
