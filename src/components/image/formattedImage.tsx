@@ -13,6 +13,7 @@ interface FormattedImageProps extends ComponentProps<"img"> {
   onClick?: () => void;
   withLightbox?: boolean;
   location?: "left" | "right";
+  priority?: boolean;
 }
 
 export default function FormattedImage({
@@ -25,6 +26,7 @@ export default function FormattedImage({
   onClick,
   withLightbox = true,
   location,
+  priority = false,
   ...props
 }: FormattedImageProps) {
   const ratio = width / height;
@@ -59,8 +61,8 @@ export default function FormattedImage({
       alt={props.alt}
       onClick={onClick}
       title={withLightbox ? "Agrandir" : ""}
-      loading={"lazy"}
-      decoding={"async"}
+      loading={`${priority ? "eager" : "lazy"}`}
+      decoding={`${priority ? "sync" : "async"}`}
     />
   );
 }

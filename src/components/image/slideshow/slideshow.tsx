@@ -42,7 +42,7 @@ export default function Slideshow({ images }: Props) {
 
   return (
     <div className={s.slideContainer}>
-      {imagesToDisplay.map((image, index) => (
+      {imagesToDisplay.map((image, i) => (
         <img
           key={image.filename}
           alt="Image d'accueil"
@@ -51,8 +51,10 @@ export default function Slideshow({ images }: Props) {
           src={`/images/md/${image.filename}`}
           width={image.width}
           height={image.height}
-          className={`${isPlainHomeLayout ? s.plainSlide : s.slide} ${active === index ? s.active : ""}`}
+          className={`${isPlainHomeLayout ? s.plainSlide : s.slide} ${active === i ? s.active : ""}`}
           loading="eager"
+          decoding="sync"
+          fetchPriority={`${i === 0 ? "high" : "auto"}`}
         />
       ))}
       {!isSmall && imagesToDisplay.length > 1 && (

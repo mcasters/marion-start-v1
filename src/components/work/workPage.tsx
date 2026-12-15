@@ -32,6 +32,11 @@ export default function WorkPage({ works, year, category, type }: Props) {
               layout={itemLayout}
               work={work}
               owner={owner}
+              priority={
+                i < 4 && work.type !== TYPE.SCULPTURE
+                  ? true
+                  : i < 1 && work.type === TYPE.SCULPTURE
+              }
             />
           ))}
       </div>
