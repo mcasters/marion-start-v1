@@ -19,6 +19,12 @@ import { createServerFn } from "@tanstack/react-start";
 import { deleteFile, resizeAndSaveImages } from "~/server/serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
 import { PublicError } from "~/server/server-functions/errors";
+import {
+  CACHE_KEYS,
+  clearServerCache,
+  TIME_CACHE,
+  withServerCache,
+} from "~/server/cache";
 
 export const getSculptureCategoriesFn = createServerFn().handler(
   async (): Promise<{
@@ -47,7 +53,13 @@ export const getSculptureCategoriesFn = createServerFn().handler(
     const years: number[] = [];
     dbData.forEach((item) => years.push(new Date(item.date).getFullYear()));
 
-    return { categories, years: [...new Set(years)] };
+    return withServerCache(
+      CACHE_KEYS.SCULPTURE.CATEGORIES,
+      TIME_CACHE,
+      async () => {
+        return { categories, years: [...new Set(years)] };
+      },
+    );
   },
 );
 
@@ -77,7 +89,14 @@ export const getSculptureByYearFn = createServerFn()
     });
 
     const works = createSculptureWorkObject(sculptures, images);
-    return { works, year: data };
+
+    return withServerCache(
+      CACHE_KEYS.SCULPTURE.BY_YEAR(data),
+      TIME_CACHE,
+      async () => {
+        return { works, year: data };
+      },
+    );
   });
 
 export const getSculptureByCategoryFn = createServerFn()
@@ -126,7 +145,14 @@ export const getSculptureByCategoryFn = createServerFn()
     }
 
     const works = createSculptureWorkObject(sculptures, images);
-    return { works, category };
+
+    return withServerCache(
+      CACHE_KEYS.SCULPTURE.BY_CATEGORY(data),
+      TIME_CACHE,
+      async () => {
+        return { works, category };
+      },
+    );
   });
 
 /*
@@ -201,6 +227,8 @@ export const createSculptureFn = createServerFn({ method: "POST" })
         return { ...image, sculptureId: sculptureId[0].id };
       });
       await db.insert(sculptureImage).values(imagesWithId);
+
+      clearServerCache(CACHE_KEYS.SCULPTURE.PREFIX);
 
       return { message: `Sculpture ajoutée`, isError: false };
     } catch (err) {
@@ -300,6 +328,8 @@ export const updateSculptureFn = createServerFn({ method: "POST" })
           .where(inArray(sculptureCategory.imageFilename, filenames));
       }
 
+      clearServerCache(CACHE_KEYS.SCULPTURE.PREFIX);
+
       return { message: "Sculpture modifiée", isError: false };
     } catch (err) {
       if (images.length > 0) {
@@ -348,6 +378,8 @@ export const deleteSculptureFn = createServerFn({ method: "POST" })
 
       await db.delete(sculpture).where(eq(sculpture.id, id));
 
+      clearServerCache(CACHE_KEYS.SCULPTURE.PREFIX);
+
       return { message: `Sculpture supprimée`, isError: false };
     } catch (e) {
       return { message: `Erreur à la suppression`, isError: true };
@@ -376,6 +408,8 @@ export const createSculptureCategoryFn = createServerFn({ method: "POST" })
         };
 
       await db.insert(sculptureCategory).values(data);
+
+      clearServerCache(CACHE_KEYS.SCULPTURE.PREFIX);
 
       return { message: "Catégorie ajoutée", isError: false };
     } catch (e) {
@@ -424,6 +458,8 @@ export const updateSculptureCategoryFn = createServerFn({ method: "POST" })
         .set(data)
         .where(eq(sculptureCategory.id, id));
 
+      clearServerCache(CACHE_KEYS.SCULPTURE.PREFIX);
+
       return { message: "Catégorie modifiée", isError: false };
     } catch (e) {
       return { message: "Erreur à la modification", isError: true };
@@ -443,6 +479,8 @@ export const deleteSculptureCategoryFn = createServerFn({ method: "POST" })
       }
 
       await db.delete(sculptureCategory).where(eq(sculptureCategory.id, id));
+
+      clearServerCache(CACHE_KEYS.SCULPTURE.PREFIX);
 
       return { message: "Catégorie supprimée", isError: false };
     } catch (e) {

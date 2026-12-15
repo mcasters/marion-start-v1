@@ -15,6 +15,12 @@ export const CACHE_KEYS = {
     BY_CATEGORY: (cat: string) => `painting:category:${cat}`,
     BY_YEAR: (year: string) => `painting:year:${year}`,
   },
+  SCULPTURE: {
+    PREFIX: "sculpture:",
+    CATEGORIES: "sculpture:categories",
+    BY_CATEGORY: (cat: string) => `sculpture:category:${cat}`,
+    BY_YEAR: (year: string) => `sculpture:year:${year}`,
+  },
   DRAWING: {
     PREFIX: "drawing:",
     CATEGORIES: "drawing:categories",
