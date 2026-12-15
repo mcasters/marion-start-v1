@@ -24,6 +24,9 @@ export const CACHE_KEYS = {
   METAS: {
     PREFIX: "metas:",
   },
+  POST: {
+    PREFIX: "post:",
+  },
 } as const;
 
 export const TIME_CACHE = 60 * 60 * 24;

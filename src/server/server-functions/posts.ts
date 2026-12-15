@@ -8,6 +8,12 @@ import { notFound } from "@tanstack/react-router";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
 import { Image } from "~/utils/type";
 import { PublicError } from "~/server/server-functions/errors";
+import {
+  CACHE_KEYS,
+  clearServerCache,
+  TIME_CACHE,
+  withServerCache,
+} from "~/server/cache";
 
 export const getPostsFn = createServerFn().handler(async () => {
   const posts = await db.query.post.findMany({
@@ -19,24 +25,10 @@ export const getPostsFn = createServerFn().handler(async () => {
 
   const images = await db.query.postImage.findMany();
 
-  return createPostObject(posts, images);
-});
-
-export const getPostFn = createServerFn()
-  .validator((d: { id: string }) => d)
-  .handler(async ({ data }) => {
-    const id = Number(data.id);
-    const post = await db.query.post.findFirst({
-      columns: { createdAt: false },
-      where: { id },
-    });
-
-    if (!post) throw notFound();
-
-    const images = await db.query.postImage.findMany({ where: { postId: id } });
-
-    return createPostObject([post], images)[0];
+  return withServerCache(CACHE_KEYS.POST.PREFIX, TIME_CACHE, async () => {
+    return createPostObject(posts, images);
   });
+});
 
 export const createPostFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
@@ -87,6 +79,8 @@ export const createPostFn = createServerFn({ method: "POST" })
         });
         await db.insert(postImage).values(imagesWithId);
       }
+
+      clearServerCache(CACHE_KEYS.POST.PREFIX);
 
       return { message: `Post ajouté`, isError: false };
     } catch (err) {
@@ -183,6 +177,8 @@ export const updatePostFn = createServerFn({ method: "POST" })
           .where(inArray(postImage.filename, filenamesToDelete));
       }
 
+      clearServerCache(CACHE_KEYS.POST.PREFIX);
+
       return { message: "Post modifié", isError: false };
     } catch (err) {
       if (images.length > 0) {
@@ -221,8 +217,9 @@ export const deletePostFn = createServerFn({ method: "POST" })
         await deleteFile(TYPE.POST, filename);
       }
       await db.delete(postImage).where(inArray(postImage.filename, filenames));
-
       await db.delete(post).where(eq(post.id, id));
+
+      clearServerCache(CACHE_KEYS.POST.PREFIX);
 
       return { message: `Post supprimé`, isError: false };
     } catch (e) {
