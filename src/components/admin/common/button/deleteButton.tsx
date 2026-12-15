@@ -22,7 +22,8 @@ export default function DeleteButton({
     <button
       onClick={
         deleteFn
-          ? async () => {
+          ? async (e) => {
+              e.preventDefault();
               if (confirm("Sûr de vouloir supprimer ?")) {
                 const res = await deleteFn();
                 alert(res.message, res.isError);
@@ -30,7 +31,8 @@ export default function DeleteButton({
               }
             }
           : onDelete
-            ? () => {
+            ? (e) => {
+                e.preventDefault();
                 onDelete();
               }
             : undefined
