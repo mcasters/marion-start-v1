@@ -9,6 +9,12 @@ export const CACHE_KEYS = {
     PRESENTATION: "content:presentation",
     CONTACT: "content:contact",
   },
+  PAINTING: {
+    PREFIX: "painting:",
+    CATEGORIES: "painting:categories",
+    BY_CATEGORY: (cat: string) => `painting:category:${cat}`,
+    BY_YEAR: (year: string) => `painting:year:${year}`,
+  },
   DRAWING: {
     PREFIX: "drawing:",
     CATEGORIES: "drawing:categories",

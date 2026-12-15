@@ -14,6 +14,12 @@ import { asc, eq } from "drizzle-orm";
 import { deleteFile, resizeAndSaveImages } from "../serverUtils";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
 import { PublicError } from "~/server/server-functions/errors";
+import {
+  CACHE_KEYS,
+  clearServerCache,
+  TIME_CACHE,
+  withServerCache,
+} from "~/server/cache";
 
 export const getPaintingCategoriesFn = createServerFn().handler(
   async (): Promise<{ categories: PaintingCategory[]; years: number[] }> => {
@@ -39,7 +45,13 @@ export const getPaintingCategoriesFn = createServerFn().handler(
     const years: number[] = [];
     yearsData.forEach((item) => years.push(new Date(item.date).getFullYear()));
 
-    return { categories, years: [...new Set(years)] };
+    return withServerCache(
+      CACHE_KEYS.PAINTING.CATEGORIES,
+      TIME_CACHE,
+      async () => {
+        return { categories, years: [...new Set(years)] };
+      },
+    );
   },
 );
 
@@ -61,7 +73,14 @@ export const getPaintingByYearFn = createServerFn()
     if (paintings.length === 0) throw notFound();
 
     const works = paintings.map((data) => createWorkObject(data));
-    return { works, year: data };
+
+    return withServerCache(
+      CACHE_KEYS.PAINTING.BY_YEAR(data),
+      TIME_CACHE,
+      async () => {
+        return { works, year: data };
+      },
+    );
   });
 
 export const getPaintingsByCategoryFn = createServerFn()
@@ -80,7 +99,6 @@ export const getPaintingsByCategoryFn = createServerFn()
         where: { categoryId: { isNull: true } },
         orderBy: { date: "desc" },
       });
-      works = paintings.map((d) => createWorkObject(d));
     } else {
       category = await db.query.paintingCategory.findFirst({
         where: { key: data },
@@ -98,7 +116,14 @@ export const getPaintingsByCategoryFn = createServerFn()
     if (paintings.length === 0) throw notFound();
 
     works = paintings.map((d) => createWorkObject(d));
-    return { works, category };
+
+    return withServerCache(
+      CACHE_KEYS.PAINTING.BY_CATEGORY(data),
+      TIME_CACHE,
+      async () => {
+        return { works, category };
+      },
+    );
   });
 
 /*
@@ -134,7 +159,6 @@ export const createPaintingFn = createServerFn({ method: "POST" })
   })
   .handler(async ({ data: formData }) => {
     const rawFormData = Object.fromEntries(formData);
-    const type = TYPE.PAINTING;
     const title = String(rawFormData.title ?? "").trim();
     const fileToAdd = formData.get("filesToAdd") as File | null;
     let image: Image | null = null;
@@ -153,15 +177,17 @@ export const createPaintingFn = createServerFn({ method: "POST" })
           isError: true,
         };
 
-      image = await resizeAndSaveImages(fileToAdd, title, type, false);
+      image = await resizeAndSaveImages(fileToAdd, title, TYPE.PAINTING, false);
 
       const data = createCommonData(rawFormData, image);
       await db.insert(painting).values(data);
 
+      clearServerCache(CACHE_KEYS.PAINTING.PREFIX);
+
       return { message: `Peinture ajoutée`, isError: false };
     } catch (err) {
       if (image) {
-        await deleteFile(type, image.filename);
+        await deleteFile(TYPE.PAINTING, image.filename);
       }
       console.error("[createPaintingFn]", err);
 
@@ -226,6 +252,8 @@ export const updatePaintingFn = createServerFn({ method: "POST" })
           .set({ imageFilename: "" })
           .where(eq(paintingCategory.imageFilename, toUpdate.imageFilename));
 
+      clearServerCache(CACHE_KEYS.PAINTING.PREFIX);
+
       return { message: "Peinture modifiée", isError: false };
     } catch (err) {
       // Erreur d'analyse Webstorm, à garder !
@@ -263,6 +291,8 @@ export const deletePaintingFn = createServerFn({ method: "POST" })
         .set({ imageFilename: "" })
         .where(eq(paintingCategory.imageFilename, toDelete.imageFilename));
 
+      clearServerCache(CACHE_KEYS.PAINTING.PREFIX);
+
       return { message: `Peinture supprimée`, isError: false };
     } catch (e) {
       return { message: `Erreur à la suppression`, isError: true };
@@ -291,6 +321,8 @@ export const createPaintingCategoryFn = createServerFn({ method: "POST" })
         };
 
       await db.insert(paintingCategory).values(data);
+
+      clearServerCache(CACHE_KEYS.PAINTING.PREFIX);
 
       return { message: "Catégorie ajoutée", isError: false };
     } catch (e) {
@@ -337,6 +369,8 @@ export const updatePaintingCategoryFn = createServerFn({ method: "POST" })
         .set(data)
         .where(eq(paintingCategory.id, id));
 
+      clearServerCache(CACHE_KEYS.PAINTING.PREFIX);
+
       return { message: "Catégorie modifiée", isError: false };
     } catch (e) {
       return { message: "Erreur à la modification", isError: true };
@@ -357,6 +391,8 @@ export const deletePaintingCategoryFn = createServerFn({ method: "POST" })
       }
 
       await db.delete(paintingCategory).where(eq(paintingCategory.id, id));
+
+      clearServerCache(CACHE_KEYS.PAINTING.PREFIX);
 
       return { message: "Catégorie supprimée", isError: false };
     } catch (e) {
