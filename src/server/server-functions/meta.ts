@@ -5,6 +5,12 @@ import { eq } from "drizzle-orm";
 import { KEY_META } from "~/constants/admin";
 import { KeyMeta } from "~/utils/type";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
+import {
+  CACHE_KEYS,
+  clearServerCache,
+  TIME_CACHE,
+  withServerCache,
+} from "~/server/cache";
 
 export const getMetasFn = createServerFn().handler(
   async (): Promise<Record<KeyMeta, string>> => {
@@ -22,7 +28,10 @@ export const getMetasFn = createServerFn().handler(
     for (let i = 0; i < metas.length; i++) {
       record[metas[i].key as KeyMeta] = metas[i].text;
     }
-    return record;
+
+    return withServerCache(CACHE_KEYS.METAS.PREFIX, TIME_CACHE, async () => {
+      return record;
+    });
   },
 );
 
@@ -59,6 +68,8 @@ export const updateMetaFn = createServerFn({ method: "POST" })
       } else {
         await db.update(meta).set({ text }).where(eq(meta.key, key));
       }
+
+      clearServerCache(CACHE_KEYS.METAS.PREFIX);
 
       return { message: "Modification enregistrée", isError: false };
     } catch (e) {

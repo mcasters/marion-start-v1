@@ -15,6 +15,9 @@ export const CACHE_KEYS = {
     BY_CATEGORY: (cat: string) => `drawing:category:${cat}`,
     BY_YEAR: (year: string) => `drawing:year:${year}`,
   },
+  METAS: {
+    PREFIX: "metas:",
+  },
 } as const;
 
 export const TIME_CACHE = 60 * 60 * 24;
