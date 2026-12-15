@@ -3,7 +3,6 @@ const serverCache = new Map<string, { data: unknown; expiresAt: number }>();
 export const CACHE_KEYS = {
   CONTENT: {
     PREFIX: "content:",
-    ALL: "content:all",
     HOME_TEXT: "content:homeText",
     HOME_IMAGE: "content:homeImage",
     PRESENTATION: "content:presentation",
@@ -32,6 +31,11 @@ export const CACHE_KEYS = {
   },
   POST: {
     PREFIX: "post:",
+  },
+  THEME: {
+    PREFIX: "theme:",
+    ACTIVE: "theme:active",
+    PRESET_COLOR: "theme:presetColor",
   },
 } as const;
 

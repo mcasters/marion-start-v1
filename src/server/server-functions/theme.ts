@@ -10,6 +10,12 @@ import {
 } from "~/utils/themeUtils";
 import { presetColor, theme } from "~/db/schema";
 import { authMiddleware } from "~/utils/middleware/authMiddleware";
+import {
+  CACHE_KEYS,
+  clearServerCache,
+  TIME_CACHE,
+  withServerCache,
+} from "~/server/cache";
 
 export const getActiveThemeFn = createServerFn().handler(
   async (): Promise<Theme> => {
@@ -18,31 +24,30 @@ export const getActiveThemeFn = createServerFn().handler(
     });
 
     if (!activeTheme) {
-      let baseTheme = await db.query.theme.findFirst({
+      activeTheme = await db.query.theme.findFirst({
         where: { name: THEME.BASE_THEME_NAME },
       });
 
-      if (!baseTheme) {
+      if (activeTheme) {
+        await db
+          .update(theme)
+          .set({ isActive: true })
+          .where(eq(theme.id, activeTheme.id));
+      } else {
         const newId = await db
           .insert(theme)
           .values({ ...getBaseThemeData() })
           .$returningId();
 
-        baseTheme = await db.query.theme.findFirst({
+        activeTheme = await db.query.theme.findFirst({
           where: { id: newId[0].id },
         });
       }
-
-      await db
-        .update(theme)
-        .set({ isActive: true })
-        .where(eq(theme.id, baseTheme!.id));
-
-      activeTheme = await db.query.theme.findFirst({
-        where: { isActive: true },
-      });
     }
-    return activeTheme!;
+
+    return withServerCache(CACHE_KEYS.THEME.ACTIVE, TIME_CACHE, async () => {
+      return activeTheme!;
+    });
   },
 );
 
@@ -64,7 +69,13 @@ const getPresetColors = async (): Promise<PresetColor[]> => {
 
 export const getPresetColorsRecordFn = createServerFn().handler(
   async (): Promise<Record<string, string>> => {
-    return getPresetColorRecord(await getPresetColors());
+    return withServerCache(
+      CACHE_KEYS.THEME.PRESET_COLOR,
+      TIME_CACHE,
+      async () => {
+        return getPresetColorRecord(await getPresetColors());
+      },
+    );
   },
 );
 
@@ -93,6 +104,8 @@ export const activateThemeFn = createServerFn({ method: "POST" })
         .set({ isActive: true })
         .where(eq(theme.id, data.id));
 
+      clearServerCache(CACHE_KEYS.THEME.PREFIX);
+
       return { message: `Thème activé`, isError: false };
     } catch (e) {
       return { message: "Erreur à l'activation'", isError: true };
@@ -120,6 +133,8 @@ export const createThemeFn = createServerFn({ method: "POST" })
         where: { id: newId[0].id },
       });
 
+      clearServerCache(CACHE_KEYS.THEME.PREFIX);
+
       return { message: "Thème ajouté", isError: false, theme: savedTheme };
     } catch (e) {
       return {
@@ -136,6 +151,8 @@ export const updateThemeFn = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     try {
       await db.update(theme).set(data).where(eq(theme.id, data.id));
+
+      clearServerCache(CACHE_KEYS.THEME.PREFIX);
 
       return { message: `Theme "${data.name}" modifié`, isError: false };
     } catch (e) {
@@ -169,6 +186,8 @@ export const deleteThemeFn = createServerFn({ method: "POST" })
         await db.delete(theme).where(eq(theme.id, data.id));
       }
       const updatedThemes = await db.query.theme.findMany();
+
+      clearServerCache(CACHE_KEYS.THEME.PREFIX);
 
       return { message: "Thème supprimé", isError: false, updatedThemes };
     } catch (e) {
@@ -224,6 +243,8 @@ export const createPresetColorFn = createServerFn({ method: "POST" })
         }
       }
 
+      clearServerCache(CACHE_KEYS.THEME.PREFIX);
+
       return {
         message: "Couleur perso ajoutée",
         isError: false,
@@ -247,6 +268,8 @@ export const updatePresetColorFn = createServerFn({ method: "POST" })
           color: data.color,
         })
         .where(eq(presetColor.id, data.id));
+
+      clearServerCache(CACHE_KEYS.THEME.PREFIX);
 
       return { message: "Couleur perso modifiée", isError: false };
     } catch (e) {
@@ -329,6 +352,8 @@ export const deletePresetColorFn = createServerFn({ method: "POST" })
               .set({ displayOrder: p.displayOrder - 1 })
               .where(eq(presetColor.id, p.id));
         }
+
+        clearServerCache(CACHE_KEYS.THEME.PREFIX);
 
         return {
           message: "Couleur perso supprimée",
