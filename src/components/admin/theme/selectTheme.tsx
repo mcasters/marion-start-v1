@@ -43,7 +43,6 @@ export default function SelectTheme() {
           setWorkTheme(selectedTheme);
         }}
         autoComplete="true"
-        className="inputContainer"
       >
         {themes.map((t: Theme) => (
           <option key={t.id} value={t.id.toString()}>

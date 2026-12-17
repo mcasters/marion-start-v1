@@ -25,7 +25,7 @@ export default function SelectImageList({
   };
 
   return (
-    <div className="inputContainer">
+    <div>
       <span className="label">Image de la catégorie (facultative)</span>
       <div className={s.selectList}>
         <div

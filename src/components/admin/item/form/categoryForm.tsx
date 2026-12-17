@@ -83,6 +83,7 @@ export default function CategoryForm({ adminCategory, onClose }: Props) {
         onChange={(filename) => setFilename(filename)}
         type={adminCategory.workType}
       />
+      <br />
       <FormButtons onCancel={onClose} />
     </form>
   );

@@ -49,7 +49,7 @@ export function TextForm({
       onSubmit={handleSubmit}
       className={metaLayout ? s.metaForm : undefined}
     >
-      <label className="inputContainer">
+      <label>
         {title}
         {isTextArea ? (
           <textarea

@@ -32,7 +32,7 @@ export default function SelectableList<T extends Admin>({
   const itemsToRender = renderFilter ? filteredItems : items;
 
   return (
-    <div className="inputContainer">
+    <>
       {renderFilter && renderFilter(setFilteredItems)}
       <div
         ref={ref}
@@ -67,6 +67,6 @@ export default function SelectableList<T extends Admin>({
         </ul>
       </div>
       {isCategory && <h5>{MESSAGE.category}</h5>}
-    </div>
+    </>
   );
 }

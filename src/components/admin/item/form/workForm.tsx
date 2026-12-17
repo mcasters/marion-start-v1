@@ -269,6 +269,7 @@ export default function WorkForm({ work, onClose, categories, fn }: Props) {
         }}
         required
       />
+      <br />
       <FormButtons onCancel={onClose} />
     </form>
   );
