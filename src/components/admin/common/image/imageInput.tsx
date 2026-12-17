@@ -89,7 +89,7 @@ export default function ImageInput({
   };
 
   return (
-    <div className="inputContainer">
+    <>
       {filenamesToDelete.map((filename) => (
         <input
           key={filename}
@@ -103,10 +103,11 @@ export default function ImageInput({
       {filesPath.map((filepath, i) => {
         const filename = filepath.substring(filepath.lastIndexOf("/") + 1);
         return (
-          <div key={i} className={s.imageWrapper}>
-            <Thumbnail src={filepath} />
-            <DeleteButton onDelete={() => handleDelete(filename)} />
-          </div>
+          <Thumbnail
+            key={i}
+            src={filepath}
+            onDelete={() => handleDelete(filename)}
+          />
         );
       })}
       <div
@@ -123,25 +124,6 @@ export default function ImageInput({
         }}
         onDragOver={(e) => e.preventDefault()}
       >
-        <div className={s.previewNewImages}>
-          {newFiles.map((file, i) => (
-            <div key={i} className={s.imageWrapper}>
-              <Thumbnail
-                src={URL.createObjectURL(file)}
-                width={100}
-                height={100}
-              />
-            </div>
-          ))}
-        </div>
-        <div className={s.dropIcon}>
-          <ArrowDown width={50} height={50} />
-        </div>
-        <div>
-          {`Glisser ${isMultiple ? "les" : "la"} photo${isMultiple ? "s" : ""} ou cliquer`}
-          <br />
-          <small>(jpeg, jpg, png, webp ou tiff)</small>
-        </div>
         <input
           ref={inputRef}
           type="file"
@@ -152,9 +134,30 @@ export default function ImageInput({
           }}
           multiple={isMultiple}
           accept="image/jpeg,image/png,image/webp,image/tiff"
-          className={s.input}
+          className={s.srOnly}
           required={required && newFiles.length === 0 && filesPath.length === 0}
         />
+        <div className={s.previewNewImages}>
+          {newFiles.map((file, i) => (
+            <div key={i} className={s.imageWrapper}>
+              <Thumbnail
+                src={URL.createObjectURL(file)}
+                onDelete={() =>
+                  setNewFiles((prev) => prev.filter((f) => f !== file))
+                }
+                width={100}
+                height={100}
+              />
+            </div>
+          ))}
+        </div>
+        <div className={s.infos}>
+          <ArrowDown width={50} height={50} />
+          <br />
+          {`Cliquer ou glisser ${isMultiple ? "les" : "la"} photo${isMultiple ? "s" : ""}`}
+          <br />
+          <small>(jpeg, jpg, png, webp ou tiff)</small>
+        </div>
       </div>
       {smallImageOption && (
         <label
@@ -171,42 +174,47 @@ export default function ImageInput({
           Accepter les images en dessous de 2000 px
         </label>
       )}
-    </div>
+    </>
   );
 }
 
 const Thumbnail = ({
   src,
+  onDelete,
   width = 150,
   height = 150,
 }: {
   src: string;
+  onDelete: () => void;
   width?: number;
   height?: number;
 }): JSX.Element => {
   const [size, setSize] = useState({ naturalWidth: 0, naturalHeight: 0 });
   return (
-    <img
-      src={src}
-      onLoad={(e) => {
-        const { naturalWidth, naturalHeight } = e.target as HTMLImageElement;
-        setSize({ naturalWidth, naturalHeight });
-      }}
-      width={size.naturalWidth}
-      height={size.naturalHeight}
-      alt="Preview"
-      style={
-        size.naturalWidth / size.naturalHeight >= 1.03
-          ? {
-              width,
-              height: "auto",
-            }
-          : {
-              width: "auto",
-              height,
-            }
-      }
-      className={s.image}
-    />
+    <div className={s.imageWrapper}>
+      <img
+        src={src}
+        onLoad={(e) => {
+          const { naturalWidth, naturalHeight } = e.target as HTMLImageElement;
+          setSize({ naturalWidth, naturalHeight });
+        }}
+        width={size.naturalWidth}
+        height={size.naturalHeight}
+        alt="Preview"
+        style={
+          size.naturalWidth / size.naturalHeight >= 1.03
+            ? {
+                width,
+                height: "auto",
+              }
+            : {
+                width: "auto",
+                height,
+              }
+        }
+        className={s.image}
+      />
+      <DeleteButton onDelete={onDelete} />
+    </div>
   );
 };
