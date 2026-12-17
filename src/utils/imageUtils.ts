@@ -48,17 +48,6 @@ export const getSlide = (
   };
 };
 
-export const getSlidesWithShortInfo = (
-  images: Image[],
-  alt: string,
-  infos: Infos,
-  type: TYPE.POST | TYPE.PAINTING | TYPE.DRAWING | TYPE.SCULPTURE,
-): Slide[] => {
-  const slides: Slide[] = [];
-  images.forEach((image) => slides.push(getSlide(type, image, alt, infos)));
-  return slides;
-};
-
 export const checkImageDimensions = async (file: File): Promise<boolean> => {
   const bmp = await createImageBitmap(file);
   const { width, height } = bmp;
