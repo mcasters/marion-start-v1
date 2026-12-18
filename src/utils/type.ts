@@ -171,9 +171,7 @@ export type StructTheme = {
   other: ThemePage;
 };
 
-export type NestedStringObject = {
-  [key: string]: string | NestedStringObject;
-};
+export type PageKey = "home" | "work" | "other";
 
 export type DragListElement = {
   id: number;

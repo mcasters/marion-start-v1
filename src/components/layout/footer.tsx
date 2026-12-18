@@ -2,9 +2,10 @@ import s from "~/styles/layout.module.css";
 import { ROUTES } from "~/constants/specific/routes";
 import { KEY_META } from "~/constants/admin";
 import { Link, rootRouteId, useRouteContext } from "@tanstack/react-router";
+import { PageKey } from "~/utils/type";
 
 type Props = {
-  themePage: "work" | "home" | "other";
+  themePage: PageKey;
 };
 
 export default function Footer({ themePage }: Props) {
@@ -12,13 +13,7 @@ export default function Footer({ themePage }: Props) {
     from: rootRouteId,
   });
   return (
-    <footer
-      className={s.footer}
-      style={{
-        color: structTheme[themePage].footer.text,
-        backgroundColor: structTheme[themePage].footer.background,
-      }}
-    >
+    <footer className={s.footer}>
       <p>{metas[KEY_META.FOOTER]}</p>
       {!session?.email && (
         <Link

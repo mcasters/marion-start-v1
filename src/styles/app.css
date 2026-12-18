@@ -1,13 +1,13 @@
-@import '@fontsource-variable/eb-garamond/wght.css';
-@import '@fontsource/cormorant-sc/latin-400.css';
+@import "@fontsource-variable/eb-garamond/wght.css";
+@import "@fontsource/cormorant-sc/latin-400.css";
 
 :root {
   /*
    * Typography
    * ======================================================================== */
 
-  --font-family-serif: 'EB Garamond Variable', serif;
-  --font-family-serif-caps: 'Cormorant SC', serif;
+  --font-family-serif: "EB Garamond Variable", serif;
+  --font-family-serif-caps: "Cormorant SC", serif;
   --font-family-sans: Tahoma, sans-serif;
 
   /*
@@ -112,9 +112,38 @@ body {
   padding: 1.5em 0;
 }
 
+.line {
+  background-color: var(--line-color);
+}
+
 /*
- * Link
- */
+   * Link
+   */
+a,
+.buttonLink,
+.iconButton {
+  color: var(--main-link);
+  transition: color 0.3s;
+}
+
+.icon {
+  fill: var(--main-link);
+}
+
+.icon,
+.homeIcon {
+  transition: fill 0.3s;
+}
+
+a:hover,
+.buttonLink:hover,
+.iconButton:hover {
+  color: var(--main-link-hover);
+}
+
+.icon:hover {
+  fill: var(--main-link-hover);
+}
 
 .iconButton {
   border: none;
@@ -139,17 +168,31 @@ a,
 .buttonLink {
   font-size: var(--font-size);
   text-decoration: none;
-  transition: all 0.5s ease;
-}
-
-.icon, .homeIcon {
-  transition: fill 0.5s ease;
+  transition: all 0.3s;
 }
 
 .iconButton:disabled,
 .icon:disabled {
   opacity: 0.3;
   cursor: unset;
+}
+
+.selected,
+::selection {
+  background: var(--menu2-link);
+  color: antiquewhite;
+}
+
+.selected .icon {
+  fill: antiquewhite;
+}
+
+footer {
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
 button::selection,
@@ -163,10 +206,10 @@ li::selection {
 }
 
 /*
- * Remove the gap between audio, canvas, iframes,
- * images, videos and the bottom of their containers:
- * https://github.com/h5bp/html5-boilerplate/issues/440
- */
+   * Remove the gap between audio, canvas, iframes,
+   * images, videos and the bottom of their containers:
+   * https://github.com/h5bp/html5-boilerplate/issues/440
+   */
 
 audio,
 canvas,
@@ -178,8 +221,8 @@ video {
 }
 
 /*
- * Remove default fieldset s.
- */
+   * Remove default fieldset s.
+   */
 
 fieldset {
   border: 0;
@@ -192,8 +235,8 @@ figure {
 }
 
 /*
- * Forms
- */
+   * Forms
+   */
 input,
 button,
 select,
@@ -203,7 +246,8 @@ textarea {
   font-size: var(--font-size-min);
 }
 
-label, .label {
+label,
+.label {
   display: block;
   text-align: left;
   -webkit-font-smoothing: antialiased;
@@ -309,10 +353,10 @@ html:has(dialog[open]) {
 }
 
 /*
- * Print s
- * Inlined to avoid the additional HTTP request:
- * http://www.phpied.com/delay-loading-your-print-css/
- * ========================================================================== */
+   * Print s
+   * Inlined to avoid the additional HTTP request:
+   * http://www.phpied.com/delay-loading-your-print-css/
+   * ========================================================================== */
 
 @media print {
   *,
@@ -333,9 +377,9 @@ html:has(dialog[open]) {
   }
 
   /*
-       * Don't show links that are fragment identifiers,
-       * or use the `javascript:` pseudo protocol
-       */
+         * Don't show links that are fragment identifiers,
+         * or use the `javascript:` pseudo protocol
+         */
 
   a[href^="#"]::after,
   a[href^="javascript:"]::after {
@@ -349,9 +393,9 @@ html:has(dialog[open]) {
   }
 
   /*
-       * Printing Tables:
-       * http://css-discuss.incutio.com/wiki/Printing_Tables
-       */
+         * Printing Tables:
+         * http://css-discuss.incutio.com/wiki/Printing_Tables
+         */
 
   thead {
     display: table-header-group;

@@ -108,7 +108,7 @@ function RootComponent() {
   const gradientRgb = `${gradientRgbObject?.r},${gradientRgbObject?.g},${gradientRgbObject?.b}`;
 
   return (
-    <html lang="fr">
+    <html lang="fr" style={getThemeCssVars(structTheme, page)}>
       <head>
         <HeadContent />
       </head>
@@ -120,10 +120,7 @@ function RootComponent() {
             color: structTheme[page].main.text,
           }}
         >
-          <div
-            className={s.line}
-            style={{ backgroundColor: structTheme.general.lineColor }}
-          ></div>
+          <div className={`${s.line} line`}></div>
           {isHome && !isPlainHomeLayout && (
             <div
               className={s.gradient}
@@ -157,37 +154,6 @@ function RootComponent() {
             </Suspense>
           )}
           <Outlet />
-          <style>{`
-          a,
-          .buttonLink,
-          .iconButton {
-            color: ${structTheme[page].main.link};
-          }
-
-          .icon {
-            fill: ${structTheme[page].main.link};
-          }
-
-          a:hover,
-          .buttonLink:hover,
-          .iconButton:hover {
-            color: ${structTheme[page].main.linkHover};
-          }
-
-          .icon:hover {
-            fill: ${structTheme[page].main.linkHover};
-          }
-
-          .selected,
-          ::selection {
-            background: ${structTheme[page].menu2.link};
-            color: antiquewhite;
-          }
-
-          .selected .icon {
-            fill: antiquewhite;
-          }
-        `}</style>
         </div>
         <TanStackRouterDevtools position="bottom-right" />
         <Scripts />

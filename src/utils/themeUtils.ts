@@ -1,12 +1,14 @@
 import {
   DragListElement,
   OnlyString,
+  PageKey,
   PresetColor,
   StructTheme,
   Theme,
 } from "~/utils/type";
 
 import { BASE_PRESET_COLOR, BASE_THEME } from "~/constants/specific";
+import { CSSProperties } from "react";
 
 export const getBaseThemeData = () => {
   return BASE_THEME;
@@ -54,11 +56,6 @@ export const getStructuredTheme = (theme: Theme): StructTheme => {
   }
   return structuredTheme as StructTheme;
 };
-
-export const getHexaStructTheme = (
-  theme: Theme,
-  presetColors: Record<string, string>,
-): StructTheme => getStructuredTheme(themeToHexa(theme, presetColors));
 
 export const colorNameToHex = (
   color: string,
@@ -133,6 +130,11 @@ export const isModifiedTheme = (initial: Theme, current: Theme): boolean => {
   return res;
 };
 
+export const getHexaStructTheme = (
+  theme: Theme,
+  presetColors: Record<string, string>,
+): StructTheme => getStructuredTheme(themeToHexa(theme, presetColors));
+
 export const getPresetColorRecord = (
   presetColors: PresetColor[],
 ): Record<string, string> => {
@@ -142,3 +144,38 @@ export const getPresetColorRecord = (
   }
   return presetColorsMap;
 };
+
+export function getThemeCssVars(
+  theme: StructTheme,
+  page: PageKey,
+): CSSProperties {
+  const current = theme[page];
+  const gen = theme.general;
+
+  return {
+    "--line-color": gen.lineColor,
+    "--title-color": gen.titleColor,
+    "--lightbox": gen.lightbox,
+    "--lightbox-text": gen.lightboxText,
+
+    "--menu1-bg": current.menu1.background,
+    "--menu1-text": current.menu1.text,
+    "--menu1-link": current.menu1.link,
+    "--menu1-link-hover": current.menu1.linkHover,
+
+    "--menu2-bg": current.menu2.background,
+    "--menu2-text": current.menu2.text,
+    "--menu2-link": current.menu2.link,
+    "--menu2-link-hover": current.menu2.linkHover,
+
+    "--main-bg": current.main.background,
+    "--main-text": current.main.text,
+    "--main-link": current.main.link,
+    "--main-link-hover": current.main.linkHover,
+
+    "--footer-bg": current.footer.background,
+    "--footer-text": current.footer.text,
+    "--footer-link": current.footer.link,
+    "--footer-link-hover": current.footer.linkHover,
+  } as CSSProperties;
+}
