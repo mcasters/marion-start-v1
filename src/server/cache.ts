@@ -36,6 +36,7 @@ export const CACHE_KEYS = {
     PREFIX: "theme:",
     ACTIVE: "theme:active",
     PRESET_COLOR: "theme:presetColor",
+    STRUCTURED: "theme:structured",
   },
 } as const;
 

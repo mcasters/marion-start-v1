@@ -1,11 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
-import { OnlyString, PresetColor, Theme } from "~/utils/type";
+import { OnlyString, PresetColor, StructTheme, Theme } from "~/utils/type";
 import { db } from "~/db";
 import { eq } from "drizzle-orm";
 import { THEME } from "~/constants/admin";
 import {
   getBasePresetColorData,
   getBaseThemeData,
+  getHexaStructTheme,
   getPresetColorRecord,
 } from "~/utils/themeUtils";
 import { presetColor, theme } from "~/db/schema";
@@ -17,34 +18,37 @@ import {
   withServerCache,
 } from "~/server/cache";
 
-export const getActiveThemeFn = createServerFn().handler(
-  async (): Promise<Theme> => {
-    let activeTheme = await db.query.theme.findFirst({
-      where: { isActive: true },
+const getActiveTheme = async (): Promise<Theme> => {
+  let activeTheme = await db.query.theme.findFirst({
+    where: { isActive: true },
+  });
+
+  if (!activeTheme) {
+    activeTheme = await db.query.theme.findFirst({
+      where: { name: THEME.BASE_THEME_NAME },
     });
 
-    if (!activeTheme) {
+    if (activeTheme) {
+      await db
+        .update(theme)
+        .set({ isActive: true })
+        .where(eq(theme.id, activeTheme.id));
+    } else {
+      const newId = await db
+        .insert(theme)
+        .values({ ...getBaseThemeData() })
+        .$returningId();
+
       activeTheme = await db.query.theme.findFirst({
-        where: { name: THEME.BASE_THEME_NAME },
+        where: { id: newId[0].id },
       });
-
-      if (activeTheme) {
-        await db
-          .update(theme)
-          .set({ isActive: true })
-          .where(eq(theme.id, activeTheme.id));
-      } else {
-        const newId = await db
-          .insert(theme)
-          .values({ ...getBaseThemeData() })
-          .$returningId();
-
-        activeTheme = await db.query.theme.findFirst({
-          where: { id: newId[0].id },
-        });
-      }
     }
-
+  }
+  return activeTheme!;
+};
+export const getActiveThemeFn = createServerFn().handler(
+  async (): Promise<Theme> => {
+    const activeTheme = await getActiveTheme();
     return withServerCache(CACHE_KEYS.THEME.ACTIVE, TIME_CACHE, async () => {
       return activeTheme!;
     });
@@ -67,13 +71,18 @@ const getPresetColors = async (): Promise<PresetColor[]> => {
   return presetColors;
 };
 
-export const getPresetColorsRecordFn = createServerFn().handler(
-  async (): Promise<Record<string, string>> => {
+export const getStructActiveThemeFn = createServerFn().handler(
+  async (): Promise<StructTheme> => {
     return withServerCache(
-      CACHE_KEYS.THEME.PRESET_COLOR,
+      CACHE_KEYS.THEME.STRUCTURED,
       TIME_CACHE,
       async () => {
-        return getPresetColorRecord(await getPresetColors());
+        const presetColors = await getPresetColors();
+        const activeTheme = await getActiveTheme();
+        return getHexaStructTheme(
+          activeTheme,
+          getPresetColorRecord(presetColors),
+        );
       },
     );
   },
