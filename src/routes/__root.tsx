@@ -12,39 +12,27 @@ import appCss from "~/styles/app.css?url";
 import { HomeLayout } from "~/utils/type";
 import { getHomeLayout } from "~/utils/commonUtils";
 import { ROUTES } from "~/constants/specific/routes";
-import { hexToRgb } from "~/utils/themeUtils";
+import { getThemeCssVars, hexToRgb } from "~/utils/themeUtils";
 import s from "~/styles/layout.module.css";
 import ebGaramondWoff2 from "@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url";
 import cormorantScWoff2 from "@fontsource/cormorant-sc/files/cormorant-sc-latin-400-normal.woff2?url";
 import { lazy, Suspense } from "react";
-import { QueryClient } from "@tanstack/react-query";
-import {
-  metasQueryOptions,
-  sessionQueryOptions,
-  themeQueryOptions,
-} from "~/utils/rootQueries";
+import { getContextCache } from "~/utils/clientCache";
+import { RouterContext } from "~/router";
 
 const AdminHeader = lazy(
   () => import("~/components/layout/adminHeader/adminHeader"),
 );
 
-interface Context {
-  queryClient: QueryClient;
-}
-
-export const Route = createRootRouteWithContext<Context>()({
+export const Route = createRootRouteWithContext<RouterContext>()({
   // context
   beforeLoad: async ({ context }) => {
-    const [metas, session, structTheme] = await Promise.all([
-      context.queryClient.query(metasQueryOptions),
-      context.queryClient.query(sessionQueryOptions),
-      context.queryClient.query(themeQueryOptions),
-    ]);
-
+    const contextData = await getContextCache();
+    context._ssrStore.contextData = contextData;
     return {
-      metas,
-      session,
-      structTheme,
+      metas: contextData.metas,
+      session: contextData.session,
+      structTheme: contextData.structTheme,
     };
   },
   head: () => ({

@@ -13,13 +13,12 @@ import React, { useEffect, useRef, useState } from "react";
 import PresetColorPicker from "~/components/admin/theme/dashboard/presetColor/presetColorPicker";
 import { BASE_PRESET_COLOR } from "~/constants/specific";
 import DeleteIcon from "~/components/icons/deleteIcon";
-import { useQueryClient } from "@tanstack/react-query";
+import { clearContextCache } from "~/utils/clientCache";
 
 export default function PresetColorDashboard() {
   const { themes, presetColors } = useAdminContext();
   const alert = useAlert();
   const router = useRouter();
-  const queryClient = useQueryClient();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [editingPresetColor, setEditingPresetColor] =
     useState<PresetColor | null>(null);
@@ -44,8 +43,8 @@ export default function PresetColorDashboard() {
   const handleChangeOrder = async (map: Map<number, number>) => {
     const { message, isError } = await updatePresetColorsOrderFn({ data: map });
     alert(message, isError);
+    clearContextCache();
     await router.invalidate();
-    await queryClient.invalidateQueries({ queryKey: ["structTheme"] });
   };
 
   const handleDelete = async (presetColorId: number) => {
@@ -55,8 +54,8 @@ export default function PresetColorDashboard() {
       });
       alert(message, isError);
       if (!isError) {
+        clearContextCache();
         await router.invalidate();
-        await queryClient.invalidateQueries({ queryKey: ["structTheme"] });
       }
     }
   };
@@ -71,8 +70,8 @@ export default function PresetColorDashboard() {
     });
     alert(message, isError);
     if (!isError) {
+      clearContextCache();
       await router.invalidate();
-      await queryClient.invalidateQueries({ queryKey: ["structTheme"] });
     }
     dialogRef.current?.close();
   };

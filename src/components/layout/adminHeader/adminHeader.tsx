@@ -9,7 +9,7 @@ import { useRef } from "react";
 import { ADMIN_MENU, ROUTES } from "~/constants/specific/routes";
 import s from "./adminHeader.module.css";
 import { logoutFn } from "~/server/server-functions/auth";
-import { useQueryClient } from "@tanstack/react-query";
+import { clearContextCache } from "~/utils/clientCache";
 
 type Props = {
   email: string;
@@ -20,7 +20,6 @@ export default function AdminHeader({ email, isAdminPath }: Props) {
   const { structTheme } = useRouteContext({
     from: rootRouteId,
   });
-  const queryClient = useQueryClient();
   const location = useLocation();
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -28,7 +27,7 @@ export default function AdminHeader({ email, isAdminPath }: Props) {
 
   const handleSubmit = async () => {
     await logoutFn();
-    await queryClient.invalidateQueries({ queryKey: ["session"] });
+    clearContextCache();
     await router.invalidate();
     await router.navigate({ to: "/" });
   };

@@ -6,14 +6,13 @@ import { useRouter } from "@tanstack/react-router";
 import s from "./adminTheme.module.css";
 import themeStyle from "~/components/admin/theme/adminTheme.module.css";
 import { THEME } from "~/constants/admin";
-import { useQueryClient } from "@tanstack/react-query";
+import { clearContextCache } from "~/utils/clientCache";
 
 export default function ManageTheme() {
   const { workTheme, setWorkTheme, hasUnsavedChanges, cancelChanges } =
     useAdminContext();
   const alert = useAlert();
   const router = useRouter();
-  const queryClient = useQueryClient();
   const [themeName, setThemeName] = useState<string>("");
 
   const handleAdd = async () => {
@@ -28,8 +27,8 @@ export default function ManageTheme() {
       });
       alert(message, isError);
       if (theme) {
+        clearContextCache();
         await router.invalidate();
-        await queryClient.invalidateQueries({ queryKey: ["structTheme"] });
         setWorkTheme(theme);
         setThemeName("");
       }
@@ -39,7 +38,7 @@ export default function ManageTheme() {
   const handleUpdate = async () => {
     const { message, isError } = await updateThemeFn({ data: workTheme });
     alert(message, isError);
-    await queryClient.invalidateQueries({ queryKey: ["structTheme"] });
+    clearContextCache();
     await router.invalidate();
   };
 

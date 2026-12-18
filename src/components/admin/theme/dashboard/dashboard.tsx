@@ -24,7 +24,7 @@ import ColorPicker from "~/components/admin/theme/dashboard/colorPicker";
 import { createPresetColorFn } from "~/server/server-functions/theme";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import s from "../adminTheme.module.css";
-import { useQueryClient } from "@tanstack/react-query";
+import { clearContextCache } from "~/utils/clientCache";
 
 export default function Dashboard() {
   const {
@@ -36,7 +36,6 @@ export default function Dashboard() {
   } = useAdminContext();
   const alert = useAlert();
   const router = useRouter();
-  const queryClient = useQueryClient();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const presetColorsRecord = getPresetColorRecord(presetColors);
   const structuredTheme = getStructuredTheme(workTheme);
@@ -62,8 +61,8 @@ export default function Dashboard() {
       },
     });
     alert(message, isError);
+    clearContextCache();
     await router.invalidate({ sync: true });
-    await queryClient.invalidateQueries({ queryKey: ["structTheme"] });
     if (!isError && editingDbKey)
       setWorkTheme({
         ...workTheme,

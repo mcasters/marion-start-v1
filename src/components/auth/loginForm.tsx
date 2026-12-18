@@ -2,11 +2,10 @@ import s from "./authentication.module.css";
 import { loginFn } from "~/server/server-functions/auth";
 import React, { useState } from "react";
 import { useRouter } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
+import { clearContextCache } from "~/utils/clientCache";
 
 export default function LoginForm() {
   const router = useRouter();
-  const queryClient = useQueryClient();
   const [error, setError] = useState("");
   const [credentials, setCredentials] = useState({ email: "", password: "" });
 
@@ -15,7 +14,7 @@ export default function LoginForm() {
     try {
       const res = await loginFn({ data: credentials });
       if (res.success) {
-        await queryClient.invalidateQueries({ queryKey: ["session"] });
+        clearContextCache();
         await router.navigate({ to: "/admin" });
       } else setError(res.error);
     } catch (error) {

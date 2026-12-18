@@ -7,7 +7,7 @@ import { updateContentFn } from "~/server/server-functions/content";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import { useRouter } from "@tanstack/react-router";
 import FormButtons from "~/components/admin/common/button/FormButtons";
-import { useQueryClient } from "@tanstack/react-query";
+import { clearContextCache } from "~/utils/clientCache";
 
 interface Props {
   dbKey: LABEL | KeyMeta;
@@ -31,7 +31,6 @@ export function TextForm({
 }: Props) {
   const alert = useAlert();
   const router = useRouter();
-  const queryClient = useQueryClient();
   const [_text, set_text] = useState<string>(text);
 
   const handleSubmit = async (e: React.SubmitEvent) => {
@@ -40,8 +39,8 @@ export function TextForm({
       ? await updateMetaFn({ data: { key: dbKey as KeyMeta, text: _text } })
       : await updateContentFn({ data: { key: dbKey as LABEL, text: _text } });
     alert(res.message, res.isError);
+    if (isMeta) clearContextCache();
     await router.invalidate();
-    if (isMeta) await queryClient.invalidateQueries({ queryKey: ["metas"] });
   };
 
   return (

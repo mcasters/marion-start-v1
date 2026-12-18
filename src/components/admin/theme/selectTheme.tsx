@@ -7,18 +7,17 @@ import {
 } from "~/server/server-functions/theme";
 import { useRouter } from "@tanstack/react-router";
 import { THEME } from "~/constants/admin";
-import { useQueryClient } from "@tanstack/react-query";
+import { clearContextCache } from "~/utils/clientCache";
 
 export default function SelectTheme() {
   const { workTheme, setWorkTheme, themes } = useAdminContext();
   const alert = useAlert();
   const router = useRouter();
-  const queryClient = useQueryClient();
 
   const handleActivate = async () => {
     const res = await activateThemeFn({ data: { id: workTheme.id } });
     alert(res.message, res.isError);
-    await queryClient.invalidateQueries({ queryKey: ["structTheme"] });
+    clearContextCache();
     await router.invalidate();
   };
 
@@ -27,7 +26,7 @@ export default function SelectTheme() {
       data: { id: workTheme.id },
     });
     alert(message, isError);
-    await queryClient.invalidateQueries({ queryKey: ["structTheme"] });
+    clearContextCache();
     await router.invalidate();
   };
 
