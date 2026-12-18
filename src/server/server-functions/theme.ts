@@ -46,6 +46,7 @@ const getActiveTheme = async (): Promise<Theme> => {
   }
   return activeTheme!;
 };
+
 export const getActiveThemeFn = createServerFn().handler(
   async (): Promise<Theme> => {
     const activeTheme = await getActiveTheme();

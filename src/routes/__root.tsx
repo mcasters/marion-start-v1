@@ -12,7 +12,7 @@ import appCss from "~/styles/app.css?url";
 import { HomeLayout } from "~/utils/type";
 import { getHomeLayout } from "~/utils/commonUtils";
 import { ROUTES } from "~/constants/specific/routes";
-import { getThemeCssVars, hexToRgb } from "~/utils/themeUtils";
+import { getThemeCssVars } from "~/utils/themeUtils";
 import s from "~/styles/layout.module.css";
 import ebGaramondWoff2 from "@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url";
 import cormorantScWoff2 from "@fontsource/cormorant-sc/files/cormorant-sc-latin-400-normal.woff2?url";
@@ -104,8 +104,6 @@ function RootComponent() {
     path.startsWith(ROUTES.DRAWING);
   const isAdminPath = path.startsWith(ROUTES.ADMIN);
   const page = isHome ? "home" : isWork ? "work" : "other";
-  const gradientRgbObject = hexToRgb(structTheme.home.menu1.background);
-  const gradientRgb = `${gradientRgbObject?.r},${gradientRgbObject?.g},${gradientRgbObject?.b}`;
 
   return (
     <html lang="fr" style={getThemeCssVars(structTheme, page)}>
@@ -113,48 +111,16 @@ function RootComponent() {
         <HeadContent />
       </head>
       <body>
-        <div
-          className={s.wrapper}
-          style={{
-            backgroundColor: structTheme[page].main.background,
-            color: structTheme[page].main.text,
-          }}
-        >
-          <div className={`${s.line} line`}></div>
-          {isHome && !isPlainHomeLayout && (
-            <div
-              className={s.gradient}
-              style={{
-                background: `
-          linear-gradient(
-            to top,
-            rgba(${gradientRgb}, 0) 0%,
-            rgba(${gradientRgb}, 0.013) 8.1%,
-            rgba(${gradientRgb}, 0.049) 15.5%,
-            rgba(${gradientRgb}, 0.104) 22.5%,
-            rgba(${gradientRgb}, 0.175) 29%,
-            rgba(${gradientRgb}, 0.259) 35.3%,
-            rgba(${gradientRgb}, 0.352) 41.2%,
-            rgba(${gradientRgb}, 0.45) 47.1%,
-            rgba(${gradientRgb}, 0.55) 52.9%,
-            rgba(${gradientRgb}, 0.648) 58.8%,
-            rgba(${gradientRgb}, 0.741) 64.7%,
-            rgba(${gradientRgb}, 0.825) 71%,
-            rgba(${gradientRgb}, 0.896) 77.5%,
-            rgba(${gradientRgb}, 0.951) 84.5%,
-            rgba(${gradientRgb}, 0.987) 91.9%,
-            rgb(${gradientRgb}) 100%
-          )`,
-              }}
-            ></div>
-          )}
-          {session && session.email && (
-            <Suspense fallback={null}>
-              <AdminHeader email={session.email} isAdminPath={isAdminPath} />
-            </Suspense>
-          )}
-          <Outlet />
-        </div>
+        <div className={`${s.line} line`}></div>
+        {isHome && !isPlainHomeLayout && (
+          <div className={`${s.gradient} gradient`}></div>
+        )}
+        {session && session.email && (
+          <Suspense fallback={null}>
+            <AdminHeader email={session.email} isAdminPath={isAdminPath} />
+          </Suspense>
+        )}
+        <Outlet />
         <TanStackRouterDevtools position="bottom-right" />
         <Scripts />
       </body>
