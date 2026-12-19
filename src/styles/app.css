@@ -71,13 +71,11 @@
    * Layout
    ========================================================================
 */
+  --line-height: auto;
+  --nav-1-height: auto;
+  --nav-2-height: auto;
+
   --admin-nav-height: 90px;
-  /*
-  WARNING before to change : These two are also in constants JS (Layout)
-   */
-  --line-height: 6px;
-  --nav-1-height: 31px;
-  --nav-2-height: 55px;
 
   /*
    * Colors

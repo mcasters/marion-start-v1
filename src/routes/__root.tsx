@@ -19,13 +19,13 @@ import cormorantScWoff2 from "@fontsource/cormorant-sc/files/cormorant-sc-latin-
 import { lazy, Suspense } from "react";
 import { getContextCache } from "~/utils/clientCache";
 import { RouterContext } from "~/router";
+import { L } from "~/constants";
 
 const AdminHeader = lazy(
   () => import("~/components/layout/adminHeader/adminHeader"),
 );
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-  // context
   beforeLoad: async ({ context }) => {
     const contextData = await getContextCache();
     context._ssrStore.contextData = contextData;
@@ -104,9 +104,17 @@ function RootComponent() {
     path.startsWith(ROUTES.DRAWING);
   const isAdminPath = path.startsWith(ROUTES.ADMIN);
   const page = isHome ? "home" : isWork ? "work" : "other";
+  const cssVars = {
+    "--line-height": `${L.LINE_HEIGHT}px`,
+    "--nav-1-height": `${L.NAV_1_HEIGHT}px`,
+    "--nav-2-height": `${L.NAV_2_HEIGHT}px`,
+  } as React.CSSProperties;
 
   return (
-    <html lang="fr" style={getThemeCssVars(structTheme, page)}>
+    <html
+      lang="fr"
+      style={{ ...getThemeCssVars(structTheme, page), ...cssVars }}
+    >
       <head>
         <HeadContent />
       </head>
