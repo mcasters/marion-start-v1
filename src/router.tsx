@@ -3,19 +3,16 @@ import { routeTree } from "./routeTree.gen";
 import { DefaultCatchBoundary } from "./components/DefaultCatchBoundary";
 import { NotFound } from "./components/NotFound";
 import { hydrateContextCache } from "~/utils/clientCache";
-import { KeyMeta, Session, StructTheme, Theme } from "~/utils/type";
-
-export interface RouterContext {
-  metas: Record<KeyMeta, string>;
-  session: Session | null;
-  theme: Theme;
-  _ssrStore: { contextData?: ContextData };
-}
+import { KeyMeta, Session, StructTheme } from "~/utils/type";
 
 export type ContextData = {
   metas: Record<KeyMeta, string>;
   session: Session | null;
   structTheme: StructTheme;
+};
+
+export type RouterContext = ContextData & {
+  _ssrStore: { contextData?: ContextData };
 };
 
 interface DehydratedRouterState {

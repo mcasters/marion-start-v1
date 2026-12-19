@@ -53,7 +53,6 @@ export default function Lightbox({ slides, index, onClose }: Props) {
         scrollToZoom: true,
         maxZoomPixelRatio: 2,
         zoomInMultiplier: 1.5,
-        doubleTapDelay: 300,
       }}
       styles={{
         container: {
