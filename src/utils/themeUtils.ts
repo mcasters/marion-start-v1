@@ -1,14 +1,32 @@
 import {
+  DbPresetColor,
+  DbTheme,
   DragListElement,
   OnlyString,
+  Page,
+  PAGE_KEYS,
   PageKey,
-  PresetColor,
   StructTheme,
+  Target,
+  TARGET_GENERAL_KEYS,
+  TARGET_KEYS,
+  TargetGen,
+  TargetGeneralKey,
+  TargetKey,
   Theme,
+  Zone,
+  ZONE_KEYS,
+  ZoneKey,
 } from "~/utils/type";
 
 import { BASE_PRESET_COLOR, BASE_THEME } from "~/constants/specific";
 import { CSSProperties } from "react";
+import {
+  PAGE_LABEL,
+  TARGET_GEN_LABEL,
+  TARGET_LABEL,
+  ZONE_LABEL,
+} from "~/constants/admin";
 
 export const getBaseThemeData = () => {
   return BASE_THEME;
@@ -18,44 +36,43 @@ export const getBasePresetColorData = () => {
 };
 
 const themeToHexa = (
-  theme: Theme,
+  theme: DbTheme,
   presetColors: Record<string, string>,
-): Theme => {
+): DbTheme => {
   for (const key in theme) {
-    const value = theme[key as keyof Theme];
+    const value = theme[key as keyof DbTheme];
     if (typeof value === "string" && value.charCodeAt(0) !== 35) {
       const matched = presetColors[value];
-      if (matched) theme[key as keyof OnlyString<Theme>] = matched;
+      if (matched) theme[key as keyof OnlyString<DbTheme>] = matched;
     }
   }
   return theme;
 };
 
-// @ts-expect-error: any return function
-const createNestedObject = (obj, key, ...keys) => {
-  return key != undefined
-    ? // @ts-expect-error: A spread argument must either have a tuple type or be passed to a rest parameter.
-      createNestedObject(obj[key] || (obj[key] = {}), ...keys)
-    : obj;
-};
+const FALLBACK_COLOR = "#000000";
 
-export const getStructuredTheme = (theme: Theme): StructTheme => {
-  const structuredTheme = {};
-
-  for (const key in theme) {
-    const value = theme[key as keyof Theme];
-    const stringSplit = key.split("_");
-
-    if (stringSplit.length === 3) {
-      const [page, pagePart, target] = stringSplit;
-      createNestedObject(structuredTheme, page, pagePart)[target] = value;
-    } else if (stringSplit.length === 2) {
-      const [page, target] = stringSplit;
-      createNestedObject(structuredTheme, page)[target] = value;
-    }
+export function getStructuredTheme(theme: Partial<Theme>): StructTheme {
+  const general = {} as TargetGen;
+  for (const key of TARGET_GENERAL_KEYS) {
+    general[key] = theme[`general_${key}`] ?? FALLBACK_COLOR;
   }
-  return structuredTheme as StructTheme;
-};
+
+  const pageObj = {} as Page;
+  for (const pageKey of PAGE_KEYS) {
+    const zoneObj = {} as Zone;
+    for (const zoneKey of ZONE_KEYS) {
+      const targetObj = {} as Target;
+      for (const targetKey of TARGET_KEYS) {
+        targetObj[targetKey] =
+          theme[`${pageKey}_${zoneKey}_${targetKey}`] ?? FALLBACK_COLOR;
+      }
+      zoneObj[zoneKey] = targetObj;
+    }
+    pageObj[pageKey] = zoneObj;
+  }
+
+  return { general, ...pageObj };
+}
 
 export const colorNameToHex = (
   color: string,
@@ -97,6 +114,19 @@ export function getDarkerColor(
   return rgb ? rgbToHex(rgb.r, rgb.g, rgb.b) : undefined;
 }
 
+export const getLabel = (
+  ...args:
+    | [pageKey: PageKey, zoneKey: ZoneKey, targetKey: TargetKey]
+    | [targetGenKey: TargetGeneralKey]
+): string => {
+  if (args.length === 1)
+    return `${PAGE_LABEL["general"]} | ${TARGET_GEN_LABEL[args[0]]}`;
+  else {
+    const [pageKey, zoneKey, targetKey] = args;
+    return `${PAGE_LABEL[pageKey]} | ${ZONE_LABEL[zoneKey as keyof Zone]} | ${TARGET_LABEL[targetKey as keyof Target]}`;
+  }
+};
+
 export const sortList = (
   list: DragListElement[],
   sourceIndex: number,
@@ -118,11 +148,14 @@ export const sortList = (
   return { map, newIndex };
 };
 
-export const isModifiedTheme = (initial: Theme, current: Theme): boolean => {
+export const isModifiedTheme = (
+  initial: DbTheme,
+  current: DbTheme,
+): boolean => {
   if (initial === current) return false;
   let res = false;
   for (const key in initial) {
-    if (initial[key as keyof Theme] !== current[key as keyof Theme]) {
+    if (initial[key as keyof DbTheme] !== current[key as keyof DbTheme]) {
       res = true;
       break;
     }
@@ -131,12 +164,12 @@ export const isModifiedTheme = (initial: Theme, current: Theme): boolean => {
 };
 
 export const getHexaStructTheme = (
-  theme: Theme,
+  theme: DbTheme,
   presetColors: Record<string, string>,
 ): StructTheme => getStructuredTheme(themeToHexa(theme, presetColors));
 
 export const getPresetColorRecord = (
-  presetColors: PresetColor[],
+  presetColors: DbPresetColor[],
 ): Record<string, string> => {
   const presetColorsMap: Record<string, string> = {};
   for (let i = 0; i < presetColors.length; i++) {

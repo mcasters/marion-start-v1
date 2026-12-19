@@ -1,24 +1,25 @@
 import React, { Fragment, useEffect, useRef, useState } from "react";
 import { useRouter } from "@tanstack/react-router";
 import {
-  THEME_GEN_TARGET_LABEL,
-  THEME_LABEL,
-  THEME_PAGE_LABEL,
-  THEME_TARGET_LABEL,
+  PAGE_LABEL,
+  TARGET_GEN_LABEL,
+  TARGET_LABEL,
+  ZONE_LABEL,
 } from "~/constants/admin";
 import {
   colorNameToHex,
+  getLabel,
   getPresetColorRecord,
   getStructuredTheme,
 } from "~/utils/themeUtils";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import {
+  DbTheme,
   OnlyString,
-  StructTheme,
-  Theme,
-  ThemeGenTarget,
-  ThemePage,
-  ThemeTarget,
+  PAGE_KEYS,
+  TARGET_GENERAL_KEYS,
+  TARGET_KEYS,
+  ZONE_KEYS,
 } from "~/utils/type";
 import ColorPicker from "~/components/admin/theme/dashboard/colorPicker";
 import { createPresetColorFn } from "~/server/server-functions/theme";
@@ -40,7 +41,7 @@ export default function Dashboard() {
   const presetColorsRecord = getPresetColorRecord(presetColors);
   const structuredTheme = getStructuredTheme(workTheme);
   const [editingDbKey, setEditingDbKey] = useState<
-    keyof OnlyString<Theme> | null
+    keyof OnlyString<DbTheme> | null
   >(null);
   const [editingLabel, setEditingLabel] = useState<string>("");
 
@@ -67,7 +68,7 @@ export default function Dashboard() {
       setWorkTheme({
         ...workTheme,
         [editingDbKey]: nameColor,
-      } as Theme);
+      } as DbTheme);
   };
 
   return (
@@ -75,105 +76,90 @@ export default function Dashboard() {
       <section
         className={`${s.dashboard} ${hasUnsavedChanges ? s.toUpdate : undefined}`}
       >
-        {Object.entries(structuredTheme).map(([key, value]) => {
-          if (key === "general") {
-            return (
-              <section key={key}>
-                <h4 className={s.sectionTitle}>{THEME_LABEL.general}</h4>
-                <div className={s.subSection}>
-                  {Object.entries(value).map(([targetKey, value]) => {
-                    const dbKey =
-                      `${key}_${targetKey}` as keyof OnlyString<Theme>;
-                    const label = `${THEME_LABEL[key as keyof StructTheme]} | ${THEME_GEN_TARGET_LABEL[targetKey as keyof ThemeGenTarget]}`;
-                    const color = workTheme[dbKey];
-                    return value !== "" ? (
-                      <div key={targetKey} className={s.colorWrapper}>
-                        <button
-                          className={
-                            dbKey === editingDbKey
-                              ? `${s.swatch} ${s.open}`
-                              : !color.startsWith("#")
-                                ? `${s.swatch} ${s.isPresetColor}`
-                                : s.swatch
-                          }
-                          style={{
-                            backgroundColor: colorNameToHex(
-                              color,
-                              presetColorsRecord,
-                            ),
-                          }}
-                          onClick={() => {
-                            setEditingDbKey(dbKey);
-                            setEditingLabel(label);
-                          }}
-                          title={color}
-                        />
-                        <p
-                          className={s.colorLabel}
-                        >{`${THEME_GEN_TARGET_LABEL[targetKey as keyof ThemeGenTarget]}`}</p>
-                      </div>
-                    ) : undefined;
-                  })}
+        <section key={"general"}>
+          <h4 className={s.sectionTitle}>{PAGE_LABEL.general}</h4>
+          <div className={s.subSection}>
+            {TARGET_GENERAL_KEYS.map((targetKey) => {
+              const dbKey = `general_${targetKey}` as keyof OnlyString<DbTheme>;
+              const color = structuredTheme.general[targetKey];
+              return (
+                <div key={targetKey} className={s.colorWrapper}>
+                  <button
+                    className={
+                      dbKey === editingDbKey
+                        ? `${s.swatch} ${s.open}`
+                        : !color.startsWith("#")
+                          ? `${s.swatch} ${s.isPresetColor}`
+                          : s.swatch
+                    }
+                    style={{
+                      backgroundColor: colorNameToHex(
+                        color,
+                        presetColorsRecord,
+                      ),
+                    }}
+                    onClick={() => {
+                      setEditingDbKey(dbKey);
+                      setEditingLabel(getLabel(targetKey));
+                    }}
+                    title={color}
+                  />
+                  <p
+                    className={s.colorLabel}
+                  >{`${TARGET_GEN_LABEL[targetKey]}`}</p>
                 </div>
-              </section>
-            );
-          } else
-            return (
-              <section key={key}>
-                <h4 className={s.sectionTitle}>
-                  {THEME_LABEL[key as keyof StructTheme]}
-                </h4>
-                {Object.entries(value).map(([pageKey, pageValue]) => (
-                  <div key={pageKey} className={s.subSection}>
-                    {Object.entries(pageValue).map(
-                      ([targetKey, targetValue], i) => {
-                        const dbKey =
-                          `${key}_${pageKey}_${targetKey}` as keyof OnlyString<Theme>;
-                        const label = `${THEME_LABEL[key as keyof StructTheme]} | ${THEME_PAGE_LABEL[pageKey as keyof ThemePage]} | ${THEME_TARGET_LABEL[targetKey as keyof ThemeTarget]}`;
-                        const color = workTheme[dbKey];
-                        return (
-                          <Fragment key={targetKey}>
-                            {i === 0 && (
-                              <h5 className={s.subTitle}>
-                                {THEME_PAGE_LABEL[pageKey as keyof ThemePage]} :
-                              </h5>
-                            )}
-                            {targetValue !== "" && (
-                              <div className={s.colorWrapper}>
-                                <button
-                                  className={
-                                    dbKey === editingDbKey
-                                      ? `${s.swatch} ${s.open}`
-                                      : !color.startsWith("#")
-                                        ? `${s.swatch} ${s.isPresetColor}`
-                                        : s.swatch
-                                  }
-                                  style={{
-                                    backgroundColor: colorNameToHex(
-                                      color,
-                                      presetColorsRecord,
-                                    ),
-                                  }}
-                                  onClick={() => {
-                                    setEditingDbKey(dbKey);
-                                    setEditingLabel(label);
-                                  }}
-                                  title={color}
-                                />
-                                <p
-                                  className={s.colorLabel}
-                                >{`${THEME_TARGET_LABEL[targetKey as keyof ThemeTarget]}`}</p>
-                              </div>
-                            )}
-                          </Fragment>
-                        );
-                      },
-                    )}
-                  </div>
-                ))}
-              </section>
-            );
-        })}
+              );
+            })}
+          </div>
+        </section>
+        {PAGE_KEYS.map((page) => (
+          <section key={page}>
+            <h4 className={s.sectionTitle}>{PAGE_LABEL[page]}</h4>
+            {ZONE_KEYS.map((zone) => (
+              <div className={s.subSection}>
+                {TARGET_KEYS.map((targetKey, i) => {
+                  const dbKey =
+                    `${page}_${zone}_${targetKey}` as keyof OnlyString<DbTheme>;
+                  const color = structuredTheme[page][zone][targetKey];
+                  return (
+                    <Fragment key={targetKey}>
+                      {i === 0 && (
+                        <h5 className={s.subTitle}>{ZONE_LABEL[zone]} :</h5>
+                      )}
+                      {color !== "" && (
+                        <div className={s.colorWrapper}>
+                          <button
+                            className={
+                              dbKey === editingDbKey
+                                ? `${s.swatch} ${s.open}`
+                                : !color.startsWith("#")
+                                  ? `${s.swatch} ${s.isPresetColor}`
+                                  : s.swatch
+                            }
+                            style={{
+                              backgroundColor: colorNameToHex(
+                                color,
+                                presetColorsRecord,
+                              ),
+                            }}
+                            onClick={() => {
+                              setEditingDbKey(dbKey);
+                              setEditingLabel(getLabel(page, zone, targetKey));
+                            }}
+                            title={color}
+                          />
+                          <p
+                            className={s.colorLabel}
+                          >{`${TARGET_LABEL[targetKey]}`}</p>
+                        </div>
+                      )}
+                    </Fragment>
+                  );
+                })}
+              </div>
+            ))}
+          </section>
+        ))}
       </section>
       <dialog
         ref={dialogRef}
@@ -194,7 +180,7 @@ export default function Dashboard() {
               setWorkTheme({
                 ...workTheme,
                 [editingDbKey]: color,
-              } as Theme);
+              } as DbTheme);
             }}
             onCreatePresetColor={handleCreatePresetColor}
             onValidate={() => setEditingDbKey(null)}

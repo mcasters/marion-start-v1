@@ -1,6 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
 import DragList from "~/components/admin/common/dragList/dragList";
-import { DragListElement, PresetColor } from "~/utils/type";
+import { DbPresetColor, DragListElement } from "~/utils/type";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import {
@@ -21,14 +21,14 @@ export default function PresetColorDashboard() {
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [editingPresetColor, setEditingPresetColor] =
-    useState<PresetColor | null>(null);
+    useState<DbPresetColor | null>(null);
 
   useEffect(() => {
     if (editingPresetColor) dialogRef.current?.showModal();
     else dialogRef.current?.close();
   }, [editingPresetColor]);
 
-  const presetColorCountUse = (presetColor: PresetColor): number => {
+  const presetColorCountUse = (presetColor: DbPresetColor): number => {
     let count = 0;
     themes.forEach((theme) => {
       Object.entries(theme).forEach(([key, value]) => {
@@ -61,10 +61,10 @@ export default function PresetColorDashboard() {
   };
 
   const handleUpdate = async (color: string) => {
-    const updatedPresetColor: PresetColor = {
+    const updatedPresetColor: DbPresetColor = {
       ...editingPresetColor,
       color,
-    } as PresetColor;
+    } as DbPresetColor;
     const { message, isError } = await updatePresetColorFn({
       data: updatedPresetColor,
     });

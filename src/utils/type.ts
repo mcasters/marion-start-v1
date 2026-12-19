@@ -2,7 +2,6 @@
 /* eslint-disable  @typescript-eslint/no-empty-object-type */
 
 import { JSX } from "react";
-import { KEY_META } from "~/constants/admin";
 import {
   drawing,
   drawingCategory,
@@ -20,6 +19,7 @@ import {
   TYPE,
 } from "~/db/schema";
 import type { SlideImage as YetSlide } from "yet-another-react-lightbox";
+import { KEY_META } from "~/constants/admin";
 
 type StringKeys<T> = {
   [k in keyof T]: T[k] extends string ? k : never;
@@ -64,8 +64,8 @@ export type Post = Item & {
   text: string;
 };
 
-export type Theme = typeof theme.$inferSelect;
-export type PresetColor = typeof presetColor.$inferSelect;
+export type DbTheme = typeof theme.$inferSelect;
+export type DbPresetColor = typeof presetColor.$inferSelect;
 
 export type Meta = typeof meta.$inferSelect;
 
@@ -143,36 +143,6 @@ export type KeyMeta = (typeof KEY_META)[keyof typeof KEY_META];
 
 export type Content = Record<LABEL, string>;
 
-export type ThemeTarget = {
-  background: string;
-  text: string;
-  link: string;
-  linkHover: string;
-};
-
-export type ThemeGenTarget = {
-  lineColor: string;
-  titleColor: string;
-  lightbox: string;
-  lightboxText: string;
-};
-
-export type ThemePage = {
-  menu1: ThemeTarget;
-  menu2: ThemeTarget;
-  main: ThemeTarget;
-  footer: ThemeTarget;
-};
-
-export type StructTheme = {
-  general: ThemeGenTarget;
-  home: ThemePage;
-  work: ThemePage;
-  other: ThemePage;
-};
-
-export type PageKey = "home" | "work" | "other";
-
 export type DragListElement = {
   id: number;
   element: JSX.Element;
@@ -184,3 +154,31 @@ export type Filter = {
   yearFilter: number;
   isOutFilter: number;
 };
+
+/* THEME */
+export const PAGE_KEYS = ["home", "work", "other"] as const;
+export const ZONE_KEYS = ["menu1", "menu2", "main", "footer"] as const;
+export const TARGET_KEYS = ["background", "text", "link", "linkHover"] as const;
+export const TARGET_GENERAL_KEYS = [
+  "lineColor",
+  "titleColor",
+  "lightbox",
+  "lightboxText",
+] as const;
+
+export type PageKey = (typeof PAGE_KEYS)[number];
+export type ZoneKey = (typeof ZONE_KEYS)[number];
+export type TargetKey = (typeof TARGET_KEYS)[number];
+export type TargetGeneralKey = (typeof TARGET_GENERAL_KEYS)[number];
+
+export type Page = Record<PageKey, Zone>;
+export type Zone = Record<ZoneKey, Target>;
+export type Target = Record<TargetKey, string>;
+export type TargetGen = Record<TargetGeneralKey, string>;
+
+export type StructTheme = { general: TargetGen } & Page;
+
+export type DbThemeKey =
+  `general_${TargetGeneralKey}` | `${PageKey}_${ZoneKey}_${TargetKey}`;
+
+export type Theme = Record<DbThemeKey, string>;

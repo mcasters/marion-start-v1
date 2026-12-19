@@ -1,4 +1,4 @@
-import { Theme } from "~/utils/type";
+import { DbTheme } from "~/utils/type";
 import { useAdminContext } from "~/components/admin/context/adminProvider";
 import { useAlert } from "~/components/admin/context/alertProvider";
 import {
@@ -38,12 +38,12 @@ export default function SelectTheme() {
         onChange={(e) => {
           const selectedTheme = themes.find(
             (t) => t.id === Number(e.target.value),
-          ) as Theme;
+          ) as DbTheme;
           setWorkTheme(selectedTheme);
         }}
         autoComplete="true"
       >
-        {themes.map((t: Theme) => (
+        {themes.map((t: DbTheme) => (
           <option key={t.id} value={t.id.toString()}>
             {`${t.name} ${t.isActive ? `(ACTIF)` : ""}`}
           </option>

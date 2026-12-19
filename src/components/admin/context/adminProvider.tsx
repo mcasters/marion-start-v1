@@ -7,24 +7,24 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { PresetColor, Theme } from "~/utils/type";
+import { DbPresetColor, DbTheme } from "~/utils/type";
 import { isModifiedTheme } from "~/utils/themeUtils";
 
 export interface AdminContextType {
-  workTheme: Theme;
-  setWorkTheme: React.Dispatch<React.SetStateAction<Theme>>;
+  workTheme: DbTheme;
+  setWorkTheme: React.Dispatch<React.SetStateAction<DbTheme>>;
   hasUnsavedChanges: boolean;
   cancelChanges: () => void;
-  themes: Theme[];
-  presetColors: PresetColor[];
+  themes: DbTheme[];
+  presetColors: DbPresetColor[];
 }
 
 const AdminContext = createContext<AdminContextType>({} as AdminContextType);
 
 interface Props {
-  defaultWorkTheme: Theme;
-  themes: Theme[];
-  presetColors: PresetColor[];
+  defaultWorkTheme: DbTheme;
+  themes: DbTheme[];
+  presetColors: DbPresetColor[];
   children: ReactNode;
 }
 
@@ -34,8 +34,8 @@ export function AdminProvider({
   presetColors,
   children,
 }: Props) {
-  const [workTheme, setWorkTheme] = useState<Theme>(defaultWorkTheme);
-  const workThemeRef = useRef<Theme>(structuredClone(workTheme));
+  const [workTheme, setWorkTheme] = useState<DbTheme>(defaultWorkTheme);
+  const workThemeRef = useRef<DbTheme>(structuredClone(workTheme));
 
   useEffect(() => {
     if (defaultWorkTheme.id !== workThemeRef.current?.id) {

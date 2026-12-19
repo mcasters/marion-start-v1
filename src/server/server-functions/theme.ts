@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { OnlyString, PresetColor, StructTheme, Theme } from "~/utils/type";
+import { DbPresetColor, DbTheme, OnlyString, StructTheme } from "~/utils/type";
 import { db } from "~/db";
 import { eq } from "drizzle-orm";
 import { THEME } from "~/constants/admin";
@@ -18,7 +18,7 @@ import {
   withServerCache,
 } from "~/server/cache";
 
-const getActiveTheme = async (): Promise<Theme> => {
+const getActiveTheme = async (): Promise<DbTheme> => {
   let activeTheme = await db.query.theme.findFirst({
     where: { isActive: true },
   });
@@ -48,7 +48,7 @@ const getActiveTheme = async (): Promise<Theme> => {
 };
 
 export const getActiveThemeFn = createServerFn().handler(
-  async (): Promise<Theme> => {
+  async (): Promise<DbTheme> => {
     const activeTheme = await getActiveTheme();
     return withServerCache(CACHE_KEYS.THEME.ACTIVE, TIME_CACHE, async () => {
       return activeTheme!;
@@ -56,7 +56,7 @@ export const getActiveThemeFn = createServerFn().handler(
   },
 );
 
-const getPresetColors = async (): Promise<PresetColor[]> => {
+const getPresetColors = async (): Promise<DbPresetColor[]> => {
   const presetColors = await db.query.presetColor.findMany();
 
   if (presetColors.length === 0) {
@@ -95,12 +95,12 @@ ADMIN
 
 export const getPresetColorsFn = createServerFn()
   .middleware([authMiddleware])
-  .handler(async (): Promise<PresetColor[]> => {
+  .handler(async (): Promise<DbPresetColor[]> => {
     return await getPresetColors();
   });
 
 export const getThemes = createServerFn().handler(
-  async (): Promise<Theme[]> => await db.query.theme.findMany(),
+  async (): Promise<DbTheme[]> => await db.query.theme.findMany(),
 );
 
 export const activateThemeFn = createServerFn({ method: "POST" })
@@ -124,7 +124,7 @@ export const activateThemeFn = createServerFn({ method: "POST" })
 
 export const createThemeFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
-  .validator((data: Theme) => data)
+  .validator((data: DbTheme) => data)
   .handler(async ({ data }) => {
     try {
       const existant = await db.query.theme.findFirst({
@@ -157,7 +157,7 @@ export const createThemeFn = createServerFn({ method: "POST" })
 
 export const updateThemeFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
-  .validator((data: Theme) => data)
+  .validator((data: DbTheme) => data)
   .handler(async ({ data }) => {
     try {
       await db.update(theme).set(data).where(eq(theme.id, data.id));
@@ -233,7 +233,7 @@ export const createPresetColorFn = createServerFn({ method: "POST" })
         displayOrder,
       });
 
-      const themes: Theme[] = await db.query.theme.findMany();
+      const themes: DbTheme[] = await db.query.theme.findMany();
 
       for await (const t of themes) {
         const updatedTheme = t;
@@ -241,7 +241,7 @@ export const createPresetColorFn = createServerFn({ method: "POST" })
         for await (const [key, value] of Object.entries(t)) {
           if (value === color && key !== "name" && key !== "isActive") {
             isModified = true;
-            updatedTheme[key as keyof OnlyString<Theme>] = name;
+            updatedTheme[key as keyof OnlyString<DbTheme>] = name;
           }
         }
 
@@ -269,7 +269,7 @@ export const createPresetColorFn = createServerFn({ method: "POST" })
 
 export const updatePresetColorFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
-  .validator((data: PresetColor) => data)
+  .validator((data: DbPresetColor) => data)
   .handler(async ({ data }) => {
     try {
       await db
@@ -332,7 +332,7 @@ export const deletePresetColorFn = createServerFn({ method: "POST" })
           isError: true,
         };
       else {
-        const themes: Theme[] = await db.query.theme.findMany();
+        const themes: DbTheme[] = await db.query.theme.findMany();
 
         for await (const t of themes) {
           let isModified = false;
@@ -343,7 +343,7 @@ export const deletePresetColorFn = createServerFn({ method: "POST" })
               key !== "isActive"
             ) {
               isModified = true;
-              t[key as keyof OnlyString<Theme>] = toDelete.color;
+              t[key as keyof OnlyString<DbTheme>] = toDelete.color;
             }
           }
 

@@ -2,28 +2,28 @@ export const THEME = {
   BASE_THEME_NAME: "Thème de base",
 };
 
-export const THEME_LABEL = {
+export const PAGE_LABEL = {
   general: "Général",
   home: "Page home",
   work: "Pages des œuvres",
   other: "Autres pages",
 };
 
-export const THEME_PAGE_LABEL = {
+export const ZONE_LABEL = {
   menu1: "Menu 1",
   menu2: "Menu 2",
   main: "Corps de page",
   footer: "Pied de page",
 };
 
-export const THEME_GEN_TARGET_LABEL = {
+export const TARGET_GEN_LABEL = {
   lineColor: "Ligne au top",
   titleColor: "Titre du site",
   lightbox: "Fond de la lightbox",
   lightboxText: "Texte de la lightbox",
 };
 
-export const THEME_TARGET_LABEL = {
+export const TARGET_LABEL = {
   background: "Fond",
   text: "Texte",
   link: "Lien",

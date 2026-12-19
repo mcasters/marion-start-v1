@@ -1,10 +1,10 @@
 import s from "~/components/admin/theme/adminTheme.module.css";
 import { useState } from "react";
 import { HexColorInput, HexColorPicker } from "react-colorful";
-import { PresetColor } from "~/utils/type";
+import { DbPresetColor } from "~/utils/type";
 
 interface Props {
-  presetColor: PresetColor;
+  presetColor: DbPresetColor;
   onUpdate: (color: string) => void;
   onCancel: () => void;
 }
