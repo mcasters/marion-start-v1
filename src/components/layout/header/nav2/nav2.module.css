@@ -25,13 +25,13 @@
 }
 
 .ul li:first-child {
-  width: 120px;
+  width: 130px;
   padding-right: 10px;
   text-align: right;
 }
 
 .ul li:last-child {
-  width: 120px;
+  width: 130px;
   padding-left: 10px;
   text-align: left;
 }

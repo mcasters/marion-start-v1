@@ -196,7 +196,7 @@ a:hover,
   color: var(--menu1-link-hover);
 }
 .nav1 a.active {
-  border-bottom: solid 2px var(--menu1-link-hover);
+  border-bottom: solid 2px var(--menu1-link);
   margin-bottom: -2px;
 }
 
