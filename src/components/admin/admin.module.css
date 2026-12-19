@@ -123,11 +123,11 @@
   vertical-align: middle;
   position: relative;
   background: white;
-  color: var(--color-dark);
+  color: var(--color-medium);
   overflow: scroll;
   border-collapse: collapse;
-  border-bottom: 1px solid var(--color-dark);
-  border-top: 1px solid var(--color-dark);
+  border-bottom: 1px solid var(--color-medium);
+  border-top: 1px solid var(--color-medium);
   text-align: center;
 }
 

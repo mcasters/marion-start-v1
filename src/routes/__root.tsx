@@ -1,3 +1,4 @@
+import React, { lazy, Suspense } from "react";
 import {
   createRootRouteWithContext,
   HeadContent,
@@ -16,10 +17,9 @@ import { getThemeCssVars } from "~/utils/themeUtils";
 import s from "~/styles/layout.module.css";
 import ebGaramondWoff2 from "@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url";
 import cormorantScWoff2 from "@fontsource/cormorant-sc/files/cormorant-sc-latin-400-normal.woff2?url";
-import { lazy, Suspense } from "react";
 import { getContextCache } from "~/utils/clientCache";
 import { RouterContext } from "~/router";
-import { L } from "~/constants";
+import { LAYOUT as L } from "~/constants";
 
 const AdminHeader = lazy(
   () => import("~/components/layout/adminHeader/adminHeader"),

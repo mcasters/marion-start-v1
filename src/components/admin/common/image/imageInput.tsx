@@ -111,7 +111,7 @@ export default function ImageInput({
         );
       })}
       <div
-        className={`${s.dropZone} ${newFiles.length > 0 ? s.highLighted : undefined}`}
+        className={s.dropZone}
         onClick={() => {
           if (inputRef.current) inputRef.current.click();
         }}

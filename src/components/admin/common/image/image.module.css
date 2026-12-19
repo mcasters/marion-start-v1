@@ -67,10 +67,6 @@
       background-color: #e7e7e7;
       border-width: 2px;
     }
-
-    .highLighted {
-      border: 2px solid var(--color-main);
-    }
   }
 }
 

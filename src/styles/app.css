@@ -70,7 +70,7 @@
    ========================================================================
    * Layout
    ========================================================================
-*/
+   */
   --line-height: auto;
   --nav-1-height: auto;
   --nav-2-height: auto;
@@ -78,30 +78,22 @@
   --admin-nav-height: 90px;
 
   /*
+  ========================================================================
    * Colors
-   * ======================================================================== */
-
-  --color-red: #be2d01;
-
-  --link-color-xdark: #8a2101;
-  --link-color-dark: var(--color-red);
-  --link-color-light: #e57c52;
-  --link-color-xlight: #e0bb89;
-
-  --color-main: var(--color-red);
-  --color-light: #dcdcdc;
-  --color-medium: #c4c3c3;
-  --color-dark: #818181;
-  --color-xdark: #333;
-
-  --overlayer: hsla(5, 15%, 5%, 0.6); /* works darkBackground */
-  /*
-  common home and other pages
+   ========================================================================
    */
 
-  --background-color-auth-status: var(--color-light);
-  --color-auth-status: var(--color-xdark);
-  --color-border-auth-status: var(--color-xdark);
+  /* Admin */
+  --color-main-dark: #8a2101;
+  --color-main: #be2d01;
+  --color-main-light: #e57c52;
+  --color-main-xlight: #e0bb89;
+
+  /* Common */
+  --color-light: #dcdcdc;
+  --color-medium: #818181;
+  --color-dark: #333;
+  --overlayer: hsla(5, 15%, 5%, 0.6); /* works darkBackground */
 }
 
 /*
@@ -413,7 +405,7 @@ html:has(dialog[open]) {
 
 .dialog {
   background: #efefef;
-  color: var(--color-dark);
+  color: var(--color-medium);
   max-height: 97%;
   border-radius: 0.2rem;
   overflow-y: scroll;

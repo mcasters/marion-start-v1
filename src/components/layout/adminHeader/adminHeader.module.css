@@ -28,7 +28,7 @@
 }
 
 .nav {
-  background-color: var(--link-color-xdark);
+  background-color: var(--color-main-dark);
   height: 100%;
   overflow-y: scroll;
   z-index: 10;
@@ -42,7 +42,7 @@
 }
 
 .title {
-  color: var(--link-color-dark);
+  color: var(--color-main);
   font-size: var(--font-size-title2);
   letter-spacing: 3px;
   font-weight: bold;
@@ -51,23 +51,23 @@
 
 .link,
 .authStatus .link {
-  color: var(--link-color-light);
+  color: var(--color-main-light);
   display: block;
   padding: 7px 0;
 }
 
 .link.active {
-  color: var(--link-color-xlight);
+  color: var(--color-main-xlight);
   background: rgba(0, 0, 0, 0.1);
 }
 
 .authStatus .deconnexion {
   width: 100%;
-  background-color: var(--color-xdark);
+  background-color: var(--color-dark);
 }
 
 .authStatus span {
-  color: var(--link-color-light);
+  color: var(--color-main-light);
 }
 
 .email {
@@ -100,7 +100,7 @@
       left: 0;
       width: 100%;
       height: unset;
-      border-bottom: solid var(--color-xdark) 1px;
+      border-bottom: solid var(--color-dark) 1px;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
       text-align: center;
       line-height: 1.5;
@@ -121,7 +121,6 @@
     .title {
       display: block;
       letter-spacing: 7px;
-      color: var(--link-color-dark);
       font-size: var(--font-size-title1);
     }
 
@@ -148,7 +147,7 @@
 
   .link:hover,
   .authStatus .link:hover {
-    color: var(--link-color-xlight);
+    color: var(--color-main-xlight);
     background: rgba(0, 0, 0, 0.1);
   }
 }
