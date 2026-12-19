@@ -12,7 +12,7 @@ function AdminLayout() {
       <main className={s.main}>
         <Outlet />
       </main>
-      <Footer themePage={"other"} />
+      <Footer />
     </>
   );
 }

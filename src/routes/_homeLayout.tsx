@@ -26,7 +26,7 @@ function Home_Layout() {
       <main>
         <Outlet />
       </main>
-      <Footer themePage={"home"} />
+      <Footer />
     </>
   );
 }

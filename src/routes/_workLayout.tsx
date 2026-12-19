@@ -14,7 +14,7 @@ function WorkLayout() {
       <main className={s.main}>
         <Outlet />
       </main>
-      <Footer themePage={"work"} />
+      <Footer />
     </>
   );
 }
