@@ -3,7 +3,6 @@ import Nav1 from "~/components/layout/header/nav1/nav1";
 import Nav2 from "~/components/layout/header/nav2/nav2";
 import s from "../../../styles/layout.module.css";
 import useElementIsUpTo from "~/components/hooks/useElementIsUpTo";
-import { rootRouteId, useRouteContext } from "@tanstack/react-router";
 
 type Props = {
   isPlainHomeLayout: boolean;
@@ -16,7 +15,6 @@ export default function HomeHeader({
   title,
   introduction,
 }: Props) {
-  const { structTheme } = useRouteContext({ from: rootRouteId });
   const { isUpTo: titleGone, ref: titleRef } = useElementIsUpTo(L.LINE_HEIGHT);
   const { isUpTo: introGone, ref: introRef } = useElementIsUpTo(
     L.LINE_HEIGHT + L.NAV_1_HEIGHT,
@@ -25,14 +23,7 @@ export default function HomeHeader({
   return (
     <header className={isPlainHomeLayout ? s.plainHomeHeader : s.header}>
       <section ref={titleRef} className={s.siteTitle}>
-        <h1
-          className={s.title}
-          style={{
-            color: structTheme.general.titleColor,
-          }}
-        >
-          {title}
-        </h1>
+        <h1 className={`${s.title} title`}>{title}</h1>
       </section>
       <Nav1 fixed={titleGone} themePage="home" />
       <div
@@ -41,13 +32,7 @@ export default function HomeHeader({
           height: L.NAV_1_HEIGHT,
         }}
       />
-      <section
-        ref={introRef}
-        className={s.intro}
-        style={{
-          color: structTheme.home.main.text,
-        }}
-      >
+      <section ref={introRef} className={`${s.intro} intro`}>
         <p>{introduction}</p>
       </section>
       <Nav2 fixed={introGone} themePage="home" />

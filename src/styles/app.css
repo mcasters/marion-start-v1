@@ -125,6 +125,14 @@ body {
   background-color: var(--line-color);
 }
 
+.title {
+  color: var(--title-color)
+}
+
+.intro {
+  color: var(--main-text);
+}
+
 /*
    * Link
    */
@@ -135,23 +143,47 @@ a,
   transition: color 0.3s;
 }
 
-.icon {
-  fill: var(--main-link);
-}
-
-.icon,
-.homeIcon {
-  transition: fill 0.3s;
-}
-
 a:hover,
 .buttonLink:hover,
 .iconButton:hover {
   color: var(--main-link-hover);
 }
 
+.icon {
+  fill: var(--main-link);
+  transition: fill 0.3s;
+}
+
 .icon:hover {
   fill: var(--main-link-hover);
+}
+
+.homeIcon {
+  fill: var(--menu1-link);
+  transition: fill 0.3s;
+}
+
+.homeIcon:hover {
+  fill: var(--menu1-link-hover);
+}
+
+.nav1 a {
+  color: var(--menu1-link);
+}
+.nav1 a:hover {
+  color: var(--menu1-link-hover);
+}
+.nav1 a.active {
+  border-bottom: solid 2px var(--menu1-link-hover);
+  margin-bottom: -2px;
+}
+
+.nav2 a {
+  color: var(--menu2-link);
+}
+
+.nav2 a:hover {
+  color: var(--menu2-link-hover);
 }
 
 .iconButton {
@@ -202,6 +234,10 @@ footer {
   transition:
     background-color 0.3s,
     color 0.3s;
+
+  a {
+    color: var(--footer-link);
+  }
 }
 
 button::selection,
@@ -355,10 +391,6 @@ html:has(dialog[open]) {
   text-align: center;
   margin: auto;
   padding: 0.5em;
-}
-
-.dialog h2 {
-  padding-bottom: 0.8em;
 }
 
 /*

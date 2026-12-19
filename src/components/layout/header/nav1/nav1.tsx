@@ -38,7 +38,7 @@ export default function Nav1({ fixed, themePage }: Props) {
           style={{
             borderBottomColor: fixed
               ? undefined
-              : getDarkerColor(structTheme.home.menu1.background, -20),
+              : getDarkerColor(structTheme[themePage].menu1.background, -20),
           }}
         >
           {MENU_1_ITEMS.map((item) => {
@@ -60,18 +60,6 @@ export default function Nav1({ fixed, themePage }: Props) {
           <div className={s.shadow} />
         )}
       </div>
-      <style>{`
-        .nav1 a {
-          color: ${structTheme[themePage].menu1.link};
-        }
-        .nav1 a:hover {
-          color: ${structTheme[themePage].menu1.linkHover};
-        }
-        .nav1 a.active {
-          border-bottom: solid 2px ${structTheme[themePage].menu1.linkHover};
-          margin-bottom: -2px;
-        }
-      `}</style>
     </nav>
   );
 }

@@ -53,23 +53,6 @@ export default function Nav2({ fixed, themePage }: Props) {
           );
         })}
       </ul>
-      <style>{`
-        .nav2 a {
-          color: ${structTheme[themePage].menu2.link};
-        }
-
-        .nav2 a:hover {
-          color: ${structTheme[themePage].menu2.linkHover};
-        }
-
-        .homeIcon {
-          fill: ${structTheme[themePage].menu1.link};
-        }
-
-        .homeIcon:hover {
-          fill: ${structTheme[themePage].menu1.linkHover};
-        }
-      `}</style>
     </nav>
   );
 }

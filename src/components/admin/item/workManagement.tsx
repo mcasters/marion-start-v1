@@ -64,13 +64,10 @@ export default function WorkManagement({ works, categories, type }: Props) {
         ref={dialogRef}
         onClose={() => setEditingWork(null)}
         className={"dialog"}
-        style={{ width: 850 }}
       >
         {editingWork && (
           <>
-            <h2
-              style={{ fontSize: "var(--font-size-title2)" }}
-            >{`${editingWork.id === 0 ? "Ajout" : "Modification"}`}</h2>
+            <h2>{`${editingWork.id === 0 ? "Ajout" : "Modification"}`}</h2>
             <WorkForm
               key={editingWork.id}
               work={editingWork}

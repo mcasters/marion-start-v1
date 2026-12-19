@@ -47,13 +47,10 @@ export default function PostManagement({ posts }: Props) {
         ref={dialogRef}
         onClose={() => setEditingPost(null)}
         className={"dialog"}
-        style={{ width: 850 }}
       >
         {editingPost && (
           <>
-            <h2
-              style={{ fontSize: "var(--font-size-title2)" }}
-            >{`${editingPost.id === 0 ? "Ajout" : "Modification"}`}</h2>
+            <h2>{`${editingPost.id === 0 ? "Ajout" : "Modification"}`}</h2>
             <PostForm
               key={editingPost.id}
               post={editingPost}
