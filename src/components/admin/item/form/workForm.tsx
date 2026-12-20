@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import s from "~/components/admin/admin.module.css";
 import { Category, Work } from "~/utils/type";
 import ImageInput from "~/components/admin/common/image/imageInput";
@@ -11,21 +11,28 @@ interface Props {
   work: Work;
   onClose: () => void;
   categories?: Category[];
-  fn: ({ data }: { data: FormData }) => Promise<{
+  serverFn: ({ data }: { data: FormData }) => Promise<{
     message: string;
     isError: boolean;
   }>;
 }
 
-export default function WorkForm({ work, onClose, categories, fn }: Props) {
+export default function WorkForm({
+  work,
+  onClose,
+  categories,
+  serverFn,
+}: Props) {
   const alert = useAlert();
   const router = useRouter();
   const type = work.type;
   const isSculpture = type === TYPE.SCULPTURE;
   const [workItem, setWorkItem] = useState<Work>(work);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [isValid, setIsValid] = useState<boolean>(false);
 
   const action = async (formData: FormData) => {
-    const { message, isError } = await fn({ data: formData });
+    const { message, isError } = await serverFn({ data: formData });
     alert(message, isError);
     if (!isError) {
       onClose();
@@ -33,8 +40,13 @@ export default function WorkForm({ work, onClose, categories, fn }: Props) {
     }
   };
 
+  const checkForm = () => {
+    if (formRef.current)
+      setIsValid(formRef.current.checkValidity() && workItem !== work);
+  };
+
   return (
-    <form action={action}>
+    <form action={action} ref={formRef} onChange={checkForm}>
       <input name="type" type="hidden" value={work.type} />
       <input name="id" type="hidden" value={work.id} />
       {work.categoryId !== workItem.categoryId && (
@@ -267,10 +279,11 @@ export default function WorkForm({ work, onClose, categories, fn }: Props) {
           );
           setWorkItem({ ...workItem, images });
         }}
+        onValidityChange={checkForm}
         required
       />
       <br />
-      <FormButtons onCancel={onClose} />
+      <FormButtons onCancel={onClose} disabled={!isValid} alwaysCancelable />
     </form>
   );
 }

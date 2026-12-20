@@ -12,6 +12,7 @@ interface Props extends HTMLProps<HTMLInputElement> {
   smallImageOption: boolean;
   isMultiple?: boolean;
   onDelete: (filename: string) => void;
+  onValidityChange?: () => void;
   onAdd?: () => void;
   isMain?: boolean;
   required?: boolean;
@@ -23,6 +24,7 @@ export default function ImageInput({
   smallImageOption,
   isMultiple = false,
   onDelete,
+  onValidityChange,
   onAdd,
   isMain = false,
   required = false,
@@ -38,14 +40,8 @@ export default function ImageInput({
     const dataTransfer = new DataTransfer();
     newFiles.forEach((file) => dataTransfer.items.add(file));
     if (inputRef.current) inputRef.current.files = dataTransfer.files;
-  }, [newFiles]);
-
-  const handleDelete = (filename: string) => {
-    setFilenamesToDelete((prev) =>
-      isMultiple ? [...prev, filename] : [filename],
-    );
-    if (onDelete) onDelete(filename);
-  };
+    if (onValidityChange) onValidityChange();
+  }, [newFiles, filesPath]);
 
   const handleAdd = async (fileList: FileList) => {
     const files = Array.from(fileList);
@@ -106,7 +102,12 @@ export default function ImageInput({
           <Thumbnail
             key={i}
             src={filepath}
-            onDelete={() => handleDelete(filename)}
+            onDelete={() => {
+              setFilenamesToDelete((prev) =>
+                isMultiple ? [...prev, filename] : [filename],
+              );
+              onDelete(filename);
+            }}
           />
         );
       })}
@@ -135,7 +136,7 @@ export default function ImageInput({
           multiple={isMultiple}
           accept="image/jpeg,image/png,image/webp,image/tiff"
           className={s.srOnly}
-          required={required && newFiles.length === 0 && filesPath.length === 0}
+          required={required && filesPath.length === 0}
         />
         <div className={s.previewNewImages}>
           {newFiles.map((file, i) => (

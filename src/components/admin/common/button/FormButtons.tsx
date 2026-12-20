@@ -2,10 +2,15 @@ import { useFormStatus } from "react-dom";
 
 interface Props {
   onCancel: () => void;
-  disabled?: boolean;
+  disabled: boolean;
+  alwaysCancelable?: boolean;
 }
 
-export default function FormButtons({ onCancel, disabled = false }: Props) {
+export default function FormButtons({
+  onCancel,
+  disabled,
+  alwaysCancelable,
+}: Props) {
   const { pending } = useFormStatus();
 
   return (
@@ -25,7 +30,9 @@ export default function FormButtons({ onCancel, disabled = false }: Props) {
         disabled={pending || disabled}
         style={{
           outline:
-            pending || disabled ? undefined : "2px solid var(--color-main)",
+            pending || disabled
+              ? undefined
+              : "3px solid var(--color-main-light)",
         }}
       >
         {pending ? "Traitement..." : "Enregistrer"}
@@ -33,7 +40,7 @@ export default function FormButtons({ onCancel, disabled = false }: Props) {
       <button
         onClick={() => onCancel()}
         className="adminButton"
-        disabled={pending || disabled}
+        disabled={alwaysCancelable ? false : pending || disabled}
       >
         Annuler
       </button>

@@ -73,7 +73,7 @@ export default function WorkManagement({ works, categories, type }: Props) {
               work={editingWork}
               categories={categories}
               onClose={() => setEditingWork(null)}
-              fn={
+              serverFn={
                 editingWork.id === 0
                   ? getCreateItemFn(type)
                   : getUpdateItemFn(type)
