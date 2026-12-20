@@ -116,7 +116,7 @@ export default function Dashboard() {
           <section key={page}>
             <h4 className={s.sectionTitle}>{PAGE_LABEL[page]}</h4>
             {ZONE_KEYS.map((zone) => (
-              <div className={s.subSection}>
+              <div key={zone} className={s.subSection}>
                 {TARGET_KEYS.map((targetKey, i) => {
                   const dbKey =
                     `${page}_${zone}_${targetKey}` as keyof OnlyString<DbTheme>;
