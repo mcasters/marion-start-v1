@@ -3,6 +3,7 @@ import { Session } from "~/utils/type";
 import { db } from "~/db";
 import { createServerFn } from "@tanstack/react-start";
 import { getAppSession } from "~/utils/session";
+import { clearContextCache } from "~/utils/clientCache";
 
 export const getCurrentSessionFn = createServerFn({ method: "GET" }).handler(
   async (): Promise<Session | null> => {
@@ -32,5 +33,6 @@ export const loginFn = createServerFn({ method: "POST" })
 export const logoutFn = createServerFn({ method: "POST" }).handler(async () => {
   const session = await getAppSession();
   session.destroy();
+  clearContextCache();
   return { success: true, error: "" };
 });

@@ -17,6 +17,7 @@ import {
   TIME_CACHE,
   withServerCache,
 } from "~/server/cache";
+import { clearContextCache } from "~/utils/clientCache";
 
 const getActiveTheme = async (): Promise<DbTheme> => {
   let activeTheme = await db.query.theme.findFirst({
@@ -115,6 +116,7 @@ export const activateThemeFn = createServerFn({ method: "POST" })
         .where(eq(theme.id, data.id));
 
       clearServerCache(CACHE_KEYS.THEME.PREFIX);
+      clearContextCache();
 
       return { message: `Thème activé`, isError: false };
     } catch (e) {
@@ -144,6 +146,7 @@ export const createThemeFn = createServerFn({ method: "POST" })
       });
 
       clearServerCache(CACHE_KEYS.THEME.PREFIX);
+      clearContextCache();
 
       return { message: "Thème ajouté", isError: false, theme: savedTheme };
     } catch (e) {
@@ -163,6 +166,7 @@ export const updateThemeFn = createServerFn({ method: "POST" })
       await db.update(theme).set(data).where(eq(theme.id, data.id));
 
       clearServerCache(CACHE_KEYS.THEME.PREFIX);
+      clearContextCache();
 
       return { message: `Theme "${data.name}" modifié`, isError: false };
     } catch (e) {
@@ -198,6 +202,7 @@ export const deleteThemeFn = createServerFn({ method: "POST" })
       const updatedThemes = await db.query.theme.findMany();
 
       clearServerCache(CACHE_KEYS.THEME.PREFIX);
+      clearContextCache();
 
       return { message: "Thème supprimé", isError: false, updatedThemes };
     } catch (e) {
@@ -254,6 +259,7 @@ export const createPresetColorFn = createServerFn({ method: "POST" })
       }
 
       clearServerCache(CACHE_KEYS.THEME.PREFIX);
+      clearContextCache();
 
       return {
         message: "Couleur perso ajoutée",
@@ -280,6 +286,7 @@ export const updatePresetColorFn = createServerFn({ method: "POST" })
         .where(eq(presetColor.id, data.id));
 
       clearServerCache(CACHE_KEYS.THEME.PREFIX);
+      clearContextCache();
 
       return { message: "Couleur perso modifiée", isError: false };
     } catch (e) {
@@ -304,6 +311,9 @@ export const updatePresetColorsOrderFn = createServerFn({ method: "POST" })
           })
           .where(eq(presetColor.id, p.id));
       }
+
+      clearServerCache(CACHE_KEYS.THEME.PREFIX);
+      clearContextCache();
 
       return {
         message: "Ré-ordonnancement enregistré",
@@ -364,6 +374,7 @@ export const deletePresetColorFn = createServerFn({ method: "POST" })
         }
 
         clearServerCache(CACHE_KEYS.THEME.PREFIX);
+        clearContextCache();
 
         return {
           message: "Couleur perso supprimée",

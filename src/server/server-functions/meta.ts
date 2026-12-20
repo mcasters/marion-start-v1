@@ -11,6 +11,7 @@ import {
   TIME_CACHE,
   withServerCache,
 } from "~/server/cache";
+import { clearContextCache } from "~/utils/clientCache";
 
 export const getMetasFn = createServerFn().handler(
   async (): Promise<Record<KeyMeta, string>> => {
@@ -70,6 +71,7 @@ export const updateMetaFn = createServerFn({ method: "POST" })
       }
 
       clearServerCache(CACHE_KEYS.METAS.PREFIX);
+      clearContextCache();
 
       return { message: "Modification enregistrée", isError: false };
     } catch (e) {
