@@ -5,7 +5,11 @@ import SelectableList from "~/components/admin/common/selectableList/selectableL
 import SelectableRow from "~/components/admin/common/selectableList/selectableRow";
 import CategoryForm from "~/components/admin/item/form/categoryForm";
 import { TYPE } from "~/db/schema";
-import { getDeleteCategoryFn } from "~/server/server-functions";
+import {
+  getCreateCategoryFn,
+  getDeleteCategoryFn,
+  getUpdateCategoryFn,
+} from "~/server/server-functions";
 
 interface Props {
   categories: AdminCategory[];
@@ -59,6 +63,11 @@ export default function CategoryManagement({ categories, type }: Props) {
               key={editingCategory.id}
               adminCategory={editingCategory}
               onClose={() => setEditingCategory(null)}
+              serverFn={
+                editingCategory.id === 0
+                  ? getCreateCategoryFn(type)
+                  : getUpdateCategoryFn(type)
+              }
             />
           </>
         )}

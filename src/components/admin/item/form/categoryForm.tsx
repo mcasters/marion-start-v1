@@ -3,29 +3,31 @@ import { AdminCategory } from "~/utils/type";
 import SelectImageList from "~/components/admin/common/image/selectImageList";
 import { MESSAGE } from "~/constants/admin";
 import { useAlert } from "~/components/admin/context/alertProvider";
-import {
-  getCreateCategoryFn,
-  getUpdateCategoryFn,
-} from "~/server/server-functions";
 import { useRouter } from "@tanstack/react-router";
 import FormButtons from "~/components/admin/common/button/FormButtons";
 
 interface Props {
   adminCategory: AdminCategory;
   onClose: () => void;
+  serverFn: ({ data }: { data: FormData }) => Promise<{
+    message: string;
+    isError: boolean;
+  }>;
 }
-export default function CategoryForm({ adminCategory, onClose }: Props) {
+export default function CategoryForm({
+  adminCategory,
+  onClose,
+  serverFn,
+}: Props) {
   const isUpdate = adminCategory.id !== 0;
   const alert = useAlert();
   const router = useRouter();
   const [workCategory, setWorkCategory] =
     useState<AdminCategory>(adminCategory);
   const [filename, setFilename] = useState<string>(adminCategory.imageFilename);
-  const type = adminCategory.workType;
-  const fn = isUpdate ? getUpdateCategoryFn(type) : getCreateCategoryFn(type);
 
   const action = async (formData: FormData) => {
-    const { message, isError } = await fn({ data: formData });
+    const { message, isError } = await serverFn({ data: formData });
     alert(message, isError);
     if (!isError) {
       onClose();
@@ -84,7 +86,11 @@ export default function CategoryForm({ adminCategory, onClose }: Props) {
         type={adminCategory.workType}
       />
       <br />
-      <FormButtons onCancel={onClose} />
+      <FormButtons
+        onCancel={onClose}
+        disabled={workCategory.value === ""}
+        alwaysCancelable
+      />
     </form>
   );
 }

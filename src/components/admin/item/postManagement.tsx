@@ -5,7 +5,11 @@ import SelectableList from "~/components/admin/common/selectableList/selectableL
 import SelectableRow from "~/components/admin/common/selectableList/selectableRow";
 import PostForm from "~/components/admin/item/form/postForm";
 import { TYPE } from "~/db/schema";
-import { getDeleteItemFn } from "~/server/server-functions";
+import {
+  getCreateItemFn,
+  getDeleteItemFn,
+  getUpdateItemFn,
+} from "~/server/server-functions";
 
 interface Props {
   posts: Post[];
@@ -55,6 +59,11 @@ export default function PostManagement({ posts }: Props) {
               key={editingPost.id}
               post={editingPost}
               onClose={() => setEditingPost(null)}
+              serverFn={
+                editingPost.id === 0
+                  ? getCreateItemFn(TYPE.POST)
+                  : getUpdateItemFn(TYPE.POST)
+              }
             />
           </>
         )}
