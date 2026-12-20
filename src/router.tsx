@@ -15,9 +15,9 @@ export type RouterContext = ContextData & {
   _ssrStore: { contextData?: ContextData };
 };
 
-interface DehydratedRouterState {
+type DehydratedRouterState = {
   contextData?: ContextData;
-}
+};
 
 export function getRouter() {
   const ssrStore: { contextData?: ContextData } = {};
