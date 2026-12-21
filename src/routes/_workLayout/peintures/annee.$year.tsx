@@ -4,8 +4,8 @@ import { WorkErrorComponent } from "~/components/WorkError";
 import { getPaintingByYearFn } from "~/server/server-functions/paintings";
 import WorkPage from "~/components/work/workPage";
 import { TYPE } from "~/db/schema";
-import { seo } from "~/utils/seo";
 import { KEY_META } from "~/constants/admin";
+import { seo } from "~/utils/indexUtils";
 
 export const Route = createFileRoute("/_workLayout/peintures/annee/$year")({
   loader: async ({ params: { year } }) =>

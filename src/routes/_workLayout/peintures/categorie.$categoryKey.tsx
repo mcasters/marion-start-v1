@@ -4,8 +4,8 @@ import { WorkErrorComponent } from "~/components/WorkError";
 import { getPaintingsByCategoryFn } from "~/server/server-functions/paintings";
 import { TYPE } from "~/db/schema";
 import WorkPage from "~/components/work/workPage";
-import { seo } from "~/utils/seo";
 import { KEY_META } from "~/constants/admin";
+import { seo } from "~/utils/indexUtils";
 
 export const Route = createFileRoute(
   "/_workLayout/peintures/categorie/$categoryKey",

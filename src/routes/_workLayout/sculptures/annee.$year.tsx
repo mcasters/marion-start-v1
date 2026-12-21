@@ -4,8 +4,8 @@ import { WorkErrorComponent } from "~/components/WorkError";
 import WorkPage from "~/components/work/workPage";
 import { TYPE } from "~/db/schema";
 import { getSculptureByYearFn } from "~/server/server-functions/sculptures";
-import { seo } from "~/utils/seo";
 import { KEY_META } from "~/constants/admin";
+import { seo } from "~/utils/indexUtils";
 
 export const Route = createFileRoute("/_workLayout/sculptures/annee/$year")({
   loader: async ({ params: { year } }) =>

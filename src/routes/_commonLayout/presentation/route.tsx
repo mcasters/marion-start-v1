@@ -3,9 +3,9 @@ import { getPresentationContentFn } from "~/server/server-functions/content";
 import { LABEL } from "~/db/schema";
 import s from "~/styles/page.module.css";
 import { KEY_META } from "~/constants/admin";
-import { seo } from "~/utils/seo";
 import FormattedImage from "~/components/image/formattedImage";
 import React from "react";
+import { seo } from "~/utils/indexUtils";
 
 export const Route = createFileRoute("/_commonLayout/presentation")({
   loader: async ({ context }) => {

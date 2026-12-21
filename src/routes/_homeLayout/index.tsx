@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Slideshow from "~/components/image/slideshow/slideshow";
 import { getHomeImagesFn } from "~/server/server-functions/content";
-import { seo } from "~/utils/seo";
 import { KEY_META } from "~/constants/admin";
+import { seo } from "~/utils/indexUtils";
 
 export const Route = createFileRoute("/_homeLayout/")({
   loader: async () => await getHomeImagesFn(),

@@ -4,7 +4,8 @@ import { KEY_META } from "~/constants/admin";
 import { LABEL } from "~/db/schema";
 import s from "~/styles/page.module.css";
 import InstagramIcon from "~/components/icons/instagramIcon";
-import { seo } from "~/utils/seo";
+
+import { seo } from "~/utils/indexUtils";
 
 export const Route = createFileRoute("/_commonLayout/contact")({
   loader: async () => await getContactContentFn(),

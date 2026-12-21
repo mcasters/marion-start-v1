@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getPaintingCategoriesFn } from "~/server/server-functions/paintings";
 import WorkIndex from "~/components/work/workIndex";
 import { TYPE } from "~/db/schema";
-import { seo } from "~/utils/seo";
 import { KEY_META } from "~/constants/admin";
+import { seo } from "~/utils/indexUtils";
 
 export const Route = createFileRoute("/_workLayout/peintures/")({
   loader: async () => await getPaintingCategoriesFn(),

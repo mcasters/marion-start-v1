@@ -11,7 +11,6 @@ import { DefaultCatchBoundary } from "~/components/DefaultCatchBoundary";
 import { NotFound } from "~/components/NotFound";
 import appCss from "~/styles/app.css?url";
 import { HomeLayout } from "~/utils/type";
-import { getHomeLayout } from "~/utils/commonUtils";
 import { ROUTES } from "~/constants/specific/routes";
 import { getThemeCssVars } from "~/utils/themeUtils";
 import s from "~/styles/layout.module.css";
@@ -20,6 +19,7 @@ import cormorantScWoff2 from "@fontsource/cormorant-sc/files/cormorant-sc-latin-
 import { getContextCache } from "~/utils/clientCache";
 import { RouterContext } from "~/router";
 import { LAYOUT as L } from "~/constants";
+import { getHomeLayout } from "~/utils/indexUtils";
 
 const AdminHeader = lazy(
   () => import("~/components/layout/adminHeader/adminHeader"),

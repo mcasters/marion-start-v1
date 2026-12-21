@@ -2,9 +2,9 @@ import { createFileRoute, Outlet } from "@tanstack/react-router";
 import Footer from "~/components/layout/footer";
 import HomeHeader from "~/components/layout/header/homeHeader";
 import { KEY_META } from "~/constants/admin";
-import { getHomeLayout } from "~/utils/commonUtils";
 import { HomeLayout } from "~/utils/type";
 import { getHomeTextFn } from "~/server/server-functions/content";
+import { getHomeLayout } from "~/utils/indexUtils";
 
 export const Route = createFileRoute("/_homeLayout")({
   loader: async () => await getHomeTextFn(),
