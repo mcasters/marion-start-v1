@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import s from "~/components/admin/admin.module.css";
-import { getHomeLayout } from "~/utils/commonUtils";
 import { KEY_META } from "~/constants/admin";
 import { updateMetaFn } from "~/server/server-functions/meta";
 import { useAlert } from "~/components/admin/context/alertProvider";
@@ -10,6 +9,7 @@ import {
   useRouter,
 } from "@tanstack/react-router";
 import { clearContextCache } from "~/utils/clientCache";
+import { getHomeLayout } from "~/utils/indexUtils";
 
 export function HomeLayoutForm() {
   const { metas } = useRouteContext({ from: rootRouteId });

@@ -1,12 +1,12 @@
 import { HomeLayout, Image } from "~/utils/type";
 import { useEffect, useMemo, useState } from "react";
-import { getHomeLayout } from "~/utils/commonUtils";
 import useWindowRect from "~/components/hooks/useWindowRect";
 import { DEVICE } from "~/constants/image";
 import s from "~/components/image/slideshow/slideshow.module.css";
 import ArrowPrev from "~/components/icons/arrowPrev";
 import ArrowNext from "~/components/icons/arrowNext";
 import { rootRouteId, useRouteContext } from "@tanstack/react-router";
+import { getHomeLayout } from "~/utils/indexUtils";
 
 type Props = {
   images: Image[];

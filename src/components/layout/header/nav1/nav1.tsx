@@ -1,7 +1,6 @@
 import { MENU_1_ITEMS } from "~/constants/specific/routes";
 import s from "~/components/layout/header/nav1/nav1.module.css";
 import { getDarkerColor } from "~/utils/themeUtils";
-import { getHomeLayout } from "~/utils/commonUtils";
 import { HomeLayout } from "~/utils/type";
 import {
   Link,
@@ -9,6 +8,7 @@ import {
   useLocation,
   useRouteContext,
 } from "@tanstack/react-router";
+import { getHomeLayout } from "~/utils/indexUtils";
 
 type Props = {
   fixed: boolean;

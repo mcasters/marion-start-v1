@@ -1,11 +1,11 @@
 import { Category, ItemDarkBackground, Layout, Work } from "~/utils/type";
 import s from "~/components/work/workPage.module.css";
-import { getWorkLayout } from "~/utils/commonUtils";
 import MonoDoubleLayout from "~/components/work/monoDoubleLayout";
 import Gallery from "~/components/image/gallery/gallery";
 import { TYPE } from "~/db/schema";
 import { rootRouteId, useRouteContext } from "@tanstack/react-router";
 import { KEY_META } from "~/constants/admin";
+import { getWorkLayout } from "~/utils/itemUtils";
 
 interface Props {
   works: Work[];

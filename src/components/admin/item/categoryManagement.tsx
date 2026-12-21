@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AdminCategory } from "~/utils/type";
-import { getEmptyCategory, getThumbnailSrc } from "~/utils/commonUtils";
 import SelectableList from "~/components/admin/common/selectableList/selectableList";
 import SelectableRow from "~/components/admin/common/selectableList/selectableRow";
 import CategoryForm from "~/components/admin/item/form/categoryForm";
@@ -10,6 +9,7 @@ import {
   getDeleteCategoryFn,
   getUpdateCategoryFn,
 } from "~/server/server-functions";
+import { getEmptyCategory, getThumbnailSrc } from "~/utils/itemUtils";
 
 interface Props {
   categories: AdminCategory[];

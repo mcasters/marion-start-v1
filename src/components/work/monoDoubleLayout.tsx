@@ -2,9 +2,9 @@ import s from "./monoDoubleLayout.module.css";
 import { Layout, Work } from "~/utils/type";
 import React, { lazy, useMemo, useState } from "react";
 import { IMAGE_SIZES } from "~/constants/image";
-import { getSizeText } from "~/utils/commonUtils";
 import { getSlide } from "~/utils/imageUtils";
 import FormattedImage from "~/components/image/formattedImage";
+import { getSizeText } from "~/utils/itemUtils";
 
 const Lightbox = lazy(() => import("~/components/image/lightbox/lightbox"));
 
