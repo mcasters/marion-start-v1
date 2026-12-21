@@ -2,8 +2,8 @@ import bcrypt from "bcryptjs";
 import { Session } from "~/utils/type";
 import { db } from "~/db";
 import { createServerFn } from "@tanstack/react-start";
-import { getAppSession } from "~/utils/session";
 import { clearContextCache } from "~/utils/clientCache";
+import { getAppSession } from "~/server/utils/indexServerUtils";
 
 export const getCurrentSessionFn = createServerFn({ method: "GET" }).handler(
   async (): Promise<Session | null> => {

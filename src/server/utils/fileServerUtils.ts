@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { PublicError } from "~/server/server-functions/errors";
 import type { SharpConstructor, SharpOptions } from "sharp";
-import { transformValueToKey } from "~/server/utils/serverUtils";
+import { transformValueToKey } from "~/server/utils/indexServerUtils";
 
 export const resizeAndSaveImages = async (
   file: File,

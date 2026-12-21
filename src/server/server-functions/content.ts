@@ -2,8 +2,11 @@ import { db } from "~/db";
 import { content, contentImage, LABEL, TYPE } from "~/db/schema";
 import { eq } from "drizzle-orm";
 import { createServerFn } from "@tanstack/react-start";
-import { deleteFile, resizeAndSaveImages } from "~/server/serverUtils";
-import { authMiddleware } from "~/utils/middleware/authMiddleware";
+import {
+  deleteFile,
+  resizeAndSaveImages,
+} from "~/server/utils/fileServerUtils";
+import { authMiddleware } from "~/server/middleware/authMiddleware";
 import { Content, Image } from "~/utils/type";
 import {
   CACHE_KEYS,

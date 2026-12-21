@@ -12,8 +12,8 @@ import {
   SculptureImageDb,
   Work,
 } from "~/utils/type";
-import { getNoCategory } from "~/utils/commonUtils";
-import { transformValueToKey } from "~/server/utils/serverUtils";
+import { getNoCategory } from "~/utils/common_Client_Server_Utils";
+import { transformValueToKey } from "~/server/utils/indexServerUtils";
 
 export const createCommonData = (
   rawFormData: { [k: string]: FormDataEntryValue },

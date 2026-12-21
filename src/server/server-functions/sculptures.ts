@@ -6,18 +6,21 @@ import {
   TYPE,
 } from "~/db/schema";
 import { Image, SculptureCategory } from "~/utils/type";
-import { getNoCategory } from "~/utils/commonUtils";
+import { getNoCategory } from "~/utils/common_Client_Server_Utils";
 import { asc, eq, inArray } from "drizzle-orm";
 import {
   createAdminCategoryObjects,
   createCategoryData,
   createSculptureData,
   createSculptureWorkObject,
-} from "~/utils/workUtils";
+} from "~/server/utils/itemServerUtils";
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { deleteFile, resizeAndSaveImages } from "~/server/serverUtils";
-import { authMiddleware } from "~/utils/middleware/authMiddleware";
+import {
+  deleteFile,
+  resizeAndSaveImages,
+} from "~/server/utils/fileServerUtils";
+import { authMiddleware } from "~/server/middleware/authMiddleware";
 import { PublicError } from "~/server/server-functions/errors";
 import {
   CACHE_KEYS,

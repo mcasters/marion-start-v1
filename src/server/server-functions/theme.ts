@@ -3,14 +3,8 @@ import { DbPresetColor, DbTheme, OnlyString, StructTheme } from "~/utils/type";
 import { db } from "~/db";
 import { eq } from "drizzle-orm";
 import { THEME } from "~/constants/admin";
-import {
-  getBasePresetColorData,
-  getBaseThemeData,
-  getHexaStructTheme,
-  getPresetColorRecord,
-} from "~/utils/themeUtils";
 import { presetColor, theme } from "~/db/schema";
-import { authMiddleware } from "~/utils/middleware/authMiddleware";
+import { authMiddleware } from "~/server/middleware/authMiddleware";
 import {
   CACHE_KEYS,
   clearServerCache,
@@ -18,6 +12,12 @@ import {
   withServerCache,
 } from "~/server/cache";
 import { clearContextCache } from "~/utils/clientCache";
+import { getPresetColorRecord } from "~/utils/common_Client_Server_Utils";
+import {
+  getBasePresetColorData,
+  getBaseThemeData,
+  getHexaStructTheme,
+} from "~/server/utils/indexServerUtils";
 
 const getActiveTheme = async (): Promise<DbTheme> => {
   let activeTheme = await db.query.theme.findFirst({
