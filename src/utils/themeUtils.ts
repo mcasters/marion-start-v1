@@ -1,25 +1,14 @@
 import {
-  DbPresetColor,
   DbTheme,
   DragListElement,
-  OnlyString,
-  Page,
-  PAGE_KEYS,
   PageKey,
   StructTheme,
   Target,
-  TARGET_GENERAL_KEYS,
-  TARGET_KEYS,
-  TargetGen,
   TargetGeneralKey,
   TargetKey,
-  Theme,
   Zone,
-  ZONE_KEYS,
   ZoneKey,
 } from "~/utils/type";
-
-import { BASE_PRESET_COLOR, BASE_THEME } from "~/constants/specific";
 import { CSSProperties } from "react";
 import {
   PAGE_LABEL,
@@ -27,52 +16,6 @@ import {
   TARGET_LABEL,
   ZONE_LABEL,
 } from "~/constants/admin";
-
-export const getBaseThemeData = () => {
-  return BASE_THEME;
-};
-export const getBasePresetColorData = () => {
-  return BASE_PRESET_COLOR;
-};
-
-const themeToHexa = (
-  theme: DbTheme,
-  presetColors: Record<string, string>,
-): DbTheme => {
-  for (const key in theme) {
-    const value = theme[key as keyof DbTheme];
-    if (typeof value === "string" && value.charCodeAt(0) !== 35) {
-      const matched = presetColors[value];
-      if (matched) theme[key as keyof OnlyString<DbTheme>] = matched;
-    }
-  }
-  return theme;
-};
-
-const FALLBACK_COLOR = "#000000";
-
-export function getStructuredTheme(theme: Partial<Theme>): StructTheme {
-  const general = {} as TargetGen;
-  for (const key of TARGET_GENERAL_KEYS) {
-    general[key] = theme[`general_${key}`] ?? FALLBACK_COLOR;
-  }
-
-  const pageObj = {} as Page;
-  for (const pageKey of PAGE_KEYS) {
-    const zoneObj = {} as Zone;
-    for (const zoneKey of ZONE_KEYS) {
-      const targetObj = {} as Target;
-      for (const targetKey of TARGET_KEYS) {
-        targetObj[targetKey] =
-          theme[`${pageKey}_${zoneKey}_${targetKey}`] ?? FALLBACK_COLOR;
-      }
-      zoneObj[zoneKey] = targetObj;
-    }
-    pageObj[pageKey] = zoneObj;
-  }
-
-  return { general, ...pageObj };
-}
 
 export const colorNameToHex = (
   color: string,
@@ -85,7 +28,7 @@ export const colorNameToHex = (
   return color;
 };
 
-export function hexToRgb(
+function hexToRgb(
   hex: string,
   transform: number = 0,
 ): { r: number; g: number; b: number } | undefined {
@@ -161,21 +104,6 @@ export const isModifiedTheme = (
     }
   }
   return res;
-};
-
-export const getHexaStructTheme = (
-  theme: DbTheme,
-  presetColors: Record<string, string>,
-): StructTheme => getStructuredTheme(themeToHexa(theme, presetColors));
-
-export const getPresetColorRecord = (
-  presetColors: DbPresetColor[],
-): Record<string, string> => {
-  const presetColorsMap: Record<string, string> = {};
-  for (let i = 0; i < presetColors.length; i++) {
-    presetColorsMap[presetColors[i].name] = presetColors[i].color;
-  }
-  return presetColorsMap;
 };
 
 export function getThemeCssVars(

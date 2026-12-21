@@ -1,6 +1,20 @@
+import { HomeLayout, KeyMeta, Message } from "~/utils/type";
 import { KEY_META } from "~/constants/admin";
-import { KeyMeta } from "~/utils/type";
 
+export const getEmptyMessage = (): Message => {
+  return {
+    id: 0,
+    date: new Date(),
+    dateUpdated: null,
+    text: "",
+    author: {
+      email: "",
+    },
+  };
+};
+export const getHomeLayout = (metas: Record<KeyMeta, string>): HomeLayout => {
+  return parseInt(metas[KEY_META.HOME_LAYOUT] || "0");
+};
 const generalSeo = (metas: Record<KeyMeta, string>) => {
   return [
     { charSet: "utf-8" },
@@ -18,7 +32,6 @@ const generalSeo = (metas: Record<KeyMeta, string>) => {
     { name: "og:image", content: "/logo-512.png" },
   ];
 };
-
 const pageSeo = ({
   title,
   description,
@@ -35,7 +48,6 @@ const pageSeo = ({
     { name: "og:description", content: description },
   ];
 };
-
 export const seo = (
   title = "",
   description = "",

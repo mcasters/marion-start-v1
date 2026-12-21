@@ -1,4 +1,3 @@
-import { transformValueToKey } from "~/utils/commonUtils";
 import { IMAGE } from "~/constants/image";
 import { TYPE } from "~/db/schema";
 import { Image } from "~/utils/type";
@@ -6,6 +5,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { PublicError } from "~/server/server-functions/errors";
 import type { SharpConstructor, SharpOptions } from "sharp";
+import { transformValueToKey } from "~/server/utils/serverUtils";
 
 export const resizeAndSaveImages = async (
   file: File,

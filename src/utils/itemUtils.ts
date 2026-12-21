@@ -1,34 +1,16 @@
 import {
   AdminCategory,
-  Category,
   DragListElement,
   Filter,
-  HomeLayout,
   Image,
   ItemDarkBackground,
   KeyMeta,
   Layout,
-  Message,
   Post,
   Work,
 } from "~/utils/type";
-import { KEY_META } from "~/constants/admin";
 import { TYPE } from "~/db/schema";
-
-export const transformValueToKey = (value: string): string =>
-  value
-    .toLowerCase()
-    .split(" ")
-    .join("_")
-    .replace(/[`~!@#$%^&*()'”‘|+\-=?;:",.<>{}\[\]\\\/]/gi, "")
-    .replace(/à/gi, "a")
-    .replace(/é/gi, "e")
-    .replace(/è/gi, "e")
-    .replace(/ê/gi, "e")
-    .replace(/ù/gi, "u")
-    .replace(/ç/gi, "c")
-    .replace(/î/gi, "i")
-    .replace(/ë/gi, "e");
+import { KEY_META } from "~/constants/admin";
 
 export const getThumbnailSrc = (item: AdminCategory | Work | Post) => {
   if (item.id === 0) return "";
@@ -53,9 +35,6 @@ export const getThumbnailSrc = (item: AdminCategory | Work | Post) => {
     }
   }
 };
-
-export const getExcerpt = (text: string, maxLength = 100) =>
-  text.length <= maxLength ? text : text.slice(0, maxLength).trim() + "...";
 
 export const getEmptyWork = (
   type: TYPE.SCULPTURE | TYPE.DRAWING | TYPE.PAINTING,
@@ -108,33 +87,6 @@ export const getEmptyCategory = (
   };
 };
 
-export const getNoCategory = (
-  workType: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING,
-): Category => {
-  return {
-    id: 0,
-    key: "no-category",
-    value: "Sans catégorie",
-    type: TYPE.CATEGORY,
-    workType,
-    title: "",
-    text: "",
-    imageFilename: "",
-  };
-};
-
-export const getEmptyMessage = (): Message => {
-  return {
-    id: 0,
-    date: new Date(),
-    dateUpdated: null,
-    text: "",
-    author: {
-      email: "",
-    },
-  };
-};
-
 export const getWorkLayout = (
   metas: Record<KeyMeta, string>,
   type: TYPE.PAINTING | TYPE.SCULPTURE | TYPE.DRAWING,
@@ -148,10 +100,6 @@ export const getWorkLayout = (
 
   const strings = metaLayout.split(",");
   return [parseInt(strings[0]), parseInt(strings[1])];
-};
-
-export const getHomeLayout = (metas: Record<KeyMeta, string>): HomeLayout => {
-  return parseInt(metas[KEY_META.HOME_LAYOUT] || "0");
 };
 
 export const getYearsFromWorks = (items: Work[]): number[] => {
