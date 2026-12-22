@@ -8,7 +8,7 @@ import { KEY_META } from "~/constants/admin";
 import { seo } from "~/utils/indexUtils";
 
 export const Route = createFileRoute(
-  "/_workLayout/peintures/categorie/$categoryKey",
+  "/peintures/categorie/$categoryKey",
 )({
   loader: async ({ params: { categoryKey } }) =>
     await getPaintingsByCategoryFn({ data: categoryKey }),

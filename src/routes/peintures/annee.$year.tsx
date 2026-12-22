@@ -7,7 +7,7 @@ import { TYPE } from "~/db/schema";
 import { KEY_META } from "~/constants/admin";
 import { seo } from "~/utils/indexUtils";
 
-export const Route = createFileRoute("/_workLayout/peintures/annee/$year")({
+export const Route = createFileRoute("/peintures/annee/$year")({
   loader: async ({ params: { year } }) =>
     await getPaintingByYearFn({ data: year }),
   head: ({ match, loaderData }) => {
