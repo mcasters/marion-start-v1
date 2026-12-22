@@ -7,7 +7,7 @@ import InstagramIcon from "~/components/icons/instagramIcon";
 
 import { seo } from "~/utils/indexUtils";
 
-export const Route = createFileRoute("/_commonLayout/contact")({
+export const Route = createFileRoute("/contact/")({
   loader: async () => await getContactContentFn(),
   head: ({ match }) => {
     const { metas } = match.context;

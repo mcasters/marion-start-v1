@@ -7,7 +7,7 @@ import FormattedImage from "~/components/image/formattedImage";
 import React from "react";
 import { seo } from "~/utils/indexUtils";
 
-export const Route = createFileRoute("/_commonLayout/presentation")({
+export const Route = createFileRoute("/presentation/")({
   loader: async ({ context }) => {
     const { content, image } = await getPresentationContentFn();
     const owner = context.metas[KEY_META.OWNER];

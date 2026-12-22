@@ -1,9 +1,8 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import s from "~/styles/layout.module.css";
-import Footer from "~/components/layout/footer";
 import CommonHeader from "~/components/layout/header/commonHeader";
 
-export const Route = createFileRoute("/_commonLayout")({
+export const Route = createFileRoute("/contact")({
   component: CommonLayout,
 });
 
@@ -14,7 +13,6 @@ function CommonLayout() {
       <main className={s.main}>
         <Outlet />
       </main>
-      <Footer />
     </>
   );
 }
