@@ -7,7 +7,7 @@ import { getDrawingByYearFn } from "~/server/server-functions/drawings";
 import { KEY_META } from "~/constants/admin";
 import { seo } from "~/utils/indexUtils";
 
-export const Route = createFileRoute("/_workLayout/dessins/annee/$year")({
+export const Route = createFileRoute("/dessins/annee/$year")({
   loader: async ({ params: { year } }) =>
     await getDrawingByYearFn({ data: year }),
   head: ({ match, loaderData }) => {

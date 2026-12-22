@@ -1,20 +1,18 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import s from "~/styles/layout.module.css";
-import Footer from "~/components/layout/footer";
 import CommonHeader from "~/components/layout/header/commonHeader";
+import s from "~/styles/layout.module.css";
 
-export const Route = createFileRoute("/_workLayout")({
-  component: WorkLayout,
+export const Route = createFileRoute("/dessins")({
+  component: RouteComponent,
 });
 
-function WorkLayout() {
+function RouteComponent() {
   return (
     <>
       <CommonHeader themePage={"work"} />
       <main className={s.main}>
         <Outlet />
       </main>
-      <Footer />
     </>
   );
 }

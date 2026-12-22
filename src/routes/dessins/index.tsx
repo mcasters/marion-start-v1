@@ -4,8 +4,10 @@ import { TYPE } from "~/db/schema";
 import { getDrawingCategoriesFn } from "~/server/server-functions/drawings";
 import { KEY_META } from "~/constants/admin";
 import { seo } from "~/utils/indexUtils";
+import CommonHeader from "~/components/layout/header/commonHeader";
+import s from "~/styles/layout.module.css";
 
-export const Route = createFileRoute("/_workLayout/dessins/")({
+export const Route = createFileRoute("/dessins/")({
   loader: async () => await getDrawingCategoriesFn(),
   head: ({ match }) => {
     const { metas } = match.context;
@@ -25,6 +27,11 @@ export const Route = createFileRoute("/_workLayout/dessins/")({
 function RouteComponent() {
   const { categories, years } = Route.useLoaderData();
   return (
-    <WorkIndex type={TYPE.DRAWING} categories={categories} years={years} />
+    <>
+      <CommonHeader themePage={"work"} />
+      <main className={s.main}>
+        <WorkIndex type={TYPE.DRAWING} categories={categories} years={years} />
+      </main>
+    </>
   );
 }
