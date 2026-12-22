@@ -22,8 +22,9 @@ export default function HomeHeader({
 
   return (
     <header className={isPlainHomeLayout ? s.plainHomeHeader : s.header}>
-      <section ref={titleRef} className={s.siteTitle}>
-        <h1 className={`${s.title} title`}>{title}</h1>
+      {!isPlainHomeLayout && <div className={s.gradient}></div>}
+      <section ref={titleRef} className={s.titleSection}>
+        <h1>{title}</h1>
       </section>
       <Nav1 fixed={titleGone} themePage="home" />
       <div
@@ -32,7 +33,7 @@ export default function HomeHeader({
           height: L.NAV_1_HEIGHT,
         }}
       />
-      <section ref={introRef} className={`${s.intro} intro`}>
+      <section ref={introRef} className={s.intro}>
         <p>{introduction}</p>
       </section>
       <Nav2 fixed={introGone} themePage="home" />

@@ -75,6 +75,7 @@
   --nav-1-height: auto;
   --nav-2-height: auto;
 
+  --menu-max-width: 540px;
   --admin-nav-height: 90px;
 
   /*
@@ -99,36 +100,28 @@
 /*
  * Global
  */
-
-* {
+*, *::before, *::after {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
 html {
+  font-size: var(--font-size);
+  scroll-behavior: smooth;
+}
+
+body {
   font-family: var(--font-family-serif), serif;
   -webkit-font-smoothing: antialiased;
-  font-size: var(--font-size);
-}
-
-body {
+  color: var(--main-text);
   line-height: 1.7;
+  background-color: var(--main-bg);
   display: flex;
   flex-flow: column;
-  min-height: 100vh;
-  background-color: var(--main-bg);
-  color: var(--main-text);
-}
-
-html,
-body {
   max-width: 100vw;
+  min-height: 100vh;
   text-align: center;
-}
-
-.gradient {
-  background: linear-gradient(to bottom, transparent, var(--menu1-bg));
 }
 
 .hidden {
@@ -141,18 +134,6 @@ body {
 
 .smallSeparate {
   padding: 1.5em 0;
-}
-
-.line {
-  background-color: var(--line-color);
-}
-
-.title {
-  color: var(--title-color);
-}
-
-.intro {
-  color: var(--main-text);
 }
 
 /*
@@ -178,34 +159,6 @@ a:hover,
 
 .icon:hover {
   fill: var(--main-link-hover);
-}
-
-.homeIcon {
-  fill: var(--menu1-link);
-  transition: fill 0.3s;
-}
-
-.homeIcon:hover {
-  fill: var(--menu1-link-hover);
-}
-
-.nav1 a {
-  color: var(--menu1-link);
-}
-.nav1 a:hover {
-  color: var(--menu1-link-hover);
-}
-.nav1 a.active {
-  border-bottom: solid 2px var(--menu1-link);
-  margin-bottom: -2px;
-}
-
-.nav2 a {
-  color: var(--menu2-link);
-}
-
-.nav2 a:hover {
-  color: var(--menu2-link-hover);
 }
 
 .iconButton {
@@ -250,18 +203,6 @@ a,
   fill: antiquewhite;
 }
 
-footer {
-  background: var(--footer-bg);
-  color: var(--footer-text);
-  transition:
-    background-color 0.3s,
-    color 0.3s;
-
-  a {
-    color: var(--footer-link);
-  }
-}
-
 button::selection,
 img::selection,
 label::selection,
@@ -270,6 +211,10 @@ li::selection {
   user-select: none;
   background: transparent;
   color: initial;
+}
+
+ul {
+  list-style: none;
 }
 
 /*

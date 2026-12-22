@@ -120,9 +120,6 @@ function RootComponent() {
       </head>
       <body>
         <div className={`${s.line} line`}></div>
-        {isHome && !isPlainHomeLayout && (
-          <div className={`${s.gradient} gradient`}></div>
-        )}
         {session && session.email && (
           <Suspense fallback={null}>
             <AdminHeader email={session.email} isAdminPath={isAdminPath} />
