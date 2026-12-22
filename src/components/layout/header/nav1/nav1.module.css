@@ -5,7 +5,7 @@
   user-select: none;
   z-index: 3;
 
-  --border-color: color-mix(in srgb, var(--menu1-bg), black 15%);
+  --border-color: color-mix(in srgb, var(--menu1-bg), black 20%);
 
   &.fixed {
     position: fixed;

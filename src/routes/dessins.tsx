@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import CommonHeader from "~/components/layout/header/commonHeader";
+import Header from "~/components/layout/header/header";
 import s from "~/styles/layout.module.css";
 
 export const Route = createFileRoute("/dessins")({
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/dessins")({
 function RouteComponent() {
   return (
     <>
-      <CommonHeader themePage={"work"} />
+      <Header themePage={"work"} />
       <main className={s.main}>
         <Outlet />
       </main>

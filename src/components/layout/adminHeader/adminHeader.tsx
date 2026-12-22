@@ -52,7 +52,7 @@ export default function AdminHeader({ email, isAdminPath }: Props) {
             dialogRef.current?.close();
           }
         }}
-        className={s.mobileDialog}
+        className={s.menu}
       >
         <nav className={s.nav}>
           <div className={s.title}>Administration</div>

@@ -8,59 +8,6 @@
   background-color: var(--line-color);
 }
 
-.header {
-  position: relative;
-  z-index: 5;
-}
-
-.gradient {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  background: linear-gradient(to top, transparent, var(--menu1-bg));
-}
-
-.plainHomeHeader {
-  position: absolute;
-  width: 100%;
-  z-index: 5;
-}
-
-.titleSection {
-  padding: 2rem 0 3rem;
-
-  h1 {
-    font-family: var(--font-family-serif-caps), serif;
-    font-size: var(--font-size-title1);
-    font-weight: 400;
-    margin: 0;
-    color: var(--title-color);
-  }
-}
-
-/* desktop */
-@media (min-width: 768px) {
-  .titleSection {
-    padding: 3rem 0 3rem;
-  }
-}
-
-.intro {
-  padding: 5rem 2rem;
-  white-space: pre-line;
-  color: var(--main-text);
-}
-
-/* desktop */
-@media (min-width: 768px) {
-  .intro {
-    width: 550px;
-    margin: 0 auto;
-  }
-}
-
 /*
 MAIN
  */
@@ -69,10 +16,24 @@ MAIN
   padding: 150px 0.2em 2em;
 }
 
-/* desktop */
+.section {
+  white-space: pre-line;
+  padding: 1em 0;
+}
+
 @media (min-width: 768px) {
   .main {
     padding: 150px 1em 2em;
+  }
+
+  .limitedWidth {
+    padding-left: 0;
+    padding-right: 0;
+    max-width: 800px;
+    margin: auto;
+  }
+  .section {
+    padding: 2em 0;
   }
 }
 
@@ -85,8 +46,8 @@ FOOTER
   background: var(--footer-bg);
   color: var(--footer-text);
   transition:
-    background-color 0.3s,
-    color 0.3s;
+          background-color 0.3s,
+          color 0.3s;
 
   a {
     color: var(--footer-link);
@@ -95,5 +56,45 @@ FOOTER
 
   a:hover {
     color: var(--footer-link-hover);
+  }
+}
+
+/*
+POST
+ */
+.postInfo {
+  padding-bottom: 3em;
+}
+
+.postInfo h2 {
+  font-size: var(--font-size-title1);
+}
+
+.postInfo p {
+  text-align: left;
+  font-size: var(--font-size);
+  white-space: pre-line;
+}
+
+@media (min-width: 768px) {
+  .postInfo {
+    padding: 2em 13em 3em;
+  }
+}
+
+/*
+ERROR PAGE
+ */
+.errorWrapper {
+  padding: 2em;
+
+  div {
+    margin-top: 3em;
+  }
+}
+
+@media (min-width: 768px) {
+  .errorWrapper {
+    padding: 4em 8em;
   }
 }

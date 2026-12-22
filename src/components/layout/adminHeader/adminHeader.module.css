@@ -14,7 +14,7 @@
   font-size: 40px;
 }
 
-.mobileDialog {
+.menu {
   border: none;
   padding: 0;
   margin: 0;
@@ -23,7 +23,7 @@
   width: 65vw;
 }
 
-.mobileDialog::backdrop {
+.menu::backdrop {
   background: rgba(0, 0, 0, 0.5);
 }
 
@@ -76,7 +76,7 @@
 }
 
 @media (min-width: 768px) {
-  .mobileDialog {
+  .menu {
     width: 300px;
   }
 
@@ -85,11 +85,11 @@
       display: none;
     }
 
-    .mobileDialog {
+    .menu {
       display: contents;
     }
 
-    .mobileDialog::backdrop {
+    .menu::backdrop {
       display: none;
     }
 
@@ -107,14 +107,14 @@
 
     .nav ul {
       flex-direction: row;
-      max-width: 1100px;
-      padding: 0 170px;
-      margin: auto;
+      max-width: 950px;
+      padding-left: 170px;
+      margin: 0 auto;
     }
 
     .nav li {
-      flex: 1;
       text-align: center;
+      padding: 0 15px;
     }
 
     .title {

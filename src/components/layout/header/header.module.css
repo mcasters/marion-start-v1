@@ -1,0 +1,50 @@
+.header {
+  position: relative;
+  z-index: 5;
+}
+
+.gradient {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(to top, transparent, var(--menu1-bg));
+}
+
+.plainHomeHeader {
+  position: absolute;
+  width: 100%;
+  z-index: 5;
+}
+
+.titleSection {
+  padding: 2rem 0 3rem;
+
+  h1 {
+    font-family: var(--font-family-serif-caps), serif;
+    font-size: var(--font-size-title1);
+    font-weight: 400;
+    margin: 0;
+    color: var(--title-color);
+  }
+}
+
+@media (min-width: 768px) {
+  .titleSection {
+    padding: 3rem 0 3rem;
+  }
+}
+
+.intro {
+  padding: 5rem 2rem;
+  white-space: pre-line;
+  color: var(--main-text);
+}
+
+@media (min-width: 768px) {
+  .intro {
+    width: 550px;
+    margin: 0 auto;
+  }
+}

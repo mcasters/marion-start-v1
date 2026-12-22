@@ -1,4 +1,4 @@
-import s from "~/styles/page.module.css";
+import s from "~/styles/layout.module.css";
 
 export function NotFound({ children }: { children?: any }) {
   return (

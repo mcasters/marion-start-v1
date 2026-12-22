@@ -1,5 +1,5 @@
 import { getSlide, splitImages } from "~/utils/imageUtils";
-import s from "~/styles/page.module.css";
+import s from "~/styles/layout.module.css";
 import FormattedImage from "~/components/image/formattedImage";
 import { TYPE } from "~/db/schema";
 import Lightbox from "~/components/image/lightbox/lightbox";

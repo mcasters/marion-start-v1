@@ -6,7 +6,7 @@ import {
   useMatch,
   useRouter,
 } from "@tanstack/react-router";
-import s from "~/styles/page.module.css";
+import s from "~/styles/layout.module.css";
 
 export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
   const router = useRouter();
