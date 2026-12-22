@@ -34,7 +34,7 @@ function RouteComponent() {
   const text = content[LABEL.TEXT_CONTACT];
 
   return (
-    <>
+    <div className={s.limitedWidth}>
       <h1 className="hidden">{`Contacter ${owner}`}</h1>
       <address className={s.section}>
         <p>{owner}</p>
@@ -66,6 +66,6 @@ function RouteComponent() {
           <p>{text}</p>
         </section>
       )}
-    </>
+    </div>
   );
 }

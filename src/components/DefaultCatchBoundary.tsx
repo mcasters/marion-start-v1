@@ -24,8 +24,8 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
       <br />
       <div>
         <button
-          onClick={() => {
-            router.invalidate();
+          onClick={async () => {
+            await router.invalidate();
           }}
           className="buttonLink"
         >
