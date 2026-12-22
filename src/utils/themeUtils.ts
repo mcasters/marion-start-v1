@@ -16,6 +16,7 @@ import {
   TARGET_LABEL,
   ZONE_LABEL,
 } from "~/constants/admin";
+import { LAYOUT } from "~/constants";
 
 export const colorNameToHex = (
   color: string,
@@ -27,35 +28,6 @@ export const colorNameToHex = (
   }
   return color;
 };
-
-function hexToRgb(
-  hex: string,
-  transform: number = 0,
-): { r: number; g: number; b: number } | undefined {
-  const array = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  if (!array) return;
-  const r = parseInt(array[1], 16) + transform;
-  const g = parseInt(array[2], 16) + transform;
-  const b = parseInt(array[3], 16) + transform;
-  return { r: r <= 0 ? 0 : r, g: g <= 0 ? 0 : g, b: b <= 0 ? 0 : b };
-} // hexToRgb("#0033ff").g; // "51";
-
-function componentToHex(c: number): string {
-  const hex = c.toString(16);
-  return hex.length === 1 ? "0" + hex : hex;
-}
-
-function rgbToHex(r: number, g: number, b: number): string {
-  return "#" + componentToHex(r) + componentToHex(g) + componentToHex(b);
-} // rgbToHex(0, 51, 255); // #0033ff
-
-export function getDarkerColor(
-  colorHex: string,
-  transform: number,
-): string | undefined {
-  const rgb = hexToRgb(colorHex, transform);
-  return rgb ? rgbToHex(rgb.r, rgb.g, rgb.b) : undefined;
-}
 
 export const getLabel = (
   ...args:
@@ -106,10 +78,7 @@ export const isModifiedTheme = (
   return res;
 };
 
-export function getThemeCssVars(
-  theme: StructTheme,
-  page: PageKey,
-): CSSProperties {
+export function getCssVars(theme: StructTheme, page: PageKey): CSSProperties {
   const current = theme[page];
   const gen = theme.general;
 
@@ -138,5 +107,9 @@ export function getThemeCssVars(
     "--footer-text": current.footer.text,
     "--footer-link": current.footer.link,
     "--footer-link-hover": current.footer.linkHover,
+
+    "--line-height": `${LAYOUT.LINE_HEIGHT}px`,
+    "--nav-1-height": `${LAYOUT.NAV_1_HEIGHT}px`,
+    "--nav-2-height": `${LAYOUT.NAV_2_HEIGHT}px`,
   } as CSSProperties;
 }

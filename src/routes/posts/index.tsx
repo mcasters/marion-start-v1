@@ -9,7 +9,7 @@ import React from "react";
 import { KEY_META } from "~/constants/admin";
 import PostArticle from "~/components/postArticle";
 
-export const Route = createFileRoute("/_commonLayout/posts")({
+export const Route = createFileRoute("/posts/")({
   loader: async () => await getPostsFn(),
   component: RouteComponent,
 });
