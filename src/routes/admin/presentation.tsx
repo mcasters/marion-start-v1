@@ -5,7 +5,7 @@ import { getPresentationContentFn } from "~/server/server-functions/content";
 import ImagesForm from "~/components/admin/common/image/imagesForm";
 import { TextForm } from "~/components/admin/text/textForm";
 
-export const Route = createFileRoute("/_adminLayout/admin/presentation")({
+export const Route = createFileRoute("/admin/presentation")({
   loader: async () => await getPresentationContentFn(),
   ssr: false,
   component: RouteComponent,

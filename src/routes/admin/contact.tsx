@@ -4,7 +4,7 @@ import s from "~/components/admin/admin.module.css";
 import { TextForm } from "~/components/admin/text/textForm";
 import { getContactContentFn } from "~/server/server-functions/content";
 
-export const Route = createFileRoute("/_adminLayout/admin/contact")({
+export const Route = createFileRoute("/admin/contact")({
   loader: async () => await getContactContentFn(),
   ssr: false,
   component: RouteComponent,

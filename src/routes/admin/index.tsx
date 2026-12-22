@@ -6,7 +6,7 @@ import { TextForm } from "~/components/admin/text/textForm";
 import ChatMessages from "~/components/admin/chatMessage/chatMessages";
 import AdminTheme from "~/components/admin/theme/adminTheme";
 
-export const Route = createFileRoute("/_adminLayout/admin/")({
+export const Route = createFileRoute("/admin/")({
   loader: async () => await getMessagesFn(),
   ssr: false,
   component: RouteComponent,

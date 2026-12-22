@@ -9,7 +9,7 @@ import { LABEL } from "~/db/schema";
 import { TextForm } from "~/components/admin/text/textForm";
 import ImagesForm from "~/components/admin/common/image/imagesForm";
 
-export const Route = createFileRoute("/_adminLayout/admin/home")({
+export const Route = createFileRoute("/admin/home")({
   loader: async () => {
     return {
       text: await getHomeTextFn(),

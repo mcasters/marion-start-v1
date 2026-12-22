@@ -1,15 +1,16 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import s from "~/styles/layout.module.css";
 import { AdminProvider } from "~/components/admin/context/adminProvider";
+import { AlertProvider } from "~/components/admin/context/alertProvider";
+import * as React from "react";
+import { getCurrentSessionFn } from "~/server/server-functions/auth";
 import {
   getActiveThemeFn,
   getPresetColorsFn,
   getThemes,
 } from "~/server/server-functions/theme";
-import * as React from "react";
-import { AlertProvider } from "~/components/admin/context/alertProvider";
-import { getCurrentSessionFn } from "~/server/server-functions/auth";
 
-export const Route = createFileRoute("/_adminLayout/admin")({
+export const Route = createFileRoute("/admin")({
   beforeLoad: async () => {
     return { session: await getCurrentSessionFn() };
   },
@@ -25,10 +26,10 @@ export const Route = createFileRoute("/_adminLayout/admin")({
     return { themes, activeTheme, presetColors };
   },
   ssr: false,
-  component: RouteComponent,
+  component: CommonLayout,
 });
 
-function RouteComponent() {
+function CommonLayout() {
   const { themes, activeTheme, presetColors } = Route.useLoaderData();
 
   return (
@@ -38,7 +39,9 @@ function RouteComponent() {
       presetColors={presetColors}
     >
       <AlertProvider>
-        <Outlet />
+        <main className={s.main}>
+          <Outlet />
+        </main>
       </AlertProvider>
     </AdminProvider>
   );

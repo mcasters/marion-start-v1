@@ -4,7 +4,7 @@ import { KEY_META, SEO } from "~/constants/admin";
 import { KeyMeta } from "~/utils/type";
 import { Fragment } from "react";
 
-export const Route = createFileRoute("/_adminLayout/admin/meta")({
+export const Route = createFileRoute("/admin/meta")({
   ssr: false,
   component: RouteComponent,
 });

@@ -3,7 +3,7 @@ import s from "~/components/admin/admin.module.css";
 import { getPostsFn } from "~/server/server-functions/posts";
 import PostManagement from "~/components/admin/item/postManagement";
 
-export const Route = createFileRoute("/_adminLayout/admin/posts")({
+export const Route = createFileRoute("/admin/posts")({
   loader: async () => await getPostsFn(),
   ssr: false,
   component: RouteComponent,
