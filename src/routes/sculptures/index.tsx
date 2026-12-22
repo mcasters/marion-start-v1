@@ -5,7 +5,7 @@ import { TYPE } from "~/db/schema";
 import { KEY_META } from "~/constants/admin";
 import { seo } from "~/utils/indexUtils";
 
-export const Route = createFileRoute("/_workLayout/sculptures/")({
+export const Route = createFileRoute("/sculptures/")({
   loader: async () => await getSculptureCategoriesFn(),
   head: ({ match }) => {
     const { metas } = match.context;

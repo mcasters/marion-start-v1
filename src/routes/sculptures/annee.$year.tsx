@@ -7,7 +7,7 @@ import { getSculptureByYearFn } from "~/server/server-functions/sculptures";
 import { KEY_META } from "~/constants/admin";
 import { seo } from "~/utils/indexUtils";
 
-export const Route = createFileRoute("/_workLayout/sculptures/annee/$year")({
+export const Route = createFileRoute("/sculptures/annee/$year")({
   loader: async ({ params: { year } }) =>
     await getSculptureByYearFn({ data: year }),
   head: ({ match, loaderData }) => {
