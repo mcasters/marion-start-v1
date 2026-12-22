@@ -80,6 +80,16 @@
     width: 300px;
   }
 
+  .link {
+    padding: 10px 15px;
+  }
+
+  .link:hover,
+  .authStatus .link:hover {
+    color: var(--color-main-xlight);
+    background: rgba(0, 0, 0, 0.1);
+  }
+
   .isAdminPath {
     .adminButton {
       display: none;
@@ -112,11 +122,6 @@
       margin: 0 auto;
     }
 
-    .nav li {
-      text-align: center;
-      padding: 0 15px;
-    }
-
     .title {
       display: block;
       letter-spacing: 7px;
@@ -134,19 +139,9 @@
       left: 0;
       width: 170px;
     }
-  }
 
-  .link {
-    padding: 10px 0;
-  }
-
-  .authStatus .link {
-    padding: 5px 0;
-  }
-
-  .link:hover,
-  .authStatus .link:hover {
-    color: var(--color-main-xlight);
-    background: rgba(0, 0, 0, 0.1);
+    .authStatus .link {
+      padding: 5px 0;
+    }
   }
 }

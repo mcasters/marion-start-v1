@@ -28,12 +28,9 @@ import { Route as AdminPostsRouteImport } from './routes/admin/posts'
 import { Route as AdminPresentationRouteImport } from './routes/admin/presentation'
 import { Route as AdminSculpturesRouteImport } from './routes/admin/sculptures'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
-import { Route as ContactIndexRouteImport } from './routes/contact/index'
 import { Route as DessinsIndexRouteImport } from './routes/dessins/index'
 import { Route as ImagesSplatRouteImport } from './routes/images/$'
 import { Route as PeinturesIndexRouteImport } from './routes/peintures/index'
-import { Route as PostsIndexRouteImport } from './routes/posts/index'
-import { Route as PresentationIndexRouteImport } from './routes/presentation/index'
 import { Route as SculpturesIndexRouteImport } from './routes/sculptures/index'
 import { Route as DessinsAnneeYearRouteImport } from './routes/dessins/annee.$year'
 import { Route as DessinsCategorieCategoryKeyRouteImport } from './routes/dessins/categorie.$categoryKey'
@@ -137,11 +134,6 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContactIndexRoute = ContactIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ContactRoute,
-} as any)
 const DessinsIndexRoute = DessinsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -156,16 +148,6 @@ const PeinturesIndexRoute = PeinturesIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => PeinturesRoute,
-} as any)
-const PostsIndexRoute = PostsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PostsRoute,
-} as any)
-const PresentationIndexRoute = PresentationIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PresentationRoute,
 } as any)
 const SculpturesIndexRoute = SculpturesIndexRouteImport.update({
   id: '/',
@@ -209,12 +191,12 @@ const SculpturesCategorieCategoryKeyRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
-  '/contact': typeof ContactRouteWithChildren
+  '/contact': typeof ContactRoute
   '/dessins': typeof DessinsRouteWithChildren
   '/login': typeof LoginRoute
   '/peintures': typeof PeinturesRouteWithChildren
-  '/posts': typeof PostsRouteWithChildren
-  '/presentation': typeof PresentationRouteWithChildren
+  '/posts': typeof PostsRoute
+  '/presentation': typeof PresentationRoute
   '/sculptures': typeof SculpturesRouteWithChildren
   '/admin/contact': typeof AdminContactRoute
   '/admin/dessins': typeof AdminDessinsRoute
@@ -227,11 +209,8 @@ export interface FileRoutesByFullPath {
   '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
   '/admin/': typeof AdminIndexRoute
-  '/contact/': typeof ContactIndexRoute
   '/dessins/': typeof DessinsIndexRoute
   '/peintures/': typeof PeinturesIndexRoute
-  '/posts/': typeof PostsIndexRoute
-  '/presentation/': typeof PresentationIndexRoute
   '/sculptures/': typeof SculpturesIndexRoute
   '/dessins/annee/$year': typeof DessinsAnneeYearRoute
   '/dessins/categorie/$categoryKey': typeof DessinsCategorieCategoryKeyRoute
@@ -242,7 +221,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
+  '/posts': typeof PostsRoute
+  '/presentation': typeof PresentationRoute
   '/admin/contact': typeof AdminContactRoute
   '/admin/dessins': typeof AdminDessinsRoute
   '/admin/home': typeof AdminHomeRoute
@@ -254,11 +236,8 @@ export interface FileRoutesByTo {
   '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
   '/admin': typeof AdminIndexRoute
-  '/contact': typeof ContactIndexRoute
   '/dessins': typeof DessinsIndexRoute
   '/peintures': typeof PeinturesIndexRoute
-  '/posts': typeof PostsIndexRoute
-  '/presentation': typeof PresentationIndexRoute
   '/sculptures': typeof SculpturesIndexRoute
   '/dessins/annee/$year': typeof DessinsAnneeYearRoute
   '/dessins/categorie/$categoryKey': typeof DessinsCategorieCategoryKeyRoute
@@ -271,12 +250,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
-  '/contact': typeof ContactRouteWithChildren
+  '/contact': typeof ContactRoute
   '/dessins': typeof DessinsRouteWithChildren
   '/login': typeof LoginRoute
   '/peintures': typeof PeinturesRouteWithChildren
-  '/posts': typeof PostsRouteWithChildren
-  '/presentation': typeof PresentationRouteWithChildren
+  '/posts': typeof PostsRoute
+  '/presentation': typeof PresentationRoute
   '/sculptures': typeof SculpturesRouteWithChildren
   '/admin/contact': typeof AdminContactRoute
   '/admin/dessins': typeof AdminDessinsRoute
@@ -289,11 +268,8 @@ export interface FileRoutesById {
   '/api/health': typeof ApiHealthRoute
   '/images/$': typeof ImagesSplatRoute
   '/admin/': typeof AdminIndexRoute
-  '/contact/': typeof ContactIndexRoute
   '/dessins/': typeof DessinsIndexRoute
   '/peintures/': typeof PeinturesIndexRoute
-  '/posts/': typeof PostsIndexRoute
-  '/presentation/': typeof PresentationIndexRoute
   '/sculptures/': typeof SculpturesIndexRoute
   '/dessins/annee/$year': typeof DessinsAnneeYearRoute
   '/dessins/categorie/$categoryKey': typeof DessinsCategorieCategoryKeyRoute
@@ -325,11 +301,8 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/images/$'
     | '/admin/'
-    | '/contact/'
     | '/dessins/'
     | '/peintures/'
-    | '/posts/'
-    | '/presentation/'
     | '/sculptures/'
     | '/dessins/annee/$year'
     | '/dessins/categorie/$categoryKey'
@@ -340,7 +313,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/contact'
     | '/login'
+    | '/posts'
+    | '/presentation'
     | '/admin/contact'
     | '/admin/dessins'
     | '/admin/home'
@@ -352,11 +328,8 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/images/$'
     | '/admin'
-    | '/contact'
     | '/dessins'
     | '/peintures'
-    | '/posts'
-    | '/presentation'
     | '/sculptures'
     | '/dessins/annee/$year'
     | '/dessins/categorie/$categoryKey'
@@ -386,11 +359,8 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/images/$'
     | '/admin/'
-    | '/contact/'
     | '/dessins/'
     | '/peintures/'
-    | '/posts/'
-    | '/presentation/'
     | '/sculptures/'
     | '/dessins/annee/$year'
     | '/dessins/categorie/$categoryKey'
@@ -403,12 +373,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
-  ContactRoute: typeof ContactRouteWithChildren
+  ContactRoute: typeof ContactRoute
   DessinsRoute: typeof DessinsRouteWithChildren
   LoginRoute: typeof LoginRoute
   PeinturesRoute: typeof PeinturesRouteWithChildren
-  PostsRoute: typeof PostsRouteWithChildren
-  PresentationRoute: typeof PresentationRouteWithChildren
+  PostsRoute: typeof PostsRoute
+  PresentationRoute: typeof PresentationRoute
   SculpturesRoute: typeof SculpturesRouteWithChildren
   ApiHealthRoute: typeof ApiHealthRoute
   ImagesSplatRoute: typeof ImagesSplatRoute
@@ -549,13 +519,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contact/': {
-      id: '/contact/'
-      path: '/'
-      fullPath: '/contact/'
-      preLoaderRoute: typeof ContactIndexRouteImport
-      parentRoute: typeof ContactRoute
-    }
     '/dessins/': {
       id: '/dessins/'
       path: '/'
@@ -576,20 +539,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/peintures/'
       preLoaderRoute: typeof PeinturesIndexRouteImport
       parentRoute: typeof PeinturesRoute
-    }
-    '/posts/': {
-      id: '/posts/'
-      path: '/'
-      fullPath: '/posts/'
-      preLoaderRoute: typeof PostsIndexRouteImport
-      parentRoute: typeof PostsRoute
-    }
-    '/presentation/': {
-      id: '/presentation/'
-      path: '/'
-      fullPath: '/presentation/'
-      preLoaderRoute: typeof PresentationIndexRouteImport
-      parentRoute: typeof PresentationRoute
     }
     '/sculptures/': {
       id: '/sculptures/'
@@ -669,17 +618,6 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
-interface ContactRouteChildren {
-  ContactIndexRoute: typeof ContactIndexRoute
-}
-
-const ContactRouteChildren: ContactRouteChildren = {
-  ContactIndexRoute: ContactIndexRoute,
-}
-
-const ContactRouteWithChildren =
-  ContactRoute._addFileChildren(ContactRouteChildren)
-
 interface DessinsRouteChildren {
   DessinsIndexRoute: typeof DessinsIndexRoute
   DessinsAnneeYearRoute: typeof DessinsAnneeYearRoute
@@ -711,28 +649,6 @@ const PeinturesRouteWithChildren = PeinturesRoute._addFileChildren(
   PeinturesRouteChildren,
 )
 
-interface PostsRouteChildren {
-  PostsIndexRoute: typeof PostsIndexRoute
-}
-
-const PostsRouteChildren: PostsRouteChildren = {
-  PostsIndexRoute: PostsIndexRoute,
-}
-
-const PostsRouteWithChildren = PostsRoute._addFileChildren(PostsRouteChildren)
-
-interface PresentationRouteChildren {
-  PresentationIndexRoute: typeof PresentationIndexRoute
-}
-
-const PresentationRouteChildren: PresentationRouteChildren = {
-  PresentationIndexRoute: PresentationIndexRoute,
-}
-
-const PresentationRouteWithChildren = PresentationRoute._addFileChildren(
-  PresentationRouteChildren,
-)
-
 interface SculpturesRouteChildren {
   SculpturesIndexRoute: typeof SculpturesIndexRoute
   SculpturesAnneeYearRoute: typeof SculpturesAnneeYearRoute
@@ -752,12 +668,12 @@ const SculpturesRouteWithChildren = SculpturesRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
-  ContactRoute: ContactRouteWithChildren,
+  ContactRoute: ContactRoute,
   DessinsRoute: DessinsRouteWithChildren,
   LoginRoute: LoginRoute,
   PeinturesRoute: PeinturesRouteWithChildren,
-  PostsRoute: PostsRouteWithChildren,
-  PresentationRoute: PresentationRouteWithChildren,
+  PostsRoute: PostsRoute,
+  PresentationRoute: PresentationRoute,
   SculpturesRoute: SculpturesRouteWithChildren,
   ApiHealthRoute: ApiHealthRoute,
   ImagesSplatRoute: ImagesSplatRoute,

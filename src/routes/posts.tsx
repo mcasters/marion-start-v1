@@ -8,7 +8,7 @@ import Header from "~/components/layout/header/header";
 import { getPostsFn } from "~/server/server-functions/posts";
 import { KEY_META } from "~/constants/admin";
 import PostArticle from "~/components/postArticle";
-import React from "react";
+import React, { Fragment } from "react";
 
 export const Route = createFileRoute("/posts")({
   loader: async () => await getPostsFn(),
@@ -26,10 +26,10 @@ function CommonLayout() {
       <main className={s.main}>
         <h1 className={"hidden"}>Posts</h1>
         {posts.map((post, i) => (
-          <>
+          <Fragment key={i}>
             <PostArticle post={post} owner={owner!} />
             {i + 1 < posts.length && <div className={s.separate}>***</div>}
-          </>
+          </Fragment>
         ))}
       </main>
     </>

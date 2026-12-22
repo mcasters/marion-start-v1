@@ -47,7 +47,6 @@ export default function AdminHeader({ email, isAdminPath }: Props) {
       <dialog
         ref={dialogRef}
         onClick={(e) => {
-          // clique sur le ::backdrop (qui appartient à <dialog>)
           if (e.target === dialogRef.current) {
             dialogRef.current?.close();
           }
